@@ -162,6 +162,7 @@ async function openTracker(){
  const same=(ign||'Player').toLowerCase()===(player.ign||'').toLowerCase()&&(!inputUuid||inputUuid===player.uuid);
  player={ign:ign||'Player',uuid:inputUuid,profileId:same?(player.profileId||''):''};
  mode=$('mode').value;
+ loadFavoritesForPlayer();
  try{levels=JSON.parse(localStorage.getItem('shardly-levels:'+keyForPlayer())||'{}')}catch(e){levels={}}
  profileLoaded=Object.keys(levels).length>0;
  updateSkin();
