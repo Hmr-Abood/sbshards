@@ -13,8 +13,8 @@
 <header class="top"><div class="brand"><div class="logo">✦</div><div><strong>Shardly</strong><small>SkyBlock attribute tracker</small></div></div><div class="actions"><button class="btn" id="overlayToggle">▣ Stream overlay</button><button class="btn" id="themeToggle">☼ Theme</button></div></header>
 <section class="hero"><div class="eyebrow">A smarter way to finish Hunting</div><h1>Max every attribute.</h1><p>Track all 325 known attributes, see exactly what is not level X yet, and calculate how many more shards each one needs.</p></section>
 <section class="lookup"><img class="player-avatar placeholder" id="playerAvatar" src="https://mc-heads.net/avatar/MHF_Steve/100" alt="Minecraft player skin"><div class="player-input"><input class="field" id="ign" maxlength="16" placeholder="Minecraft username"><span class="profile-state" id="playerLabel">Enter a username to preview the player skin.</span></div><input class="field" id="uuid" placeholder="Player UUID (optional)"><select class="field" id="mode"><option value="normal">Normal</option><option value="ironman">Ironman</option></select><button class="btn primary" id="loadPlayer">Open tracker →</button></section>
-<div class="hint">The skin preview resolves the username through a skin-image service. Use Open tracker to fetch the player's Hypixel profiles automatically. The API key stays on the Shardly backend.</div>
-<div class="notice"><b>Automatic lookup:</b> Shardly uses its Render backend to resolve your UUID and request Hypixel profiles. Your Hypixel API key must be configured as <code>HYPIXEL_API_KEY</code> in Render. The key is never sent to this website. If the profile response does not include readable attribute stacks, you can still import profile JSON or set levels manually.</div>
+<div class="hint">Open tracker resolves the Minecraft username and checks their SkyBlock profiles. Hypixel does not publish Hunting attribute levels through this API, so another player's levels will not appear automatically.</div>
+<div class="notice"><b>Hunting levels are not public:</b> Hypixel can return a player's SkyBlock profiles, but its public API does not include their Hunting attribute levels. Every new profile starts at Level 0 until its owner imports or records their progress. To share real levels with others, the player will need to opt in through a future Shardly companion mod or share a Shardly progress export.</div>
 <div class="status" id="status"><span class="spinner"></span> Loading the attribute catalogue…</div>
 <section class="stats">
 <div class="stat"><label>Maxed attributes</label><strong id="maxed">—</strong><div class="bar"><i id="bar"></i></div><span class="hint" id="progressText">No profile data loaded</span></div>
@@ -46,7 +46,69 @@ $('grid').querySelectorAll('[data-level]').forEach(el=>el.addEventListener('chan
 async function loadCatalogue(){const r=await fetch(DATA_URL,{cache:'no-cache'});if(!r.ok)throw Error('Could not load data/shards.json (HTTP '+r.status+').');const data=await r.json();shards=(data.shards||[]).map(s=>({...s,category:category(s.howToHunt||[])}));if(shards.length<300)throw Error('The shard catalogue looks incomplete ('+shards.length+' entries).');}
 async function loadBazaar(){if(mode==='ironman')return;try{const r=await fetch(BAZAAR);if(!r.ok)return;const j=await r.json();if(!j.success)return;for(const s of shards){const keys=['ATTRIBUTE_SHARD_'+s.id,'SHARD_'+s.id,s.id];const key=keys.find(k=>j.products?.[k]);if(key){const q=j.products[key].quick_status||{};prices[s.id]={ask:Number(q.sellPrice)||null,bid:Number(q.buyPrice)||null}}}}catch(e){}}
 function updateSkin(){const name=$('ign').value.trim(),uuid=$('uuid').value.trim().replaceAll('-',''),img=$('playerAvatar'),label=$('playerLabel');if(!name&&!uuid){img.onerror=null;img.src='https://mc-heads.net/avatar/MHF_Steve/100.png';img.classList.add('placeholder');label.textContent='Enter a username to preview the player skin.';return}if(name&&!/^[A-Za-z0-9_]{1,16}$/.test(name)){label.textContent='Enter a valid Minecraft username.';return}if(uuid&&!/^[a-fA-F0-9]{32}$/.test(uuid)){label.textContent='UUID format is invalid; previewing by username.'}const id=uuid||name;const urls=['https://mc-heads.net/avatar/'+encodeURIComponent(id)+'/100.png','https://mc-heads.net/head/'+encodeURIComponent(id)+'/100.png','https://minotar.net/helm/'+encodeURIComponent(name||id)+'/100.png','https://mc-heads.net/avatar/MHF_Steve/100.png'];let attempt=0;img.classList.remove('placeholder');img.onload=()=>{img.classList.remove('placeholder');label.textContent='Skin loaded · '+(name||'UUID')};img.onerror=()=>{attempt++;if(attempt<urls.length){img.src=urls[attempt]+'?v=2'}else{img.classList.add('placeholder');label.textContent='Could not load this skin image. Check the username or UUID.'}};img.src=urls[0]+'?v=2';label.textContent='Loading Minecraft skin…'}
-async function openTracker(){const ign=$('ign').value.trim(),inputUuid=$('uuid').value.trim().replaceAll('-','');if(ign&&!/^[A-Za-z0-9_]{1,16}$/.test(ign))return setStatus('Enter a valid Minecraft username.');if(!ign&&!inputUuid)return setStatus('Enter a Minecraft username or UUID first.');if(inputUuid&&!/^[a-fA-F0-9]{32}$/.test(inputUuid))return setStatus('UUID must be 32 hexadecimal characters (dashes are optional).');const same=(ign||'Player').toLowerCase()===(player.ign||'').toLowerCase()&&(!inputUuid||inputUuid===player.uuid);player={ign:ign||'Player',uuid:inputUuid,profileId:same?(player.profileId||''):''};mode=$('mode').value;try{levels=JSON.parse(localStorage.getItem('shardly-levels:'+keyForPlayer())||'{}')}catch(e){levels={}}profileLoaded=Object.keys(levels).length>0;updateSkin();render();if(profileLoaded){setStatus('Loaded saved progress. Checking Hypixel for updated profile data…')}else{setStatus('Resolving player and loading Hypixel profiles…')}try{if(!player.uuid){const u=await fetch(API_BASE+'/api/uuid/'+encodeURIComponent(player.ign));const ud=await u.json().catch(()=>({}));if(!u.ok)throw Error(ud.detail||'Username lookup failed (HTTP '+u.status+').');player.uuid=ud.uuid;player.ign=ud.username||player.ign;$('uuid').value=player.uuid;$('ign').value=player.ign;updateSkin()}const response=await fetch(API_BASE+'/api/profiles/'+encodeURIComponent(player.uuid));const payload=await response.json().catch(()=>({}));if(!response.ok)throw Error(payload.detail||'Hypixel profile lookup failed (HTTP '+response.status+').');const profiles=Array.isArray(payload.profiles)?payload.profiles:[];if(!profiles.length)throw Error('Hypixel returned no SkyBlock profiles for this player.');const chosen=profiles.find(p=>p.selected)||profiles.slice().sort((a,b)=>(Number(b.last_save)||0)-(Number(a.last_save)||0))[0];if(!chosen)throw Error('No usable SkyBlock profile was returned.');importJsonObject({profile:chosen});}catch(err){setStatus((profileLoaded?'Saved progress loaded. ':'')+'Automatic lookup: '+err.message);if(!profileLoaded)updateStats()}loadBazaar().then(render)}
+async function openTracker(){
+ const ign=$('ign').value.trim();
+ const inputUuid=$('uuid').value.trim().replaceAll('-','');
+ if(ign&&!/^[A-Za-z0-9_]{1,16}$/.test(ign))return setStatus('Enter a valid Minecraft username.');
+ if(!ign&&!inputUuid)return setStatus('Enter a Minecraft username or UUID first.');
+ if(inputUuid&&!/^[a-fA-F0-9]{32}$/.test(inputUuid))return setStatus('UUID must be 32 hexadecimal characters (dashes are optional).');
+
+ const same=(ign||'Player').toLowerCase()===(player.ign||'').toLowerCase()&&(!inputUuid||inputUuid===player.uuid);
+ player={ign:ign||'Player',uuid:inputUuid,profileId:same?(player.profileId||''):''};
+ mode=$('mode').value;
+ try{levels=JSON.parse(localStorage.getItem('shardly-levels:'+keyForPlayer())||'{}')}catch(e){levels={}}
+ profileLoaded=Object.keys(levels).length>0;
+ updateSkin();
+ render();
+ setStatus(profileLoaded?'Loaded saved progress. Checking the player profile…':'Resolving player and checking SkyBlock profiles…');
+
+ try{
+  if(!player.uuid){
+   const u=await fetch(API_BASE+'/api/uuid/'+encodeURIComponent(player.ign));
+   const ud=await u.json().catch(()=>({}));
+   if(!u.ok)throw Error(ud.detail||'Username lookup failed (HTTP '+u.status+').');
+   player.uuid=ud.uuid;
+   player.ign=ud.username||player.ign;
+   $('uuid').value=player.uuid;
+   $('ign').value=player.ign;
+   updateSkin();
+
+   // Prefer progress saved under the UUID, but preserve any older IGN-keyed save.
+   try{
+    const uuidLevels=localStorage.getItem('shardly-levels:'+player.uuid);
+    if(uuidLevels!==null)levels=JSON.parse(uuidLevels)||{};
+   }catch(e){}
+   profileLoaded=Object.keys(levels).length>0;
+   render();
+  }
+
+  const response=await fetch(API_BASE+'/api/profiles/'+encodeURIComponent(player.uuid));
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok)throw Error(payload.detail||'Hypixel profile lookup failed (HTTP '+response.status+').');
+  const profiles=Array.isArray(payload.profiles)?payload.profiles:[];
+  if(!profiles.length)throw Error('Hypixel returned no SkyBlock profiles for this player.');
+
+  const chosen=profiles.find(p=>p.selected)||profiles.slice().sort((a,b)=>(Number(b.last_save)||0)-(Number(a.last_save)||0))[0];
+  if(!chosen)throw Error('No usable SkyBlock profile was returned.');
+
+  const members=chosen.members||{};
+  const memberEntry=Object.entries(members).find(([id])=>id.toLowerCase().replaceAll('-','')===player.uuid.toLowerCase().replaceAll('-',''));
+  const member=memberEntry?.[1]||(Object.keys(members).length===1?Object.values(members)[0]:null);
+  const stacks=member?.attributes?.stacks;
+
+  if(stacks&&typeof stacks==='object'){
+   importJsonObject({profile:chosen});
+  }else{
+   render();
+   const selectedName=chosen.cute_name||'selected profile';
+   setStatus('Found '+player.ign+' · '+profiles.length+' SkyBlock profile(s) · '+selectedName+'. Hypixel did not return Hunting attribute levels, so the Level 0 values are placeholders, not this player\'s actual stats.');
+  }
+ }catch(err){
+  setStatus((profileLoaded?'Loaded saved progress. ':'')+'Player lookup: '+err.message);
+  if(!profileLoaded)updateStats();
+ }
+ loadBazaar().then(render);
+}
 function importJsonObject(data){if(data.levels&&typeof data.levels==='object'){levels={};for(const [id,value] of Object.entries(data.levels))levels[id]=Math.max(0,Math.min(10,Number(value)||0));if(data.ign)player.ign=data.ign;if(data.uuid)player.uuid=String(data.uuid).replaceAll('-','');if(data.profileId)player.profileId=data.profileId;save();profileLoaded=true;render();setStatus('Imported Shardly progress: '+Object.keys(levels).length+' attribute levels.');return}
 let root=data.profile||data;if(Array.isArray(root.profiles)){const candidates=root.profiles;root=candidates.find(p=>p.selected)||candidates.slice().sort((a,b)=>(Number(b.last_save)||0)-(Number(a.last_save)||0))[0]||{};}let profileId=root.profile_id||data.profile_id||'';let members=root.members||data.members||{};let member=null;const wanted=(player.uuid||'').toLowerCase();if(wanted){for(const [id,value] of Object.entries(members)){if(id.toLowerCase().replaceAll('-','')===wanted){member=value;break}}}if(!member&&Object.keys(members).length===1)member=Object.values(members)[0];if(!member&&data.member)member=data.member;if(!member&&data.attributes)member=data;
 const stacks=member?.attributes?.stacks;if(!stacks||typeof stacks!=='object')throw Error('No attributes.stacks found. Import the full Hypixel /v2/skyblock/profile JSON, not the profiles-list response.');const imported={};let matched=0;for(const s of shards){const has=stacks[s.id]!==undefined||stacks[s.slug]!==undefined;if(!has)continue;const val=Number(stacks[s.id]??stacks[s.slug]);if(Number.isFinite(val)){imported[s.id]=Math.max(0,Math.min(10,Math.floor(val)));matched++}}if(!matched)throw Error('Found attributes.stacks, but none of its IDs matched the 325-shard catalogue. No levels were changed.');levels=imported;profileLoaded=true;player.profileId=profileId||player.profileId;if(member.player_id&&!player.uuid)player.uuid=String(member.player_id).replaceAll('-','');save();render();setStatus('Imported '+matched+' attribute levels from profile JSON. '+shards.filter(s=>getLevel(s)===10).length+' attributes are maxed.')}
