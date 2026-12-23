@@ -1,0 +1,3492 @@
+{
+  "source": "Campionnn/SkyShards src/desc.json (MIT License)",
+  "sourceUrl": "https://github.com/Campionnn/SkyShards/blob/master/src/desc.json",
+  "updatedFrom": "master",
+  "shards": [
+    {
+      "id": "C1",
+      "attribute": "Nature Elemental",
+      "slug": "nature_elemental",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Fusing Forest Category and Common with Uncommon or higher."
+      ],
+      "description": "Grants 2–20  Health."
+    },
+    {
+      "id": "C2",
+      "attribute": "Fog Elemental",
+      "slug": "fog_elemental",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Fusing Water Category and Common with Uncommon or higher."
+      ],
+      "description": "Grants 1–10  Intelligence."
+    },
+    {
+      "id": "C3",
+      "attribute": "Light Elemental",
+      "slug": "light_elemental",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Fusing Combat Category and Common with Uncommon or higher."
+      ],
+      "description": "Grants 1–10  Strength."
+    },
+    {
+      "id": "C4",
+      "attribute": "Nocturnal Animal",
+      "slug": "nocturnal_animal",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Place Hunting Traps in Galatea. (On Land).",
+        "- Found in Fig and Mangrove Tree Gifts."
+      ],
+      "description": "Grants 1–10  Sweep during the night."
+    },
+    {
+      "id": "C5",
+      "attribute": "Cheapstake",
+      "slug": "cheapstake",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Place Hunting Traps in Murkwater Depths. (Underwater).",
+        "- Place Hunting Traps in Murkwater Shallows. (Underwater).",
+        "- Caught by Fishing in Tomb Floodway.",
+        "- Catch with a Fishing Net."
+      ],
+      "description": "Gain 1–10% more Coins from fishing treasures."
+    },
+    {
+      "id": "C6",
+      "attribute": "Animal Resistance",
+      "slug": "animal_resistance",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Howling Spirit or Pack Spirit."
+      ],
+      "description": "Grants 4–40  Defense against  Animal mobs."
+    },
+    {
+      "id": "C7",
+      "attribute": "Moonglade Mastery",
+      "slug": "moonglade_mastery",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Place Hunting Traps in Galatea. (On Land).",
+        "- Found in Fig and Mangrove Tree Gifts."
+      ],
+      "description": "Grants 10–100  Fig Fortune and 10–100  Mangrove Fortune."
+    },
+    {
+      "id": "C8",
+      "attribute": "Aquatic Resistance",
+      "slug": "aquatic_resistance",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Charm Dumpster Diver.",
+        "- Place Hunting Traps in Backwater Bayou. (Underwater)."
+      ],
+      "description": "Grants 4–40  Defense against  Aquatic mobs."
+    },
+    {
+      "id": "C9",
+      "attribute": "Experience",
+      "slug": "experience",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Lapis Zombie."
+      ],
+      "description": "Grants 10–100% more experience orbs from killing mobs."
+    },
+    {
+      "id": "C10",
+      "attribute": "Mossy Box",
+      "slug": "mossy_box",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Hunted in the Moonglade Marsh."
+      ],
+      "description": "Grants 5–50  Block Fortune."
+    },
+    {
+      "id": "C11",
+      "attribute": "Forest Fishing",
+      "slug": "forest_fishing",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Place Hunting Traps in Murkwater Depths. (Underwater).",
+        "- Place Hunting Traps in Murkwater Shallows. (Underwater).",
+        "- Caught by Fishing in Tomb Floodway.",
+        "- Catch with a Fishing Net."
+      ],
+      "description": "Grants 3–30  Fishing Speed while on Foraging Islands."
+    },
+    {
+      "id": "C12",
+      "attribute": "Skeletal Ruler",
+      "slug": "skeletal_ruler",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Chillshot or Chillblade.",
+        "- Place Hunting Traps in Wyrmgrove Tomb."
+      ],
+      "description": "Increase damage to  Skeletal mobs by 3–30% ."
+    },
+    {
+      "id": "C13",
+      "attribute": "Fortunate Farmer",
+      "slug": "fortunate_farmer",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Charm Fly."
+      ],
+      "description": "Grants 2.5–25  Farming Fortune."
+    },
+    {
+      "id": "C14",
+      "attribute": "Creature Fisher",
+      "slug": "hunter",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Bogged."
+      ],
+      "description": "Grants 0.5–5  Sea Creature Chance."
+    },
+    {
+      "id": "C15",
+      "attribute": "Arthropod Resistance",
+      "slug": "arachno_resistance",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Voracious Spider."
+      ],
+      "description": "Grants 4–40  Defense against  Arthropod mobs."
+    },
+    {
+      "id": "C16",
+      "attribute": "Happy Box",
+      "slug": "happy_box",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Fusing Shulker Family with Common or higher."
+      ],
+      "description": "Grants a 2–20% chance to obtain an extra Winter Gift when finding one."
+    },
+    {
+      "id": "C17",
+      "attribute": "Yummy",
+      "slug": "yummy",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Place Hunting Traps in Galatea. (On Land).",
+        "- Catch with a Fishing Net.",
+        "- Catch with Lasso."
+      ],
+      "description": "Grants a 10–100% chance to drop double Berries and Sea Lumies."
+    },
+    {
+      "id": "C18",
+      "attribute": "Undead Resistance",
+      "slug": "undead_resistance",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Charm Super Tank Zombie, Crypt Tank Zombie, Master Crypt Tank Zombie, or Master Super Tank Zombie."
+      ],
+      "description": "Grants 4–40  Defense against  Undead mobs."
+    },
+    {
+      "id": "C19",
+      "attribute": "Fig Sharpening",
+      "slug": "fig_sharpening",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Purchased in Agatha's Shop."
+      ],
+      "description": "Grants 5–50 Sweep towards Fig Trees. Buffed by Echo of Sharpening attribute."
+    },
+    {
+      "id": "C20",
+      "attribute": "Unity is Strength",
+      "slug": "unity_is_strength",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Tadgang.",
+        "- Place Hunting Traps in Murkwater Depths. (Underwater).",
+        "- Place Hunting Traps in Murkwater Shallows. (Underwater)."
+      ],
+      "description": "Grants 0.02–0.2  Sweep for each unique Common Attribute you own."
+    },
+    {
+      "id": "C21",
+      "attribute": "Ender Resistance",
+      "slug": "ender_resistance",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Zealot."
+      ],
+      "description": "Grants 4–40  Defense against  Ender mobs."
+    },
+    {
+      "id": "C22",
+      "attribute": "Hitman Cooldown",
+      "slug": "hitman_cooldown",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Purchased in Chocolate Shop."
+      ],
+      "description": "The cooldown of the Rabbit Hitman is reduced by 2.5–25%."
+    },
+    {
+      "id": "C23",
+      "attribute": "Bucket Lover",
+      "slug": "bucket_lover",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Place Hunting Traps in Murkwater Depths. (Underwater).",
+        "- Catch with a Fishing Net.",
+        "- Catch with Lasso."
+      ],
+      "description": "You have a 5–50% chance to gain extra Chums."
+    },
+    {
+      "id": "C24",
+      "attribute": "Tree Lurker",
+      "slug": "tree_lurker",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Fusing Bird Family with Combat Category.",
+        "- Catch with Pocket Black Hole.",
+        "- Charm Stalwart Harpy, Exalted Harpy, Venerable Harpy, or Empyrean Harpy."
+      ],
+      "description": "Increases the odds of finding monsters from Tree Gifts by 5–50%."
+    },
+    {
+      "id": "C25",
+      "attribute": "Visitor Speed",
+      "slug": "visitor_bait",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Place Hunting Traps in Galatea. (On Land).",
+        "- Floor Drop in Moonglade Marsh."
+      ],
+      "description": "Garden Visitors arrive 1–10% faster."
+    },
+    {
+      "id": "C26",
+      "attribute": "Lotus Trophy",
+      "slug": "lotus_trophy",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Place Hunting Traps in Lotus Atoll. (Underwater).",
+        "- Hunted in Lotus Atoll."
+      ],
+      "description": "Grants 1–10  Trophy Chance while in the Lotus Atoll."
+    },
+    {
+      "id": "C27",
+      "attribute": "Midas Touch",
+      "slug": "midas_touch",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Golden Ghoul."
+      ],
+      "description": "Grants 1–10 Coins per kill."
+    },
+    {
+      "id": "C28",
+      "attribute": "Crop Speed",
+      "slug": "crop_speed",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Charm Locust."
+      ],
+      "description": "Grants 1–10 Crop Growth while in The Garden."
+    },
+    {
+      "id": "C29",
+      "attribute": "Forest Strength",
+      "slug": "forest_strength",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Place Hunting Traps in Murkwater Depths. (Underwater).",
+        "- Place Hunting Traps in Murkwater Shallows. (Underwater).",
+        "- Caught by Fishing in Tomb Floodway."
+      ],
+      "description": "Grants 5–50  Strength while on Foraging Islands."
+    },
+    {
+      "id": "C30",
+      "attribute": "Blazing Resistance",
+      "slug": "blazing_resistance",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Bezal.",
+        "- Obtained from Kuudra."
+      ],
+      "description": "Grants 4–40  Defense against  Infernal mobs."
+    },
+    {
+      "id": "C31",
+      "attribute": "Woodland Resistance",
+      "slug": "woodland_resistance",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Lather Honeycomb on Mangrove Trees."
+      ],
+      "description": "Grants 4–40  Defense against  Woodland mobs."
+    },
+    {
+      "id": "C32",
+      "attribute": "Fisherman",
+      "slug": "fisherman",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Inkling."
+      ],
+      "description": "Has a 1–10% chance not to consume any bait."
+    },
+    {
+      "id": "C33",
+      "attribute": "Yog Membrane",
+      "slug": "yog_membrane",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Yog."
+      ],
+      "description": "Grants 1–10  Heat Resistance."
+    },
+    {
+      "id": "C34",
+      "attribute": "Owl Friend",
+      "slug": "owl_friend",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Fusing Bird Family with Common or higher."
+      ],
+      "description": "Your pets gain 2–20% more Pet EXP from Fann."
+    },
+    {
+      "id": "C35",
+      "attribute": "Decent Karma",
+      "slug": "decent_karma",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Fusing Axolotl Family with Water Category."
+      ],
+      "description": "Grants 2–20  Hunting Fortune towards COMMON Attributes."
+    },
+    {
+      "id": "C36",
+      "attribute": "Rotten Pickaxe",
+      "slug": "rotten_pickaxe",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Miner Zombie."
+      ],
+      "description": "Grants 3–30  Mining Speed."
+    },
+    {
+      "id": "C37",
+      "attribute": "Fortunate Miner",
+      "slug": "fortunate_miner",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch a Flitter with a Critter Capsule in the Cavern Biome of the Critter Safari.",
+        "- Floor Drop in Cavern Biome of the Critter Safari."
+      ],
+      "description": "Grants 2.5–25  Mining Fortune."
+    },
+    {
+      "id": "C38",
+      "attribute": "Lake Fishing",
+      "slug": "lake_fishing",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch a Tepid with a Critter Capsule in the Icy Biome of the Critter Safari."
+      ],
+      "description": "Grants 3–30  Fishing Speed while on Fishing Islands."
+    },
+    {
+      "id": "C39",
+      "attribute": "Mythological Resistance",
+      "slug": "mythological_resistance",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Empyrean Cretan Bull, Exalted Cretan Bull, Stalwart Cretan Bull, Blessed Cretan Bull, or Venerable Cretan Bull."
+      ],
+      "description": "Grants 4–40  Defense against ✿ Mythological mobs."
+    },
+    {
+      "id": "C40",
+      "attribute": "Queen Tracker",
+      "slug": "queen_tracker",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Charm Ant.",
+        "- Place Hunting Traps in Ant's Cave."
+      ],
+      "description": "Grants 0.5–5  Tracking towards Queen Ants."
+    },
+    {
+      "id": "C41",
+      "attribute": "Cave Fishing",
+      "slug": "cave_fishing",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch a Cavernfish with a Critter Capsule in the Cavern Biome of the Critter Safari."
+      ],
+      "description": "Grants 3–30  Fishing Speed while on Mining Islands."
+    },
+    {
+      "id": "C42",
+      "attribute": "Frozen Resistance",
+      "slug": "frozen_resistance",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch a Strongarm with a Critter Capsule in the Icy Biome of the Critter Safari.",
+        "- Floor Drop in Icy Biome of the Critter Safari."
+      ],
+      "description": "Grants 4–40  Defense against  Frozen mobs."
+    },
+    {
+      "id": "C43",
+      "attribute": "Gold Box",
+      "slug": "gold_box",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Hunted in the Torrhus Canyon."
+      ],
+      "description": "Grants 5–50 Ore Fortune."
+    },
+    {
+      "id": "C44",
+      "attribute": "Skeletal Resistance",
+      "slug": "skeletal_resistance",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Charm Haggard.",
+        "- Place Hunting Traps in Spring Shallows. (Underwater)."
+      ],
+      "description": "Grants 4–40  Defense against  Skeletal mobs."
+    },
+    {
+      "id": "C45",
+      "attribute": "Honey Speed",
+      "slug": "honey_speed",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Lather Honeycomb on Fig Trees."
+      ],
+      "description": "Trees lathered with Honeycomb attract mobs 1–10% faster."
+    },
+    {
+      "id": "C46",
+      "attribute": "Subterranean Resistance",
+      "slug": "subterranean_resistance",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch a Shyworm with a Critter Capsule in the Cavern Biome of the Critter Safari.",
+        "- Floor Drop in Cavern Biome of the Critter Safari."
+      ],
+      "description": "Grants 4–40  Defense against  Subterranean mobs."
+    },
+    {
+      "id": "C47",
+      "attribute": "Arcane Resistance",
+      "slug": "arcane_resistance",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Charm Brineling.",
+        "- Place Hunting Traps in Spring Shallows. (Underwater)."
+      ],
+      "description": "Grants 4–40  Defense against  Arcane mobs."
+    },
+    {
+      "id": "C48",
+      "attribute": "Rabbit Youth",
+      "slug": "rabbit_youth",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Fusing Bunbun Shard with Crime Family or Cocoaleech Shard."
+      ],
+      "description": "Rabbit Bro, Cousin, and Sis can have 1–10 extra levels."
+    },
+    {
+      "id": "C49",
+      "attribute": "Foraging Speed",
+      "slug": "foraging_speed",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch a Foxtrot with a Critter Capsule in the Forest Biome of the Critter Safari.",
+        "- Floor Drop in the Forest Biome of the Critter Safari."
+      ],
+      "description": "Grants 3–30  Speed while on Foraging Islands."
+    },
+    {
+      "id": "C52",
+      "attribute": "Torrhus Mastery",
+      "slug": "torrhus_mastery",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Found in Helix Tree Gifts."
+      ],
+      "description": "Grants 10–100  Helix Fortune."
+    },
+    {
+      "id": "C55",
+      "attribute": "Diurnal Animal",
+      "slug": "diurnal_animal",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Found in Helix Tree Gifts."
+      ],
+      "description": "Grants 1–10  Sweep during the day."
+    },
+    {
+      "id": "C56",
+      "attribute": "Torrhus Diver",
+      "slug": "torrhus_diver",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with a Fishing Net.",
+        "- Place Hunting Traps in Spring Path. (Underwater)."
+      ],
+      "description": "Grants 0.5–5  Pressure Resistance while on Torrhus Canyon."
+    },
+    {
+      "id": "C58",
+      "attribute": "Airborne Resistance",
+      "slug": "airborne_resistance",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Lasso."
+      ],
+      "description": "Grants 4–40  Defense against  Airborne mobs."
+    },
+    {
+      "id": "C61",
+      "attribute": "Chocolate Speed",
+      "slug": "chocolate_speed",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Place Hunting Traps in Torrhus Canyon. (On Land)."
+      ],
+      "description": "Increases your Chocolate Factory speed by 0.25–2.5%."
+    },
+    {
+      "id": "C64",
+      "attribute": "Honey Haul",
+      "slug": "honey_haul",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Found in Honeyhives."
+      ],
+      "description": "Honeyhives have a 2.5–25% chance to contain double the Honeycomb."
+    },
+    {
+      "id": "C67",
+      "attribute": "Honey Luck",
+      "slug": "honey_luck",
+      "rarity": "Common",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Lather Honeycomb on Helix Trees."
+      ],
+      "description": "Trees lathered with Honeycomb have a 5–50% chance to attract a second mob."
+    },
+    {
+      "id": "U1",
+      "attribute": "Wood Elemental",
+      "slug": "wood_elemental",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Fusing Forest Category and Uncommon with Rare or higher."
+      ],
+      "description": "Grants 2–20  Health."
+    },
+    {
+      "id": "U2",
+      "attribute": "Water Elemental",
+      "slug": "water_elemental",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Fusing Water Category and Uncommon with Rare or higher."
+      ],
+      "description": "Grants 1–10  Intelligence."
+    },
+    {
+      "id": "U3",
+      "attribute": "Stone Elemental",
+      "slug": "stone_elemental",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Fusing Combat Category and Uncommon with Rare or higher."
+      ],
+      "description": "Grants 1–10  Strength."
+    },
+    {
+      "id": "U4",
+      "attribute": "Fig Collector",
+      "slug": "fig_collector",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Unlocked from Fig Collection VII."
+      ],
+      "description": "Grants 1–10  Fig Fortune for every digit in your Fig Log collection. (Max 10M collection)"
+    },
+    {
+      "id": "U5",
+      "attribute": "Gold Bait",
+      "slug": "gold_bait",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Fusing Golden Ghoul Shard with Water Category."
+      ],
+      "description": "The cooldown of Golden Fish is reduced by 30–300s."
+    },
+    {
+      "id": "U6",
+      "attribute": "Mountain Climber",
+      "slug": "mountain_climber",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Fusing Cave Dweller Family with Combat Category."
+      ],
+      "description": "Commissions grant 1–10% more HOTM Exp."
+    },
+    {
+      "id": "U7",
+      "attribute": "Bigger Box",
+      "slug": "bigger_box",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Fusing Shulker Family with Cave Dweller Family."
+      ],
+      "description": "Grants a 5–50% chance to find an extra item in Treasure Chests and the Crystal Nucleus."
+    },
+    {
+      "id": "U8",
+      "attribute": "Good Karma",
+      "slug": "good_karma",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Fusing Newt Shard with Water Category."
+      ],
+      "description": "Grants 2–20  Hunting Fortune towards UNCOMMON Attributes."
+    },
+    {
+      "id": "U9",
+      "attribute": "Echo of Boxes",
+      "slug": "echo_of_boxes",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Fusing Shulker Family with Reptile Family."
+      ],
+      "description": "Your \"Box\" Attributes are 2–20% stronger."
+    },
+    {
+      "id": "U10",
+      "attribute": "Pest Luck",
+      "slug": "pest_luck",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Charm Field Mouse. (Guaranteed Drop)"
+      ],
+      "description": "Grants 0.5–5  Overbloom on  Pests."
+    },
+    {
+      "id": "U11",
+      "attribute": "Forest Trap",
+      "slug": "forest_trap",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Fusing Tadgang Shard with Forest Category.",
+        "- Place Hunting Traps in Galatea. (On Land).",
+        "- Hunted in Murkwater Loch."
+      ],
+      "description": "Forest Shards get caught by Traps 1–10% faster."
+    },
+    {
+      "id": "U12",
+      "attribute": "Mana Steal",
+      "slug": "mana_steal",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Rain Slime or Toxic Rain Slime."
+      ],
+      "description": "Regain 0.5–5 Mana every time you hit a monster. Cooldown: 0.5s"
+    },
+    {
+      "id": "U14",
+      "attribute": "Humanoid Ruler",
+      "slug": "humanoid_ruler_new",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Wetwing.",
+        "- Place Hunting Traps in Murkwater Depths. (Underwater).",
+        "- Place Hunting Traps in Murkwater Shallows. (Underwater)."
+      ],
+      "description": "Grants 3–30%more  Damage against  Humanoid mobs."
+    },
+    {
+      "id": "U15",
+      "attribute": "Dragon Shortbow Improvement",
+      "slug": "dragon_shortbow_improvement",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Seer."
+      ],
+      "description": "Your Dragon Shortbow gains 2–20% more  Damage while in The End."
+    },
+    {
+      "id": "U16",
+      "attribute": "Mangrove Sharpening",
+      "slug": "mangrove_sharpening",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Purchased in Agatha's Shop."
+      ],
+      "description": "Grants 10–100 Sweep towards Mangrove Trees. Buffed by Echo of Sharpening attribute."
+    },
+    {
+      "id": "U17",
+      "attribute": "Witch's Fortune",
+      "slug": "witchs_fortune",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Charm Sea Witch."
+      ],
+      "description": "Increases your chance of dropping Ingredients during the Year of the Witch by 1–10%."
+    },
+    {
+      "id": "U18",
+      "attribute": "Speed",
+      "slug": "speed",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Obsidian Defender."
+      ],
+      "description": "Grants 1–10  Speed."
+    },
+    {
+      "id": "U19",
+      "attribute": "Pest Fortune",
+      "slug": "pest_fortune",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Charm Cricket."
+      ],
+      "description": "Grants 5–50  Farming Fortune on  Pests."
+    },
+    {
+      "id": "U20",
+      "attribute": "Lost and Found",
+      "slug": "lost_and_found",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Place Hunting Traps in Murkwater Depths. (Underwater).",
+        "- Place Hunting Traps in Murkwater Shallows. (Underwater).",
+        "- Caught by Fishing in Tomb Floodway.",
+        "- Catch with a Fishing Net."
+      ],
+      "description": "Grants a 0.1–1% chance to find a Wet Book when fishing a Treasure."
+    },
+    {
+      "id": "U21",
+      "attribute": "Hunter's Fang",
+      "slug": "hunters_fangs",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Fusing Cuboa Shard with Combat Category.",
+        "- Purchased from Kiara's Shop."
+      ],
+      "description": "Your Hunting Axes gain 1–10% more stats from the weapon they hold."
+    },
+    {
+      "id": "U22",
+      "attribute": "Pest Ruler",
+      "slug": "insect_power",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Charm Praying Mantis."
+      ],
+      "description": "Grants 3–30% more  Damage against  Pest mobs."
+    },
+    {
+      "id": "U23",
+      "attribute": "Lily Tracker",
+      "slug": "lily_tracker",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Place Hunting Traps in Lotus Atoll. (On Land).",
+        "- Hunted in Lotus Atoll."
+      ],
+      "description": "Grants 1–10  Tracking on Exploding Lily Pads."
+    },
+    {
+      "id": "U24",
+      "attribute": "Undead Ruler",
+      "slug": "undead",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Charm Zombie Knight, Zombie Soldier, Zombie Commander, or Zombie Lord."
+      ],
+      "description": "Grants 3–30% more  Damage against  Undead mobs."
+    },
+    {
+      "id": "U25",
+      "attribute": "Strong Arms",
+      "slug": "strong_arms",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Place Hunting Traps in Tranquility Sanctum. (Spring or Summer).",
+        "- Obtained from Pandas in the Moonglade Marsh."
+      ],
+      "description": "Your Axe gains 3–30  Sweep on throws."
+    },
+    {
+      "id": "U26",
+      "attribute": "Dwarven Training",
+      "slug": "dwarven_training",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Treasure Hoarder.",
+        "- Place Hunting Traps in Dwarven Mines. (Underwater)."
+      ],
+      "description": "Gain 1–10% more Heart of the Mountain Exp."
+    },
+    {
+      "id": "U27",
+      "attribute": "Life Recovery",
+      "slug": "life_recovery",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Revenant Sycophant."
+      ],
+      "description": "Heals for 0.1–1% of your max health each time you kill a mob. Cooldown: 0.5s"
+    },
+    {
+      "id": "U28",
+      "attribute": "Mangrove Collector",
+      "slug": "mangrove_collector",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Unlocked from Mangrove Collection VII."
+      ],
+      "description": "Grants 1–10  Mangrove Fortune for every digit in your Mangrove Log collection. (Max 10M collection)"
+    },
+    {
+      "id": "U29",
+      "attribute": "Woodland Ruler",
+      "slug": "spirit_axe",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Ent.",
+        "- Place Hunting Traps in Murkwater Depths. (Underwater).",
+        "- Place Hunting Traps in Murkwater Shallows. (Underwater)."
+      ],
+      "description": "Grants 3–30% more  Damage against  Woodland mobs."
+    },
+    {
+      "id": "U30",
+      "attribute": "Combo",
+      "slug": "combo",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Soul of the Alpha.",
+        "- Place Hunting Traps in Howling Cave."
+      ],
+      "description": "Deal 0.1–1% more  Damage per Grandma Wolf pet combo. (Max 50 combo)"
+    },
+    {
+      "id": "U31",
+      "attribute": "Strong Legs",
+      "slug": "strong_legs",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Place Hunting Traps in Tranquility Sanctum. (Autumn or Winter).",
+        "- Obtained from Pandas in the Moonglade Marsh."
+      ],
+      "description": "Your Axe gains 3–30  Sweep on melee."
+    },
+    {
+      "id": "U32",
+      "attribute": "Infection",
+      "slug": "infection",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Magma Slug.",
+        "- Obtained from Kuudra.",
+        "- Place Hunting Traps in Crimson Isle. (Under lava)."
+      ],
+      "description": "Increases the chance of catching corrupted Sea Creatures by 0.2–2%."
+    },
+    {
+      "id": "U33",
+      "attribute": "Arthropod Ruler",
+      "slug": "arachno",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Flaming Spider."
+      ],
+      "description": "Grants 3–30% more  Damage against  Arthropod mobs."
+    },
+    {
+      "id": "U34",
+      "attribute": "Kat's Favorite",
+      "slug": "kat_favorite",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Fusing Bird Family with Uncommon or higher."
+      ],
+      "description": "Kat takes 1–10% less time to upgrade a Pet."
+    },
+    {
+      "id": "U36",
+      "attribute": "Ender Ruler",
+      "slug": "ender",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Zealot Bruiser."
+      ],
+      "description": "Grants 3–30% more  Damage against  Ender mobs."
+    },
+    {
+      "id": "U38",
+      "attribute": "Magmatic Ruler",
+      "slug": "magmatic_ruler",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Strider Surfer or Strider.",
+        "- Place Hunting Traps in Stride-Ember Fissure."
+      ],
+      "description": "Grants 3–30% more  Damage against  Magmatic mobs."
+    },
+    {
+      "id": "U39",
+      "attribute": "Battle Frog",
+      "slug": "battle_frog",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Fusing Frog Family with Combat Category."
+      ],
+      "description": "Your Frog Pet gains 3–30  Strength."
+    },
+    {
+      "id": "U40",
+      "attribute": "Infiltration",
+      "slug": "infiltration",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Fusing Bug Family with Mining Attribute Category.",
+        "- Catch with Pocket Black Hole.",
+        "- Catch with Lasso.",
+        "- Charm Earthworm."
+      ],
+      "description": "Grants 3–30  Farming Fortune if your Garden Plot currently has a  Pest in it."
+    },
+    {
+      "id": "U41",
+      "attribute": "Golden Frog",
+      "slug": "golden_frog",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with a Fishing Net."
+      ],
+      "description": "Trophy Frogs are 0.5–5% more likely to be GOLD."
+    },
+    {
+      "id": "U42",
+      "attribute": "Frozen Ruler",
+      "slug": "frozen_ruler",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch a Polaris with a Critter Capsule in the Icy Biome of the Critter Safari.",
+        "- Floor Drop in Icy Biome of the Critter Safari."
+      ],
+      "description": "Grants 3–30%more  Damage against  Frozen mobs."
+    },
+    {
+      "id": "U43",
+      "attribute": "Foraging Frog",
+      "slug": "foraging_frog",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch a Treefrog with a Critter Capsule in the Forest Biome of the Critter Safari.",
+        "- Floor Drop in the Forest Biome of the Critter Safari."
+      ],
+      "description": "Your Frog Pet gains 1–10  Foraging Fortune."
+    },
+    {
+      "id": "U44",
+      "attribute": "Compost Speed",
+      "slug": "compost_speed",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Charm Bayou Sludge.",
+        "- Place Hunting Traps in Backwater Bayou. (Underwater)."
+      ],
+      "description": "Your Composter works 1–10% faster."
+    },
+    {
+      "id": "U45",
+      "attribute": "Battle Arachnid",
+      "slug": "battle_arachnid",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch a Areita with a Critter Capsule in the Haunted Biome of the Critter Safari."
+      ],
+      "description": "Your Spider Pet and Tarantula Pet gain 2–20  Crit Damage."
+    },
+    {
+      "id": "U46",
+      "attribute": "Airborne Ruler",
+      "slug": "airborne_ruler",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch a Bluebird with a Critter Capsule in the Forest Biome of the Critter Safari."
+      ],
+      "description": "Grants 3–30%more  Damage against  Airborne mobs."
+    },
+    {
+      "id": "U47",
+      "attribute": "Flexible Fisher",
+      "slug": "flexible_fisher",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Purchased in Sanger's Shop."
+      ],
+      "description": "Increases your chance of catching Flexbones by 2.5–25% while in the Tomb Floodway."
+    },
+    {
+      "id": "U48",
+      "attribute": "Arcane Ruler",
+      "slug": "arcane_ruler",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch a Duplico with a Critter Capsule in the Haunted Biome of the Critter Safari."
+      ],
+      "description": "Grants 3–30%more  Damage against  Arcane mobs."
+    },
+    {
+      "id": "U49",
+      "attribute": "Buckle Fisher",
+      "slug": "buckle_fisher",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch a Litterbug with a Critter Capsule in the Haunted Biome of the Critter Safari.",
+        "- Floor Drop in Haunted Biome of the Critter Safari."
+      ],
+      "description": "Junk catches are 1–10% more likely to be GREAT."
+    },
+    {
+      "id": "U50",
+      "attribute": "Titanoboa Tracker",
+      "slug": "titanoboa_tracker",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with a Fishing Net.",
+        "- Place Hunting Traps in Spring Depths. (Underwater).",
+        "- Place Hunting Traps in Spring Shallows. (Underwater)."
+      ],
+      "description": "Grants 0.5–5  Tracking towards Titanoboa."
+    },
+    {
+      "id": "U51",
+      "attribute": "Zealot Tracker",
+      "slug": "zealot_tracker",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch a Gazer with a Critter Capsule in the Haunted Biome of the Critter Safari."
+      ],
+      "description": "Grants 0.5–5  Tracking towards Special Zealots."
+    },
+    {
+      "id": "U52",
+      "attribute": "Visitor Honey",
+      "slug": "visitor_honey",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch a Honeybug with a Critter Capsule in the Forest Biome of the Critter Safari.",
+        "- Floor Drop in the Forest Biome of the Critter Safari."
+      ],
+      "description": "Garden Visitors have a 0.25–2.5% chance to bring Honey Jar."
+    },
+    {
+      "id": "U53",
+      "attribute": "Yeti Tracker",
+      "slug": "yeti_tracker",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch a Shuddersquid with a Critter Capsule in the Icy Biome of the Critter Safari."
+      ],
+      "description": "Grants 0.5–5  Tracking towards Yeti."
+    },
+    {
+      "id": "U55",
+      "attribute": "Soul Snatcher",
+      "slug": "soul_snatcher",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch a Solsnatcher with a Critter Capsule in the Haunted Biome of the Critter Safari.",
+        "- Floor Drop in Haunted Biome of the Critter Safari."
+      ],
+      "description": "Mobs are 1–10% more likely to drop their soul when killed."
+    },
+    {
+      "id": "U56",
+      "attribute": "Bucket Greed",
+      "slug": "bucket_greed",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with a Fishing Net.",
+        "- Catch with Lasso.",
+        "- Place Hunting Traps in Torrhus Canyon. (On Land).",
+        "- Place Hunting Traps in Spring Depths. (Underwater).",
+        "- Place Hunting Traps in Spring Shallows. (Underwater).",
+        "- Place Hunting Traps in Torrhus Springs. (On Land)."
+      ],
+      "description": "Your Chums give 10–100% extra Coins when deposited into any bucket."
+    },
+    {
+      "id": "U57",
+      "attribute": "Honey Serendipity",
+      "slug": "honey_serendipity",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Unlocked from Honeycomb Collection IV."
+      ],
+      "description": "Grants a 0.5–5% chance to instantly attract a mob when lathering a Tree with Honeycomb."
+    },
+    {
+      "id": "U58",
+      "attribute": "Subterranean Ruler",
+      "slug": "subterranean_ruler",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch a Driftling with a Critter Capsule in the Cavern Biome of the Critter Safari."
+      ],
+      "description": "Grants 3–30%more  Damage against  Subterranean mobs."
+    },
+    {
+      "id": "U59",
+      "attribute": "Lily Puncher",
+      "slug": "lily_puncher",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Place Hunting Traps in Lotus Atoll. (On Land).",
+        "- Place Hunting Traps in Lotus Atoll. (Underwater).",
+        "- Hunted in Lotus Atoll."
+      ],
+      "description": "Punching Exploding Lily Pads applies 5–50% more force."
+    },
+    {
+      "id": "U60",
+      "attribute": "Mythological Ruler",
+      "slug": "mythological_ruler",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Stalwart Minos Hunter, Venerable Minos Hunter, Blessed Minos Hunter, Empyrean Minos Hunter, Exalted Minos Hunter, or Minos Hunter."
+      ],
+      "description": "Grants 3–30%more  Damage against  Mythological mobs."
+    },
+    {
+      "id": "U61",
+      "attribute": "Builder Discount",
+      "slug": "builder_discount",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch a Woodchucker with a Critter Capsule in the Forest Biome of the Critter Safari."
+      ],
+      "description": "Reduces the cost of items in the Builder's Shop by 1–10%."
+    },
+    {
+      "id": "U62",
+      "attribute": "Starlyn Training",
+      "slug": "starlyn_training",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with a Fishing Net.",
+        "- Place Hunting Traps in Spring Shallows. (Underwater)."
+      ],
+      "description": "Gain 0.5–5% more points in Starlyn Contests."
+    },
+    {
+      "id": "U63",
+      "attribute": "Visitor Compost",
+      "slug": "visitor_compost",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Parched.",
+        "- Lather Honeycomb on Helix Trees."
+      ],
+      "description": "Garden Visitors have a 0.25–2.5% chance to bring Compost."
+    },
+    {
+      "id": "U64",
+      "attribute": "Bartender Discount",
+      "slug": "bartender_discount",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch a Bloodbat with a Critter Capsule in the Haunted Biome of the Critter Safari."
+      ],
+      "description": "Reduces the cost of items in the Bartender's Shop by 1–10%."
+    },
+    {
+      "id": "U65",
+      "attribute": "Combat Trap",
+      "slug": "combat_trap",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Fusing Tadgang Shard with Combat Category.",
+        "- Hunted in Torrhus Springs.",
+        "- Place Hunting Traps in Spring Path.",
+        "- Place Hunting Traps in Torrhus Springs. (On Land)."
+      ],
+      "description": "Combat Shards get caught by Traps 1–10% faster."
+    },
+    {
+      "id": "U67",
+      "attribute": "Visitor Cheese",
+      "slug": "visitor_cheese",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Lather Honeycomb on Mangrove Trees."
+      ],
+      "description": "Garden Visitors have a 0.25–2.5% chance to bring Tasty Cheese."
+    },
+    {
+      "id": "U68",
+      "attribute": "Galatea Training",
+      "slug": "galatea_training",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with a Fishing Net.",
+        "- Place Hunting Traps in Hotspot Haven. (Underwater).",
+        "- Place Hunting Traps in Spring Depths. (Underwater)."
+      ],
+      "description": "Gain 1–10% more Heart of the Forest Exp."
+    },
+    {
+      "id": "U69",
+      "attribute": "Bayou Treasure",
+      "slug": "bayou_treasure",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole."
+      ],
+      "description": "Grants 0.1–1  Treasure Chance while in the Backwater Bayou."
+    },
+    {
+      "id": "U70",
+      "attribute": "Visitor Plant",
+      "slug": "visitor_plant",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Purchased in Sanger's Shop."
+      ],
+      "description": "Garden Visitors have a 0.25–2.5% chance to bring Plant Matter."
+    },
+    {
+      "id": "U71",
+      "attribute": "Animal Ruler",
+      "slug": "animal_ruler",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Charm Sprawl.",
+        "- Place Hunting Traps in Spring Shallows. (Underwater)."
+      ],
+      "description": "Grants 3–30%more  Damage against  Animal mobs."
+    },
+    {
+      "id": "U72",
+      "attribute": "Tiki Tracker",
+      "slug": "tiki_tracker",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole."
+      ],
+      "description": "Grants 0.5–5  Tracking towards Wiki Tiki."
+    },
+    {
+      "id": "U73",
+      "attribute": "Fiesta Fortune",
+      "slug": "fiesta_fortune",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Purchased from Brynmor's Shop while Mayor Cole's Mining Fiesta perk is active."
+      ],
+      "description": "Grants 5–50  Gemstone Fortune while Mayor Cole's Mining Fiesta perk is active."
+    },
+    {
+      "id": "U75",
+      "attribute": "Construct Ruler",
+      "slug": "construct_ruler",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole."
+      ],
+      "description": "Grants 3–30%more  Damage against  Construct mobs."
+    },
+    {
+      "id": "U76",
+      "attribute": "Helix Timber",
+      "slug": "forest_felling",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Purchased in Miria's Shop."
+      ],
+      "description": "Grants 0.1–1  Timber on Helix Trees."
+    },
+    {
+      "id": "U78",
+      "attribute": "Mite Spawner",
+      "slug": "mite_spawner",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Honeymite.",
+        "- Lather Honeycomb on Fig Trees."
+      ],
+      "description": "Grants a 2.5–25% chance to spawn an additional Nest Endermite when mining Ender Nodes."
+    },
+    {
+      "id": "U79",
+      "attribute": "Elusive Ruler",
+      "slug": "elusive_ruler",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Fusing Ant Shard with Queen Bee Shard.",
+        "- Charm Queen Ant. (Guaranteed Drop)",
+        "- Place Hunting Traps in Ant's Cave."
+      ],
+      "description": "Grants 3–30%more  Damage against  Elusive mobs."
+    },
+    {
+      "id": "U82",
+      "attribute": "Helix Collector",
+      "slug": "helix_collector",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Unlocked from Helix Collection VII."
+      ],
+      "description": "Grants 1–10  Helix Fortune for every digit in your Helix Log collection. (Max 10M collection)"
+    },
+    {
+      "id": "U85",
+      "attribute": "Ticket Discount",
+      "slug": "ticket_discount",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Unlocked from Ruby Veilshroom Collection IV."
+      ],
+      "description": "Upgrading Safari Tickets at the Safari Manager costs 1–10% less Forest Essence."
+    },
+    {
+      "id": "U88",
+      "attribute": "Visitor Dung",
+      "slug": "visitor_dung",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Place Hunting Traps in Torrhus Canyon. (On Land).",
+        "- Place Hunting Traps in Spring Path.",
+        "- Floor Drop in Torrhus Canyon."
+      ],
+      "description": "Garden Visitors have a 0.25–2.5% chance to bring Dung."
+    },
+    {
+      "id": "U91",
+      "attribute": "Sprayonator Serendipity",
+      "slug": "sprayonator_serendipity",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Charm Rat."
+      ],
+      "description": "Grants a 1–10% chance for  Pests to drop an extra Sprayonator Material."
+    },
+    {
+      "id": "U94",
+      "attribute": "Bonus Pest Chance",
+      "slug": "bonus_pest_chance",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Charm Slug."
+      ],
+      "description": "Grants 1–10  Bonus Pest Chance."
+    },
+    {
+      "id": "U97",
+      "attribute": "Filter Upgrade",
+      "slug": "filter_upgrade",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Charm Mite."
+      ],
+      "description": "Increases the effects of your Atmospheric Filter by 2–20%."
+    },
+    {
+      "id": "U100",
+      "attribute": "Pest Cooldown",
+      "slug": "pest_cooldown",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Charm Moth."
+      ],
+      "description": "Reduces the spawn cooldown of  Pests by 0.5–5s."
+    },
+    {
+      "id": "U103",
+      "attribute": "Enchanted Farmer",
+      "slug": "enchanted_farmer",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Charm Mosquito."
+      ],
+      "description": "Grants a 0.001–0.01% chance to find an Enchanted Crop while Farming."
+    },
+    {
+      "id": "U106",
+      "attribute": "Legendary Rabbit Luck",
+      "slug": "legendary_rabbit_luck",
+      "rarity": "Uncommon",
+      "howToHunt": [
+        "- Purchased in Chocolate Shop."
+      ],
+      "description": "Increases your chance of finding LEGENDARY Rabbits during Hoppity's Hunt by 1–10%."
+    },
+    {
+      "id": "R1",
+      "attribute": "Forest Elemental",
+      "slug": "forest_elemental",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Forest Category and Rare with Epic or higher."
+      ],
+      "description": "Grants 2–20  Health."
+    },
+    {
+      "id": "R2",
+      "attribute": "Torrent Elemental",
+      "slug": "torrent_elemental",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Water Category and Rare with Epic or higher."
+      ],
+      "description": "Grants 1–10  Intelligence."
+    },
+    {
+      "id": "R3",
+      "attribute": "Lightning Elemental",
+      "slug": "lightning_elemental",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Combat Category and Rare with Epic or higher."
+      ],
+      "description": "Grants 1–10  Strength."
+    },
+    {
+      "id": "R4",
+      "attribute": "Animal Expertise",
+      "slug": "animal_expertise",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Panda Family with Uncommon or higher."
+      ],
+      "description": "Grants 10–100  Foraging Fortune."
+    },
+    {
+      "id": "R5",
+      "attribute": "Frog Legs",
+      "slug": "frog_legs",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Frog Family with Forest Category and Uncommon or higher."
+      ],
+      "description": "Frogs have a 10–100% chance to jump 1 less time."
+    },
+    {
+      "id": "R6",
+      "attribute": "Essence of Ice",
+      "slug": "ice_essence",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Glacite Walker."
+      ],
+      "description": "Gain 1–10% more Ice Essence."
+    },
+    {
+      "id": "R7",
+      "attribute": "Beacon Zealot",
+      "slug": "beacon_zealot",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Obtained by Tuning the Moonglade Beacon."
+      ],
+      "description": "The effects of Galatea's beacons are 10–100% stronger on you. Gain a 0.1–1% chance to find Signal Enhancers in Tree Gifts."
+    },
+    {
+      "id": "R8",
+      "attribute": "Great Karma",
+      "slug": "great_karma",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Lizard Family with Water Category and Uncommon or higher."
+      ],
+      "description": "Grants 1–10  Hunting Fortune towards RARE Attributes."
+    },
+    {
+      "id": "R9",
+      "attribute": "Hunter's Pressure",
+      "slug": "hunters_pressure",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Viper Shard with Combat Category and Uncommon or higher."
+      ],
+      "description": "Your Black Holes capture creatures 5–50% faster."
+    },
+    {
+      "id": "R10",
+      "attribute": "Fancy Visit",
+      "slug": "fancy_visit",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Place Hunting Traps in Galatea. (On Land).",
+        "- Floor Drop in Moonglade Marsh."
+      ],
+      "description": "RARE and above Garden Visitors have a 1–10% higher chance to arrive."
+    },
+    {
+      "id": "R11",
+      "attribute": "Moonglade Serendipity",
+      "slug": "moonglade_serendipity",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Place Hunting Traps in Murkwater Depths. (Underwater).",
+        "- Place Hunting Traps in Murkwater Shallows. (Underwater).",
+        "- Caught by Fishing in Moonglade Marsh."
+      ],
+      "description": "Increases the odds of finding rare items in Tree Gifts at Moonglade Marsh by 2–20%."
+    },
+    {
+      "id": "R13",
+      "attribute": "Catacombs Box",
+      "slug": "catacomb_box",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Shulker Family with Wither Shard."
+      ],
+      "description": "Increases the quality of boss rewards in The Catacombs by 1–10 ."
+    },
+    {
+      "id": "R15",
+      "attribute": "Bone Font",
+      "slug": "bone_font",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Lapis Zombie Shard with Rare or higher."
+      ],
+      "description": "Grants a 2–20% extra chance of finding Level 6+ books or higher in Superpairs."
+    },
+    {
+      "id": "R16",
+      "attribute": "Crop Bug",
+      "slug": "crop_bug",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Charm Beetle."
+      ],
+      "description": "Grants 1–10  Overbloom which increases your chances of dropping RARE CROPS."
+    },
+    {
+      "id": "R18",
+      "attribute": "Undead Fortune",
+      "slug": "humanoid_ruler",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Seacurse, Hydrospear, or Tidetot.",
+        "- Place Hunting Traps in Drowned Reliquary."
+      ],
+      "description": "Grants 0.5–5  Magic Find against  Undead mobs."
+    },
+    {
+      "id": "R19",
+      "attribute": "Helix Sharpening",
+      "slug": "helix_sharpening",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Purchased in Miria's Shop."
+      ],
+      "description": "Grants 15–150 Sweep towards Helix Trees. Buffed by Echo of Sharpening attribute."
+    },
+    {
+      "id": "R21",
+      "attribute": "Atomized Mithril",
+      "slug": "atomized_mithril",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Star Sentry."
+      ],
+      "description": "Gain 1–10% extra Mithril Powder."
+    },
+    {
+      "id": "R22",
+      "attribute": "Kuudra's Box",
+      "slug": "kuudra_box",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Shulker Family with Demon Family."
+      ],
+      "description": "Gives 5–50% chance to have an extra Kuudra Teeth in the Paid Reward Chest."
+    },
+    {
+      "id": "R23",
+      "attribute": "Dwarven Serendipity",
+      "slug": "dwarven_serendipity",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Place Hunting Traps in Dwarven Mines. (Underwater).",
+        "- Caught by Fishing in Dwarven Mines."
+      ],
+      "description": "Increases the chance to find Golden and Diamond Goblins by 10–100%."
+    },
+    {
+      "id": "R24",
+      "attribute": "Essence of Arthropods",
+      "slug": "spider_essence",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Charm Arachne.",
+        "- Obtained from Arachne."
+      ],
+      "description": "Gain 1–10% more Spider Essence."
+    },
+    {
+      "id": "R25",
+      "attribute": "Cookie Eater",
+      "slug": "cookie_eater",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Purchased in the Bits Shop."
+      ],
+      "description": "5–50% of your Booster Cookie Bits are gained up front."
+    },
+    {
+      "id": "R26",
+      "attribute": "Essence of Crimson",
+      "slug": "crimson_essence",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Charm Lava Leech."
+      ],
+      "description": "Gain 1–10% more Crimson Essence."
+    },
+    {
+      "id": "R27",
+      "attribute": "Essence of Unliving",
+      "slug": "undead_essence",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Dropped by Revenant Horror."
+      ],
+      "description": "Gain 1–10% more Undead Essence."
+    },
+    {
+      "id": "R28",
+      "attribute": "Catacombs Cap",
+      "slug": "catacombs_cap",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Soul of the Alpha Shard with Epic or higher."
+      ],
+      "description": "Increases your  Speed Cap by 5–50 while in The Catacombs."
+    },
+    {
+      "id": "R29",
+      "attribute": "Crystal Serendipity",
+      "slug": "crystal_serendipity",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Place Hunting Traps in Crystal Hollows. (Underwater).",
+        "- Caught by Fishing in Crystal Hollows."
+      ],
+      "description": "Treasure Chests you find in the Crystal Hollows have a 1–10% chance to double their loot."
+    },
+    {
+      "id": "R30",
+      "attribute": "Deadeye",
+      "slug": "deadeye",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Lapis Skeleton Shard with Rare or higher.",
+        "- Charm Skeletor."
+      ],
+      "description": "Increases damage from ranged weapons by 2.5–25%."
+    },
+    {
+      "id": "R31",
+      "attribute": "Atomized Crystals",
+      "slug": "atomized_crystals",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Charm Thyst.",
+        "- Place Hunting Traps in Crystal Hollows Jungle."
+      ],
+      "description": "Gain 1–10% extra Gemstone Powder."
+    },
+    {
+      "id": "R32",
+      "attribute": "Diamond Frog",
+      "slug": "diamond_frog",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch with a Fishing Net."
+      ],
+      "description": "Trophy Frogs are 0.5–5% more likely to be DIAMOND."
+    },
+    {
+      "id": "R33",
+      "attribute": "Quartz Speed",
+      "slug": "quartz_speed",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Troglobyte Shard with Cave Dweller Family or Abyssal Lanternfish Shard."
+      ],
+      "description": "Grants 10–100  Mining Speed while any Weather is active."
+    },
+    {
+      "id": "R34",
+      "attribute": "Accessory Size",
+      "slug": "accessory_size",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Shulker Family and Rare or higher with Rare or higher."
+      ],
+      "description": "Grants 1–10 extra Accessory Bag slots."
+    },
+    {
+      "id": "R35",
+      "attribute": "Winter's Serendipity",
+      "slug": "winter_serendipity",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Place Hunting Traps in Jerry's Workshop. (Underwater)."
+      ],
+      "description": "Increases the odds of finding rare items in Winter Gifts by 2–20%."
+    },
+    {
+      "id": "R36",
+      "attribute": "Lifeline",
+      "slug": "lifeline",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Kada Knight.",
+        "- Obtained from Kuudra."
+      ],
+      "description": "When under 20% maximum HP, your  Damage and  Defense increase by 2.5–25%."
+    },
+    {
+      "id": "R37",
+      "attribute": "Chop",
+      "slug": "chop",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Found in Fig and Mangrove Tree Gifts."
+      ],
+      "description": "Grants a 10–100% chance to Chop an extra log, on top of the ones you swept."
+    },
+    {
+      "id": "R38",
+      "attribute": "Rabbit Crew",
+      "slug": "rabbit_crew",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Carrot King."
+      ],
+      "description": "Your Chocolate Factory gains 5–50 more Chocolate per second."
+    },
+    {
+      "id": "R39",
+      "attribute": "Breeze",
+      "slug": "breeze",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Wither Spectre.",
+        "- Obtained from Kuudra."
+      ],
+      "description": "When you haven't been damaged in the last 5s or more, your mana costs are decreased by 1–10%."
+    },
+    {
+      "id": "R40",
+      "attribute": "Battle Tracker",
+      "slug": "battle_tracker",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Purchased in Sanger's Shop."
+      ],
+      "description": "Grants 0.5–5  Tracking while on Combat Islands."
+    },
+    {
+      "id": "R42",
+      "attribute": "Ignition",
+      "slug": "ignition",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Matcho.",
+        "- Obtained from Kuudra."
+      ],
+      "description": "Increases the duration of fire damage that you inflict on enemies by 30–300%."
+    },
+    {
+      "id": "R43",
+      "attribute": "Visitor Copper",
+      "slug": "pretty_clothes",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Earthworm Shard with Invisibug Shard."
+      ],
+      "description": "Gain 1–10% more Copper from Garden Visitors."
+    },
+    {
+      "id": "R44",
+      "attribute": "Extreme Pressure",
+      "slug": "extreme_pressure",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Place Hunting Traps in Squid Cave. (Underwater).",
+        "- Catch with a Fishing Net."
+      ],
+      "description": "Grants 1–10  Pressure Resistance."
+    },
+    {
+      "id": "R45",
+      "attribute": "Pure Reptile",
+      "slug": "pure_reptile",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Purchased from Kiara's Shop."
+      ],
+      "description": "Grants a 2–20% chance to double shards from a Reptile Fusion."
+    },
+    {
+      "id": "R46",
+      "attribute": "Animal Fortune",
+      "slug": "animal_fortune",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Groundhog Shard with Honeyhog Shard."
+      ],
+      "description": "Grants 0.5–5  Magic Find against  Animal mobs."
+    },
+    {
+      "id": "R47",
+      "attribute": "Berry Enjoyer",
+      "slug": "berry_enjoyer",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Frog Family with Forest Category and Rare or higher."
+      ],
+      "description": "Berries have a 10–100% chance to grant you double points in Starlyn Contests."
+    },
+    {
+      "id": "R49",
+      "attribute": "Essence of the Forest",
+      "slug": "forest_essence",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Phanpyre and Phanflare Shards with Rare or higher.",
+        "- Catch with Pocket Black Hole.",
+        "- Catch with Lasso.",
+        "- Charm Dreadwing.",
+        "- Place Hunting Traps in Galatea. (On Land).",
+        "- Found in Fig and Mangrove Tree Gifts."
+      ],
+      "description": "Gain 1–10% more Forest Essence."
+    },
+    {
+      "id": "R50",
+      "attribute": "Deep Diving",
+      "slug": "deep_diving",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Place Hunting Traps in Murkwater Depths. (Underwater).",
+        "- Catch with a Fishing Net."
+      ],
+      "description": "Grants 1–10  Respiration."
+    },
+    {
+      "id": "R51",
+      "attribute": "Atomized Glacite",
+      "slug": "atomized_glacite",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Quartzfang Shard with Cave Dweller Family or Silentdepth Shard."
+      ],
+      "description": "Gain 1–10% extra Glacite Powder."
+    },
+    {
+      "id": "R52",
+      "attribute": "Fungy Luck",
+      "slug": "fungy_luck",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Cave Dweller Family with Forest Category and Epic or higher."
+      ],
+      "description": "Gain a 10–100% chance to gain an additional Chisel charge upon starting the Fossil Excavator."
+    },
+    {
+      "id": "R53",
+      "attribute": "Eelastic",
+      "slug": "eelastic",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Purchased from Kiara's Shop.",
+        "- Caught by Fishing in Moonglade Marsh."
+      ],
+      "description": "Increase Pull by 1–10 when using your Fishing Nets."
+    },
+    {
+      "id": "R54",
+      "attribute": "Hunter's Grasp",
+      "slug": "hunters_grasp",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Python Shard with Combat Category and Uncommon or higher."
+      ],
+      "description": "Your Black Holes gain 1–10%  Hunting Fortune."
+    },
+    {
+      "id": "R55",
+      "attribute": "Critter Fortune",
+      "slug": "critter_fortune",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Lather Honeycomb on Fig Trees."
+      ],
+      "description": "Grants 0.5–5  Magic Find against  Critter mobs."
+    },
+    {
+      "id": "R56",
+      "attribute": "Blazing Fortune",
+      "slug": "blazing_fortune",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Lava Flame.",
+        "- Obtained from Kuudra.",
+        "- Place Hunting Traps in Crimson Isle. (Under lava)."
+      ],
+      "description": "Grants 1–10  Magic Find on  Magmatic mobs."
+    },
+    {
+      "id": "R57",
+      "attribute": "Essence of Dragons",
+      "slug": "dragon_essence",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Dropped by Dragons on The End."
+      ],
+      "description": "Gain 1–10% more Dragon Essence."
+    },
+    {
+      "id": "R58",
+      "attribute": "Battle Experience",
+      "slug": "battle_experience",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Bird Family with Rare or higher."
+      ],
+      "description": "Pets gain 1–10% more EXP from Combat."
+    },
+    {
+      "id": "R59",
+      "attribute": "Crimson Serendipity",
+      "slug": "crimson_serendipity",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Place Hunting Traps in Crimson Isle. (Under lava).",
+        "- Caught by Fishing in Crimson Isle."
+      ],
+      "description": "Increase the odds of finding a Vanquisher by 2–20%."
+    },
+    {
+      "id": "R60",
+      "attribute": "Essence of Wither",
+      "slug": "wither_essence",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Obtained from Catacombs Floor VII and Master Catacombs Floor VII."
+      ],
+      "description": "Gain 1–10% more Wither Essence."
+    },
+    {
+      "id": "R61",
+      "attribute": "Echo of Sharpening",
+      "slug": "echo_of_sharpening",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Purchased from Kiara's Shop."
+      ],
+      "description": "Your Sharpening Attributes are 2–20% stronger."
+    },
+    {
+      "id": "R62",
+      "attribute": "Construct Fortune",
+      "slug": "construct_fortune",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Creation Family and Epic or higher with Shrieky Tiki, Sneaky Tiki, and Cheeky Tiki Shards.",
+        "- Charm Wiki Tiki. (Guaranteed Drop)"
+      ],
+      "description": "Grants 0.5–5  Magic Find against  Construct mobs."
+    },
+    {
+      "id": "R63",
+      "attribute": "Mythological Fortune",
+      "slug": "mythological_fortune",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Exalted Minotaur, Venerable Minotaur, or Empyrean Minotaur."
+      ],
+      "description": "Grants 0.5–5  Magic Find against  Mythological mobs."
+    },
+    {
+      "id": "R64",
+      "attribute": "Cubic Fortune",
+      "slug": "cubic_fortune",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Lather Honeycomb on Helix Trees."
+      ],
+      "description": "Grants 0.5–5  Magic Find against  Cubic mobs."
+    },
+    {
+      "id": "R65",
+      "attribute": "Boot Fisher",
+      "slug": "boot_fisher",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Trash Lover Family with Bug Family and Uncommon or higher."
+      ],
+      "description": "Junk catches are 1–10% more likely to be OUTSTANDING."
+    },
+    {
+      "id": "R66",
+      "attribute": "Sleepy Spread",
+      "slug": "sleepy_spread",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch a Snoozle with a Critter Capsule in the Cavern Biome of the Critter Safari."
+      ],
+      "description": "Grants 1–10  Mining Spread."
+    },
+    {
+      "id": "R67",
+      "attribute": "Flying Fortune",
+      "slug": "flying_fortune",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch a Parakeet with a Critter Capsule in the Forest Biome of the Critter Safari."
+      ],
+      "description": "Grants 0.5–5  Magic Find on  Airborne mobs."
+    },
+    {
+      "id": "R68",
+      "attribute": "Thunder Speed",
+      "slug": "thunder_speed",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Charm Thunder. (Guaranteed Drop)"
+      ],
+      "description": "Your Thunder, Storm, and Hurricane Bottles fill 1–10% faster."
+    },
+    {
+      "id": "R69",
+      "attribute": "Cavernous Tracker",
+      "slug": "cavernous_tracker",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch a Rockmite with a Critter Capsule in the Cavern Biome of the Critter Safari."
+      ],
+      "description": "Grants 0.5–5  Tracking while on Mining Islands."
+    },
+    {
+      "id": "R70",
+      "attribute": "Floor Fortune",
+      "slug": "floor_fortune",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Fusing Queen Ant Shard with King Cobra Shard."
+      ],
+      "description": "Grants a 0.1–1% chance to gain double loot from Floor Drops."
+    },
+    {
+      "id": "R72",
+      "attribute": "Scrap Chance",
+      "slug": "scrap_chance",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch a Scrappy with a Critter Capsule in the Cavern Biome of the Critter Safari."
+      ],
+      "description": "Increases your chance of finding a Suspicious Scrap while mining in the Glacite Mineshafts by 1–10%."
+    },
+    {
+      "id": "R73",
+      "attribute": "Elusive Fortune",
+      "slug": "elusive_fortune",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Play Hide and Seek with Hideyho in the Haunted Biome of the Critter Safari."
+      ],
+      "description": "Grants 0.5–5  Magic Find on  Elusive mobs."
+    },
+    {
+      "id": "R74",
+      "attribute": "Great Treasure",
+      "slug": "great_treasure",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch a Mantis Shrimp with a Critter Capsule in the Icy Biome of the Critter Safari."
+      ],
+      "description": "Treasure catches are 1–10% more likely to be GREAT."
+    },
+    {
+      "id": "R75",
+      "attribute": "Subterranean Fortune",
+      "slug": "subterranean_fortune",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch a Chuckwalla with a Critter Capsule in the Cavern Biome of the Critter Safari."
+      ],
+      "description": "Grants 0.5–5  Magic Find on  Subterranean mobs."
+    },
+    {
+      "id": "R76",
+      "attribute": "Woodland Fortune",
+      "slug": "woodland_fortune",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch a Hideonfloor with a Critter Capsule in the Forest Biome of the Critter Safari."
+      ],
+      "description": "Grants 0.5–5  Magic Find on  Woodland mobs."
+    },
+    {
+      "id": "R77",
+      "attribute": "Greedy Goblin",
+      "slug": "greedy_goblin",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch a Gimmiegold with a Critter Capsule in the Haunted Biome of the Critter Safari."
+      ],
+      "description": "Your Goblin Pet gains 1–10  Ore Fortune."
+    },
+    {
+      "id": "R78",
+      "attribute": "Frozen Fortune",
+      "slug": "frozen_fortune",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch a Billygoat with a Critter Capsule in the Icy Biome of the Critter Safari."
+      ],
+      "description": "Grants 0.5–5  Magic Find on  Frozen mobs."
+    },
+    {
+      "id": "R79",
+      "attribute": "Arcane Fortune",
+      "slug": "arcane_fortune",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch a Hideonwall with a Critter Capsule in the Haunted Biome of the Critter Safari."
+      ],
+      "description": "Grants 0.5–5  Magic Find on  Arcane mobs."
+    },
+    {
+      "id": "R80",
+      "attribute": "Underwater Tracker",
+      "slug": "underwater_tracker",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch a Nozzlenose with a Critter Capsule in the Icy Biome of the Critter Safari."
+      ],
+      "description": "Grants 0.5–5  Tracking while on Fishing Islands."
+    },
+    {
+      "id": "R81",
+      "attribute": "Refined Luck",
+      "slug": "refined_luck",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Charm Stoneworm."
+      ],
+      "description": "Increases your chance of finding Refined Minerals during Mining Fiestas by 1–10%."
+    },
+    {
+      "id": "R82",
+      "attribute": "Foraging Tracker",
+      "slug": "foraging_tracker",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch a Fluffling with a Critter Capsule in the Forest Biome of the Critter Safari."
+      ],
+      "description": "Grants 0.5–5  Tracking while on Foraging Islands."
+    },
+    {
+      "id": "R83",
+      "attribute": "Torrhus Serendipity",
+      "slug": "torrhus_serendipity",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Caught by Fishing in Torrhus Canyon.",
+        "- Place Hunting Traps in Hotspot Haven. (Underwater).",
+        "- Place Hunting Traps in Spring Depths. (Underwater)."
+      ],
+      "description": "Increases the odds of finding rare items in Tree Gifts at Torrhus Canyon by 2–20%."
+    },
+    {
+      "id": "R84",
+      "attribute": "Mutation Serendipity",
+      "slug": "mutation_serendipity",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Zombuddy."
+      ],
+      "description": "Mutations have a 0.1–1% chance to instantly re-mutate at their first growth phase when harvested."
+    },
+    {
+      "id": "R85",
+      "attribute": "Forest Serendipity",
+      "slug": "forest_serendipity",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Found in Helix Tree Gifts."
+      ],
+      "description": "Grants a 0.1–1% chance for Tree Gifts to contain double loot."
+    },
+    {
+      "id": "R86",
+      "attribute": "Essence of Fossils",
+      "slug": "essence_of_fossils",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch a Troodon with a Critter Capsule in the Icy Biome of the Critter Safari."
+      ],
+      "description": "Gain 1–10% more Fossil Essence."
+    },
+    {
+      "id": "R87",
+      "attribute": "Arthropod Fortune",
+      "slug": "arthropod_fortune",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Purchased in Sanger's Shop."
+      ],
+      "description": "Grants 0.5–5  Magic Find against  Arthropod mobs."
+    },
+    {
+      "id": "R88",
+      "attribute": "Atomized Whispers",
+      "slug": "atomized_whispers",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch with Lasso."
+      ],
+      "description": "Gain 1–10% extra Whispers."
+    },
+    {
+      "id": "R89",
+      "attribute": "Aquatic Fortune",
+      "slug": "aquatic_fortune",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Caught by Fishing in Hotspot Haven.",
+        "- Place Hunting Traps in Hotspot Haven. (Underwater)."
+      ],
+      "description": "Grants 0.5–5  Magic Find against  Aquatic mobs."
+    },
+    {
+      "id": "R91",
+      "attribute": "Rekindle",
+      "slug": "rekindle",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Lather Honeycomb on Mangrove Trees."
+      ],
+      "description": "Killing a Bat has a 10–100% chance to add 1 Bonus Score to your Dungeon Run. Limit of +1 Score per run"
+    },
+    {
+      "id": "R92",
+      "attribute": "Echo of Buckets",
+      "slug": "echo_of_buckets",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch with a Fishing Net.",
+        "- Catch with Lasso.",
+        "- Place Hunting Traps in Spring Depths. (Underwater).",
+        "- Place Hunting Traps in Spring Shallows. (Underwater).",
+        "- Place Hunting Traps in Torrhus Springs. (On Land)."
+      ],
+      "description": "Your \"Bucket\" Attributes are 2–20%stronger."
+    },
+    {
+      "id": "R94",
+      "attribute": "Mythic Rabbit Luck",
+      "slug": "mythic_rabbit_luck",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Purchased in Chocolate Shop."
+      ],
+      "description": "Increases your chance of finding MYTHIC Rabbits during Hoppity's Hunt by 1–10%."
+    },
+    {
+      "id": "R95",
+      "attribute": "First Sweep",
+      "slug": "first_sweep",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Charm Torrid.",
+        "- Place Hunting Traps in Spring Depths. (Underwater)."
+      ],
+      "description": "Your first  Sweep on each Tree is 1–10% more effective."
+    },
+    {
+      "id": "R97",
+      "attribute": "Axe Cooldown",
+      "slug": "axe_cooldown",
+      "rarity": "Rare",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Found in Helix Tree Gifts."
+      ],
+      "description": "Reduces the cooldown of throwing your Axe by 1–10%."
+    },
+    {
+      "id": "E1",
+      "attribute": "Earth Elemental",
+      "slug": "earth_elemental",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Forest Category and Epic with Legendary or higher."
+      ],
+      "description": "Grants 2–20  Health."
+    },
+    {
+      "id": "E2",
+      "attribute": "Frost Elemental",
+      "slug": "frost_elemental",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Water Category and Epic with Legendary or higher."
+      ],
+      "description": "Grants 1–10  Intelligence."
+    },
+    {
+      "id": "E3",
+      "attribute": "Wind Elemental",
+      "slug": "wind_elemental",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Combat Category and Epic with Legendary or higher."
+      ],
+      "description": "Grants 1–10  Strength."
+    },
+    {
+      "id": "E4",
+      "attribute": "Foraging Wisdom",
+      "slug": "foraging_wisdom",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Panda Family with Rare or higher."
+      ],
+      "description": "Grants 0.5–5 ☯ Foraging Wisdom."
+    },
+    {
+      "id": "E5",
+      "attribute": "Excellent Karma",
+      "slug": "excellent_karma",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Lizard Family with Water Category and Rare or higher."
+      ],
+      "description": "Grants 1–10  Hunting Fortune towards EPIC Attributes."
+    },
+    {
+      "id": "E6",
+      "attribute": "Echo of Resistance",
+      "slug": "echo_of_resistance",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Crocodile Shard with Combat Category and Rare or higher.",
+        "- Charm Alligator. (Guaranteed Drop)",
+        "- Place Hunting Traps in Backwater Bayou. (Underwater)."
+      ],
+      "description": "Your Resistance Attributes are 2–20%stronger."
+    },
+    {
+      "id": "E7",
+      "attribute": "Berry Mogul",
+      "slug": "berry_mogul",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Bullfrog Shard with Forest Category and Rare or higher."
+      ],
+      "description": "Your Salts last 1–10% longer."
+    },
+    {
+      "id": "E8",
+      "attribute": "Pickaxe Cooldown",
+      "slug": "pickaxe_cooldown",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Charm Abyssal Miner. (Guaranteed Drop)"
+      ],
+      "description": "Reduces the cooldown of your Pickaxe Ability by 1–10%."
+    },
+    {
+      "id": "E9",
+      "attribute": "Hunter's Suppress",
+      "slug": "hunters_suppress",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing King Cobra Shard with Combat Category and Rare or higher."
+      ],
+      "description": "Lassos deplete Stamina 2–20% faster."
+    },
+    {
+      "id": "E10",
+      "attribute": "Echo of Atomized",
+      "slug": "echo_of_atomized",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Gecko Shard with Forest Category and Rare or higher."
+      ],
+      "description": "Your Atomized Attributes are 2–20%stronger."
+    },
+    {
+      "id": "E11",
+      "attribute": "Lucky Rod",
+      "slug": "lucky_rod",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Eel Shard with Water Category and Rare or higher."
+      ],
+      "description": "Fish Treasure Shards are 1–10% easier to find."
+    },
+    {
+      "id": "E12",
+      "attribute": "Special Upgrades",
+      "slug": "special_upgrades",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Special Zealot. (Guaranteed Drop)"
+      ],
+      "description": "Summoning Eyes you drop have a 0.5–5% chance to be recombobulated. Placing recombobulated Summoning Eyes increases your chance of spawning a Superior Dragon."
+    },
+    {
+      "id": "E13",
+      "attribute": "Lunar Power",
+      "slug": "lunar_power",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Ladybug Shard with Bug Family and Rare or higher.",
+        "- Catch with Lasso.",
+        "- Charm Lunar Moth."
+      ],
+      "description": "Grants 5–50  Farming Fortune during the night."
+    },
+    {
+      "id": "E14",
+      "attribute": "Trophy Hunter",
+      "slug": "trophy_hunter",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Eel Shard with Moray Eel Shard.",
+        "- Fusing Moray Eel Shard with Firefox and Firefly Shards.",
+        "- Catch with Pocket Black Hole.",
+        "- Charm Fire Eel.",
+        "- Obtained from Kuudra."
+      ],
+      "description": "Grants 2–20  Trophy Chance."
+    },
+    {
+      "id": "E15",
+      "attribute": "Deep Technique",
+      "slug": "deep_technique",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Charm Bal."
+      ],
+      "description": "Each block you mine has a 1–10% chance to grant 1 extra  Pristine for that block."
+    },
+    {
+      "id": "E16",
+      "attribute": "Sack Size",
+      "slug": "sack_size",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Shulker Family and Rare or higher with Epic or higher."
+      ],
+      "description": "Your sacks can hold 1–10% more items."
+    },
+    {
+      "id": "E17",
+      "attribute": "Fishing Speed",
+      "slug": "fishing_speed",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Water Hydra. (Guaranteed Drop)"
+      ],
+      "description": "Grants 3–30  Fishing Speed."
+    },
+    {
+      "id": "E18",
+      "attribute": "Infernal Ruler",
+      "slug": "blazing",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Flare.",
+        "- Obtained from Kuudra."
+      ],
+      "description": "Grants 3–30% more  Damage against  Infernal mobs."
+    },
+    {
+      "id": "E19",
+      "attribute": "Sky High",
+      "slug": "sky_high",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Phantom Family with Epic or higher."
+      ],
+      "description": "Increases the distance you can fall before taking fall damage by 0.5–5 blocks."
+    },
+    {
+      "id": "E20",
+      "attribute": "Sea Wisdom",
+      "slug": "fishing_experience",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm The Loch Emperor. (Guaranteed Drop)"
+      ],
+      "description": "Grants 0.5–5 ☯ Fishing Wisdom."
+    },
+    {
+      "id": "E21",
+      "attribute": "Reborn",
+      "slug": "reborn",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Charm Prince Bernhard, Prince Christian, Prince Pieter, Prince Nicholas, Prince Alexander, Prince Marius, Prince Valentin, or Prince Friedrich."
+      ],
+      "description": "Killing a Prince has a 10–100% chance to add 1 Bonus Score to your Dungeon Run. Limit of +1 Score per run"
+    },
+    {
+      "id": "E22",
+      "attribute": "Echo of Essence",
+      "slug": "echo_of_essence",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Iguana Shard with Forest Category and Rare or higher."
+      ],
+      "description": "Your Essence Attributes are 2–20%stronger."
+    },
+    {
+      "id": "E23",
+      "attribute": "Outstanding Fisher",
+      "slug": "outstanding_fisher",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Crustacean Family and Rare or higher with Treasure Fish Family and Rare or higher."
+      ],
+      "description": "Treasure catches are 1–10% more likely to be OUTSTANDING."
+    },
+    {
+      "id": "E24",
+      "attribute": "Faker",
+      "slug": "faker",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Charm Mimic."
+      ],
+      "description": "Dungeon Blessings are 1–10% stronger on you."
+    },
+    {
+      "id": "E25",
+      "attribute": "Slayer Progress",
+      "slug": "slayer_progress",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Purchased in Sanger's Shop."
+      ],
+      "description": "Slayer Quests start 1–10% complete."
+    },
+    {
+      "id": "E26",
+      "attribute": "Shell",
+      "slug": "shell",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Place Hunting Traps in Murkwater Depths. (Underwater).",
+        "- Catch with a Fishing Net."
+      ],
+      "description": "Gain a 10–100% chance to negate knockback."
+    },
+    {
+      "id": "E27",
+      "attribute": "Warrior",
+      "slug": "warrior",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Barbarian Duke X.",
+        "- Obtained from Kuudra."
+      ],
+      "description": "Increases melee damage dealt by 2.5–25%."
+    },
+    {
+      "id": "E28",
+      "attribute": "Why Not More",
+      "slug": "why_not_more",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Bird Family with Epic or higher."
+      ],
+      "description": "Your pet's EXP Share grants 1–10% more EXP."
+    },
+    {
+      "id": "E30",
+      "attribute": "Echo of Ruler",
+      "slug": "echo_of_ruler",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Alligator Shard with Combat Category and Rare or higher."
+      ],
+      "description": "Your Ruler Attributes are 2–20% stronger."
+    },
+    {
+      "id": "E31",
+      "attribute": "Solar Power",
+      "slug": "solar_power",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Praying Mantis Shard with Bezal, Cinderbat, Flare, Lava Flame, Fire Eel, Bal, and Flaming Spider Shards.",
+        "- Catch with Lasso.",
+        "- Charm Firefly."
+      ],
+      "description": "Grants 5–50  Farming Fortune during the day."
+    },
+    {
+      "id": "E32",
+      "attribute": "Echo of Hunter",
+      "slug": "echo_of_hunter",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Moray Eel Shard with Water Category and Rare or higher."
+      ],
+      "description": "Your Hunter Attributes are 2–20% stronger."
+    },
+    {
+      "id": "E33",
+      "attribute": "Veil",
+      "slug": "veil",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Ghost."
+      ],
+      "description": "Grants 1–10  True Defense."
+    },
+    {
+      "id": "E34",
+      "attribute": "Mana Regeneration",
+      "slug": "mana_regeneration",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Charm Atom.",
+        "- Obtained from Kuudra.",
+        "- Place Hunting Traps in Mystic Marsh.",
+        "- Captured using an Atominizer."
+      ],
+      "description": "Increases your Mana regeneration by 1–10%."
+    },
+    {
+      "id": "E35",
+      "attribute": "Hunt Wisdom",
+      "slug": "hunt_wisdom",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Shellwise Shard with Water Category and Rare or higher."
+      ],
+      "description": "Grants 0.5–5 ☯ Hunting Wisdom."
+    },
+    {
+      "id": "E36",
+      "attribute": "Cavern Wisdom",
+      "slug": "cavern_wisdom",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Cave Dweller Family and Rare or higher with Cave Dweller Family and Epic or higher."
+      ],
+      "description": "Grants 0.5–5 ☯ Mining Wisdom."
+    },
+    {
+      "id": "E37",
+      "attribute": "Garden Wisdom",
+      "slug": "garden_wisdom",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Firefly Shard with Dragon Family.",
+        "- Catch with Lasso.",
+        "- Charm Dragonfly."
+      ],
+      "description": "Grants 0.5–5 ☯ Farming Wisdom."
+    },
+    {
+      "id": "E39",
+      "attribute": "Mythological Tracker",
+      "slug": "big_game_hunter",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Exalted Sphinx or Empyrean Sphinx. (Guaranteed Drop)"
+      ],
+      "description": "Grants 0.5–5  Tracking on Griffin Burrows."
+    },
+    {
+      "id": "E42",
+      "attribute": "King of Greed",
+      "slug": "king_of_greed",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Empyrean King Minos. (Guaranteed Drop)"
+      ],
+      "description": "Increases Coin gain from Griffin Burrows by 2.5–25%."
+    },
+    {
+      "id": "E43",
+      "attribute": "Ghastly Distraction",
+      "slug": "ghastly_distraction",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Charm Dive Ghast."
+      ],
+      "description": "Pacifies enemies for 1–10s after mining Opal Gemstones in the Smoldering Tomb. Does not work on Slayer Bosses, Slayer Minibosses. Attacking an enemy ends effect early."
+    },
+    {
+      "id": "E44",
+      "attribute": "Forager's Fortune",
+      "slug": "foragers_fortune",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Charm Silkbreeze. (Guaranteed Drop)",
+        "- Place Hunting Traps in Spring Depths. (Underwater)."
+      ],
+      "description": "Grants 0.5–5  Magic Find while on Foraging Islands."
+    },
+    {
+      "id": "E45",
+      "attribute": "Devouring Spread",
+      "slug": "devouring_spread",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Catch a Gemzie with a Critter Capsule in the Cavern Biome of the Critter Safari."
+      ],
+      "description": "Grants 0.25–2.5  Gemstone Spread."
+    },
+    {
+      "id": "E46",
+      "attribute": "Divine Rabbit Luck",
+      "slug": "divine_rabbit_luck",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Purchased in Chocolate Shop."
+      ],
+      "description": "Increases your chance of finding DIVINE Rabbits during Hoppity's Hunt by 1–10%."
+    },
+    {
+      "id": "E47",
+      "attribute": "Fisher's Fortune",
+      "slug": "fishers_fortune",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Charm Giant Isopod. (Guaranteed Drop)",
+        "- Place Hunting Traps in Spring Depths. (Underwater)."
+      ],
+      "description": "Grants 0.5–5  Magic Find while on Fishing Islands."
+    },
+    {
+      "id": "E48",
+      "attribute": "Attack Speed",
+      "slug": "attack_speed",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Obtained from the Inferno Demonlord III and IV."
+      ],
+      "description": "Grants 1–10  Attack Speed."
+    },
+    {
+      "id": "E49",
+      "attribute": "Honey Refill",
+      "slug": "honey_refill",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Found in Honeyhives.",
+        "- Unlocked from Honeycomb Collection VII."
+      ],
+      "description": "Honeyhives have a 0.5–5% chance to refill instantly."
+    },
+    {
+      "id": "E51",
+      "attribute": "Catacombs Explorer",
+      "slug": "catacombs_explorer",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Obtained from Master Catacombs Floor I."
+      ],
+      "description": "Grants 1–10% more Catacombs XP."
+    },
+    {
+      "id": "E52",
+      "attribute": "Lathering Greed",
+      "slug": "lathering_greed",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Queen Bee Shard with Lunar Moth Shard.",
+        "- Catch with Lasso.",
+        "- Dropped by Beeheemoth."
+      ],
+      "description": "Gain 10–100% more Honeycomb from hunting mobs spawned from Trees lathered with Honeycomb."
+    },
+    {
+      "id": "E54",
+      "attribute": "Catacombs Graduate",
+      "slug": "catacombs_graduate",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Obtained from Master Catacombs Floor II."
+      ],
+      "description": "Gain 2–20% more Dungeons class experience."
+    },
+    {
+      "id": "E57",
+      "attribute": "Dominance",
+      "slug": "dominance",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Obtained from Master Catacombs Floor IV."
+      ],
+      "description": "Gain 1.5–15% more  Damage when at full health."
+    },
+    {
+      "id": "E58",
+      "attribute": "Social Wisdom",
+      "slug": "social_wisdom",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Catch with Lasso.",
+        "- Place Hunting Traps in Spring Path."
+      ],
+      "description": "Grants 0.5–5 ☯ Social Wisdom."
+    },
+    {
+      "id": "E60",
+      "attribute": "Glossy Fortune",
+      "slug": "glossy_fortune",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Scatha. (Guaranteed Drop)"
+      ],
+      "description": "Increases your chance of finding Glossy Gemstones during Mining Fiestas by 1–10%."
+    },
+    {
+      "id": "E63",
+      "attribute": "Royal Riches",
+      "slug": "royal_riches",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Fusing Gimmiegold Shard with Legendary or higher."
+      ],
+      "description": "Grants 5–50  Mining Speed and 2.5–25  Ore Fortune while in the Mines of Divan."
+    },
+    {
+      "id": "E66",
+      "attribute": "Freezing Spread",
+      "slug": "freezing_spread",
+      "rarity": "Epic",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Littlefoot. (Guaranteed Drop)"
+      ],
+      "description": "Grants +0.5  Gemstone Spread for every 29–20  Cold Resistance you have while in the Glacite Mineshafts."
+    },
+    {
+      "id": "L1",
+      "attribute": "Shadow Elemental",
+      "slug": "shadow_elemental",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Forest Category and Legendary with Elemental Family and Epic or higher."
+      ],
+      "description": "Grants 2–20  Health."
+    },
+    {
+      "id": "L2",
+      "attribute": "Snow Elemental",
+      "slug": "snow_elemental",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Water Category and Legendary with Elemental Family and Epic or higher."
+      ],
+      "description": "Grants 1–10  Intelligence."
+    },
+    {
+      "id": "L3",
+      "attribute": "Storm Elemental",
+      "slug": "storm_elemental",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Combat Category and Legendary with Elemental Family and Epic or higher."
+      ],
+      "description": "Grants 1–10  Strength."
+    },
+    {
+      "id": "L4",
+      "attribute": "Reptiloid",
+      "slug": "reptiloid",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Found in Fig and Mangrove Tree Gifts."
+      ],
+      "description": "Fusing a Chameleon with a Shard grants the next 3 Shards from that Shard's ID line as a result."
+    },
+    {
+      "id": "L5",
+      "attribute": "Loch Hook",
+      "slug": "loch_hook",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Charm Nessie. (Guaranteed Drop)"
+      ],
+      "description": "Grants 0.5–5  Double Hook Chance while on Foraging Islands."
+    },
+    {
+      "id": "L6",
+      "attribute": "Echo of Echoes",
+      "slug": "echo_of_echoes",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Caiman Shard with Combat Category and Epic or higher."
+      ],
+      "description": "Your \"Echo\" Attributes are 5–50% stronger."
+    },
+    {
+      "id": "L7",
+      "attribute": "Echo of Wisdom",
+      "slug": "echo_of_wisdom",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Komodo Dragon Shard with Forest Category and Epic or higher."
+      ],
+      "description": "Your Wisdom Attributes are 2–20% stronger."
+    },
+    {
+      "id": "L8",
+      "attribute": "Cloak Improvement",
+      "slug": "cloak_improvement",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Leatherback Shard with Water Category and Epic or higher."
+      ],
+      "description": "Your David's Cloak gains 1–10  True Defense."
+    },
+    {
+      "id": "L9",
+      "attribute": "Unlimited Fortitude",
+      "slug": "fortitude",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Dropped by End Stone Protectors on The End."
+      ],
+      "description": "Your  Defense is increased by 0.2–2%."
+    },
+    {
+      "id": "L10",
+      "attribute": "Egg Finder",
+      "slug": "egg_finder",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Rabbit Godmother Shard with Combat Category and Legendary or higher."
+      ],
+      "description": "Finds a Hitman Egg every 750–300s during Hoppity's Hunt."
+    },
+    {
+      "id": "L11",
+      "attribute": "Charmed",
+      "slug": "charmed",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Sea Serpent Shard with Water Category and Epic or higher."
+      ],
+      "description": "Grants 0.05–0.5 ❣ Charm Chance."
+    },
+    {
+      "id": "L12",
+      "attribute": "Book Wisdom",
+      "slug": "book_wisdom",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Lapis Skeleton Shard with Ghost Shard or Legendary or higher."
+      ],
+      "description": "Grants 0.5–5 ☯ Enchanting Wisdom."
+    },
+    {
+      "id": "L13",
+      "attribute": "Wart Eater",
+      "slug": "wart_eater",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Dragonfly Shard with Lunar Moth Shard."
+      ],
+      "description": "Grants a 0.01–0.1% chance to obtain a Warty when breaking Nether Warts."
+    },
+    {
+      "id": "L14",
+      "attribute": "Payback",
+      "slug": "payback",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Catch with a Fishing Net.",
+        "- Place Hunting Traps in Murkwater Depths. (Underwater).",
+        "- Place Hunting Traps in Kelpwoven Tunnels. (Underwater)."
+      ],
+      "description": "When hit, your next hit deals 2–20% damage"
+    },
+    {
+      "id": "L15",
+      "attribute": "Vitality",
+      "slug": "mending",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Obtained from Kuudra."
+      ],
+      "description": "Grants 1–10  Vitality."
+    },
+    {
+      "id": "L17",
+      "attribute": "Unlimited Torment",
+      "slug": "maximal_torment",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Taurus.",
+        "- Obtained from Kuudra."
+      ],
+      "description": "Your  Intelligence is increased by 0.1–1%."
+    },
+    {
+      "id": "L18",
+      "attribute": "Pity",
+      "slug": "pity",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Kraken Shard with Kraken Shard.",
+        "- Obtained from Kuudra."
+      ],
+      "description": "Your RNG Meter fills 1–10% faster."
+    },
+    {
+      "id": "L20",
+      "attribute": "Star Bait",
+      "slug": "star_bait",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Kraken Shard with Water Category.",
+        "- Obtained from Kuudra."
+      ],
+      "description": "Grants a 0.1–1% chance to fish a Shinyfish."
+    },
+    {
+      "id": "L21",
+      "attribute": "Echo of Tracking",
+      "slug": "echo_of_tracking",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Catch a Doomspiral with a Critter Capsule in the Haunted Biome of the Critter Safari."
+      ],
+      "description": "Your \"Tracker\" Attributes are 2–20% stronger."
+    },
+    {
+      "id": "L22",
+      "attribute": "Splendor",
+      "slug": "splendor",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Catch a Macaw with a Critter Capsule in the Forest Biome of the Critter Safari."
+      ],
+      "description": "Grants a 2.5–25% chance to get a bonus Rainbow Feather when hunting a SPARKLING  Critter in the Critter Safari."
+    },
+    {
+      "id": "L23",
+      "attribute": "Help From Above",
+      "slug": "life_regeneration",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Caught using the Star Bait Attribute."
+      ],
+      "description": "Grants 1.25–12.5  Health Regen."
+    },
+    {
+      "id": "L24",
+      "attribute": "Wings of Destiny",
+      "slug": "wings_of_destiny",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Kraken Shard with Bird Family.",
+        "- Obtained from Kuudra."
+      ],
+      "description": "Increases the odds of finding Ananke Feathers by 2–20%."
+    },
+    {
+      "id": "L25",
+      "attribute": "Tuning Box",
+      "slug": "tuning_box",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Shulker Family and Epic or higher with Legendary or higher."
+      ],
+      "description": "Grants 1–10Tuning Points."
+    },
+    {
+      "id": "L26",
+      "attribute": "Crimson Hook",
+      "slug": "double_hook",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Lord Jawbus. (Guaranteed Drop)",
+        "- Obtained from Kuudra."
+      ],
+      "description": "Grants 0.5–5  Double Hook Chance while on Combat Islands."
+    },
+    {
+      "id": "L27",
+      "attribute": "Matriarch Cubs",
+      "slug": "matriarch_cubs",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Hellwisp.",
+        "- Obtained from Kuudra.",
+        "- Place Hunting Traps in Matriarch's Lair."
+      ],
+      "description": "Grants a 2–20% chance to get a second Heavy Pearl."
+    },
+    {
+      "id": "L28",
+      "attribute": "Magic Find",
+      "slug": "magic_find",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Catch with Lasso.",
+        "- Charm Cinderbat.",
+        "- Obtained from Kuudra.",
+        "- Place Hunting Traps in Smoldering Tomb."
+      ],
+      "description": "Grants 0.5–5  Magic Find."
+    },
+    {
+      "id": "L29",
+      "attribute": "Hunter's Karma",
+      "slug": "hunter_karma",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Tortoise Shard with Water Category and Epic or higher."
+      ],
+      "description": "Grants 1–10  Hunting Fortune."
+    },
+    {
+      "id": "L30",
+      "attribute": "Elite",
+      "slug": "elite",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Obtained from Master Catacombs Floor VII."
+      ],
+      "description": "Grants 3–30% more  Damage against Minibosses, Bosses, Slayer Minibosses, and Slayer Bosses."
+    },
+    {
+      "id": "L31",
+      "attribute": "Pet Wisdom",
+      "slug": "pet_wisdom",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Bird Family with Legendary or higher."
+      ],
+      "description": "Grants 0.5–5 ☯ Taming Wisdom."
+    },
+    {
+      "id": "L32",
+      "attribute": "Starborn",
+      "slug": "starborn",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Shinyfish Shard with Bezal, Cinderbat, Flare, Lava Flame, Fire Eel, Bal, and Flaming Spider Shards."
+      ],
+      "description": "The effect of Starborn Temples is 1–10% stronger on you."
+    },
+    {
+      "id": "L33",
+      "attribute": "Veteran",
+      "slug": "veteran",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Power Dragon Shard with any Shard.",
+        "- Obtained from Master Catacombs Floor VII."
+      ],
+      "description": "Grants 1–10 ☯ Combat Wisdom."
+    },
+    {
+      "id": "L34",
+      "attribute": "Tracking",
+      "slug": "rare_bird",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Condor Shard with Legendary or higher."
+      ],
+      "description": "Grants 0.5–5  Tracking."
+    },
+    {
+      "id": "L35",
+      "attribute": "Queenly Echo",
+      "slug": "queenly_echo",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Queen Bee Shard with Queen Ant Shard."
+      ],
+      "description": "Your \"Visitor\" Attributes are 5–50%stronger."
+    },
+    {
+      "id": "L36",
+      "attribute": "Unlimited Power",
+      "slug": "unlimited_power",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Power Dragon Shard with Kraken Shard."
+      ],
+      "description": "Your  Strength is increased by 0.1–1%."
+    },
+    {
+      "id": "L38",
+      "attribute": "Treasure Fisher",
+      "slug": "treasure_fisher",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Blue Crab Shard with Poltergeist Family and Rare or higher."
+      ],
+      "description": "Grants 0.1–1  Treasure Chance."
+    },
+    {
+      "id": "L39",
+      "attribute": "Unlimited Energy",
+      "slug": "unlimited_energy",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Apex Dragon Shard with Kraken Shard."
+      ],
+      "description": "Your  Crit Damage is increased by 0.1–1%."
+    },
+    {
+      "id": "L40",
+      "attribute": "Tough Claws",
+      "slug": "tough_claws",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Catch with Lasso.",
+        "- Charm Grizzly Bear. (Guaranteed Drop)",
+        "- Found in Helix Tree Gifts."
+      ],
+      "description": "Whenever you cut a Tree with an Axe, reduce its Toughness by 0.1–1."
+    },
+    {
+      "id": "L41",
+      "attribute": "Ultimate DNA",
+      "slug": "ultimate_dna",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Sun Fish Shard with Sun Fish Shard."
+      ],
+      "description": "Grants 1–10  Mining Fortune,  Farming Fortune, and  Foraging Fortune."
+    },
+    {
+      "id": "L42",
+      "attribute": "Almighty Echo",
+      "slug": "almighty",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Etherdrake Shard with Jormung Shard."
+      ],
+      "description": "Your \"Unlimited\" Attributes are 5–50% stronger."
+    },
+    {
+      "id": "L44",
+      "attribute": "Echo of Elemental",
+      "slug": "echo_of_elemental",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Fusing Elemental Family and Legendary with Galaxy Fish Shard."
+      ],
+      "description": "Buffs all other shards in the Elemental Family by 2–20%."
+    },
+    {
+      "id": "L45",
+      "attribute": "Cocoon Chance",
+      "slug": "cocoon_chance",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Dropped by Primordial Broodfather."
+      ],
+      "description": "Increases the chance of The Primordial cocooning Slayer Bosses and Slayer Minibosses by 0.5–5%."
+    },
+    {
+      "id": "L46",
+      "attribute": "Groovy Radar",
+      "slug": "groovy_radar",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Crafted using Designer Coffee Beans."
+      ],
+      "description": " Pests have a 2.5–25% chance to drop a second Vinyl."
+    },
+    {
+      "id": "L47",
+      "attribute": "Bayou Hook",
+      "slug": "bayou_biter",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Charm Titanoboa. (Guaranteed Drop)",
+        "- Place Hunting Traps in Backwater Bayou. (Underwater)."
+      ],
+      "description": "Grants 0.5–5  Double Hook Chance while on Fishing Islands."
+    },
+    {
+      "id": "L49",
+      "attribute": "Miracle Chance",
+      "slug": "miracle_chance",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- lIlIlIlIlIlIlI%gray%% Critter Safari."
+      ],
+      "description": "Increases your chance of finding Dyes by 0.1–1%."
+    },
+    {
+      "id": "L52",
+      "attribute": "Unique Bonus",
+      "slug": "flora",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Has a chance to drop when analyzing mutations using the Crop Analyzer."
+      ],
+      "description": "Counts as 1–10 towards the Unique Crop Bonus in your Greenhouse."
+    },
+    {
+      "id": "L54",
+      "attribute": "Slayer Discount",
+      "slug": "slayer_discount",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Dropped by Tier IV/V Slayer Bosses (except Riftstalker Bloodfiend) at Slayer LVL 5."
+      ],
+      "description": "Grants a 0.5–5% discount on starting Slayer Quests."
+    },
+    {
+      "id": "L57",
+      "attribute": "Greenhouse Speed",
+      "slug": "greenhouse_speed",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Catch with Pocket Black Hole.",
+        "- Charm Timestalk Clone."
+      ],
+      "description": "Grants 0.1–1% Growth Speed in your Greenhouse."
+    },
+    {
+      "id": "L60",
+      "attribute": "Cold Resistance",
+      "slug": "cold_resistance",
+      "rarity": "Legendary",
+      "howToHunt": [
+        "- Catch a Wumpa with a Critter Capsule in the Icy Biome of the Critter Safari."
+      ],
+      "description": "Grants 0.5–5  Cold Resistance."
+    }
+  ]
+}
