@@ -31,6 +31,6 @@ SOFTWARE.
 Shard icon assets
 
 Shard icons are loaded by shard ID from Campionnn/SkyShards at:
-https://github.com/Campionnn/SkyShards/tree/master/public/shardIcons
+https://github.com/Campionnn/SkyShards/tree/dee7f05909cc1438b4899408fd5e6c024c192701/public/shardIcons
 
 The project is licensed under the MIT License above. Icons are loaded directly from the upstream repository using raw GitHub URLs; Shardly does not host copies of these image files.
