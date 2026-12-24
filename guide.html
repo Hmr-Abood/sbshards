@@ -90,6 +90,17 @@ h1{margin:7px 0 8px;font:900 clamp(28px,4.5vw,43px)/1.08 ui-monospace,SFMono-Reg
 .foot{margin-top:25px;color:var(--muted);font-size:11px;text-align:center}
 @media(max-width:760px){.steps,.efficiency-grid{grid-template-columns:1fr}.method-list{grid-template-columns:1fr}.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-card{grid-template-columns:76px minmax(0,1fr);gap:12px}.shard-icon{width:76px;height:76px}}
 @media(max-width:480px){.wrap{padding:16px 12px 48px}.guide-grid{grid-template-columns:1fr}.hero-card{align-items:start}.brand strong{font-size:16px}}
+
+.special-quest{margin:14px 0;padding:16px;border-color:#87703d}
+.special-quest h3{margin:0 0 7px;color:#f1d28b;font:900 16px ui-monospace,SFMono-Regular,Consolas,monospace}
+.special-quest p{margin:6px 0;color:var(--muted);font-size:12px}
+.special-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.special-location{padding:11px;background:#151d22;border:1px solid #655638;border-radius:4px}
+.special-location b{display:block;color:#f1d28b;font:900 10px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.7px;text-transform:uppercase}
+.special-location code{display:inline-block;margin:6px 0;color:#fff0c6;font-size:12px}
+.special-location span{display:block;color:#c8cdbd;font-size:11px}
+.subline{margin:5px 0 0!important;color:#b7c5aa!important;font-size:11px!important}
+@media(max-width:650px){.special-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -122,6 +133,7 @@ const cumulative={Common:[0,1,3,5,9,15,22,30,40,54,72,96],Uncommon:[0,1,3,6,10,1
 function cleanMethod(value){return String(value||'').replace(/^\s*[-•]\s*/,'').trim().replace(/[.]$/,'')}
 function classifyMethod(value){
  const t=value.toLowerCase();
+ if(/ring all 7 bells|seven bells|7 bells/.test(t))return 'Critter Safari quest';
  if(/guaranteed drop/.test(t))return 'Guaranteed source';
  if(/purchased|shop/.test(t))return 'Direct purchase';
  if(/unlocked from|crafted using|crafting recipe|crafted with|tuning/.test(t))return 'Unlock / crafting';
@@ -138,6 +150,7 @@ function classifyMethod(value){
 }
 function routeScore(value){
  const t=value.toLowerCase();
+ if(/ring all 7 bells|seven bells|7 bells/.test(t))return 112;
  if(/guaranteed drop/.test(t))return 120;
  if(/purchased|shop/.test(t))return 115;
  if(/unlocked from|crafted using|crafting recipe|obtained by tuning|tuning/.test(t))return 108;
@@ -150,6 +163,7 @@ function routeScore(value){
 }
 function methodExplanation(value){
  const t=value.toLowerCase();
+ if(/ring all 7 bells|seven bells|7 bells/.test(t))return 'This is a one-time Critter Safari quest, not a normal drop farm. The Rainbug Shard is not obtained as an individual item; completing the bells quest directly levels Miracle Chance during the cutscene.';
  if(/guaranteed drop/.test(t))return 'The wiki explicitly marks this source as guaranteed. Target the named mob or activity directly.';
  if(/purchased|shop/.test(t))return 'A direct shop source is usually the most predictable option, provided you meet its requirements and can afford it.';
  if(/unlocked from/.test(t))return 'This is a progression unlock. Complete the listed collection or requirement, then claim the shard from that source.';
@@ -172,6 +186,7 @@ function bestRoute(methods){
 }
 function generalTips(methods){
  const t=methods.join(' ').toLowerCase(),tips=[];
+ if(/ring all 7 bells|seven bells|7 bells/.test(t))return [{title:'Quest reward, not a drop farm',text:'Do not grind Rainbug mobs or rely on Hunting Fortune. Completing the bell quest directly levels Miracle Chance.'}];
  if(/lasso/.test(t))tips.push({title:'Lasso',text:'Lassos are for forest hunts. Hold the target in view and reel when the stamina bar is ready; higher-tier lassos add Hunting Fortune and reduce stamina faster.'});
  if(/fishing net|caught by fishing/.test(t))tips.push({title:'Fishing Net',text:'Fishing Nets are used for water hunts. Upgrades increase range and Pull, helping with creatures that need multiple throws.'});
  if(/pocket black hole|huntaxe/.test(t))tips.push({title:'Huntaxe + Black Hole',text:'Combat hunts use a Huntaxe to weaken eligible mobs. A Pocket Black Hole captures a target below 10% health.'});
@@ -200,6 +215,12 @@ function progressBlock(shard){
 }
 function stepsFor(method){
  const t=method.toLowerCase(),steps=[];
+ if(/ring all 7 bells|seven bells|7 bells/.test(t)){
+  steps.push(['01 · Unlock Critter Safari','Meet Foraging XII, Hunting XV and Heart of the Forest Tier 4. Enter through the Safari Manager with a Safari Ticket from Miria’s Starlyn Contests.']);
+  steps.push(['02 · Find all seven bells','Visit the seven coordinates listed below. The icy bell at the Icy entrance requires an Icebreaker.']);
+  steps.push(['03 · Return to Hunter Tobias','After ringing all seven bells, return to Hunter Tobias in the landing zone and complete the cutscene. It levels Miracle Chance directly.']);
+  return steps;
+ }
  if(/purchased|shop/.test(t)){
   steps.push(['01 · Go to the source','Visit the exact shop named in the wiki entry.']);
   steps.push(['02 · Check requirements','Confirm the unlock, currency or event condition before spending.']);
@@ -255,6 +276,21 @@ function renderDirectory(){
  }
  search.addEventListener('input',draw);draw();
 }
+
+function specialDetails(shard){
+ if(shard.id!=='L49')return '';
+ const bells=[
+  ['Bell 1','-68, 66, -43','At the bottom of an ice platform near the Icy biome entrance. Jump on the platform repeatedly to flip it over. The bell is too cold to ring, so bring an Icebreaker.'],
+  ['Bell 2','-96, 46, -57','Behind a bed in the underground cavern beside the underwater lake in the Icy biome.'],
+  ['Bell 3','-4, 96, -42','On the mansion roof in the Haunted biome. Reach it with the mansion parkour or by climbing the Icy biome and jumping across.'],
+  ['Bell 4','47, 55, -7','At the outer edge between the Forest waterfalls and Haunted biome. Walk along the rim before dropping down; the nearby vine at 16, 53, 79 helps you get back up.'],
+  ['Bell 5','-30, 125, 59','Near the top of the Forest biome. Parkour across the large tree to reach the floating island.'],
+  ['Bell 6','-90, 109, 16','At the top of the Cavern biome. Climb from the fake cactus onto the stack near -138, 102, 26, then parkour across the tree to the next stack.'],
+  ['Bell 7','-50, 81, 0','At the top of the landing zone, reachable from the ice spike near the Icy biome entrance.']
+ ];
+ return '<section class="panel special-quest"><h3>Special route · Rainbug / Miracle Chance</h3><p><b>Important:</b> The Rainbug Shard cannot be obtained as an individual shard. This quest directly levels the Miracle Chance attribute. Completing the seven-bell quest and its cutscene maxes the attribute.</p><p><b>Access requirements:</b> Foraging XII, Hunting XV and Heart of the Forest Tier 4. Enter via the Safari Manager using a Safari Ticket from Miria’s Starlyn Contests.</p><div class="special-grid">'+bells.map(b=>'<article class="special-location"><b>'+esc(b[0])+'</b><code>'+esc(b[1])+'</code><span>'+esc(b[2])+'</span></article>').join('')+'</div><p>After ringing every bell, return to <b>Hunter Tobias</b> in the landing zone to trigger the cutscene.</p></section>';
+}
+
 function renderGuide(shard){
  const methods=(shard.howToHunt||[]).map(cleanMethod).filter(Boolean);
  const best=bestRoute(methods);
@@ -264,20 +300,23 @@ function renderGuide(shard){
  const steps=best?stepsFor(best.text):[];
  const progress=progressBlock(shard);
  const root=$('guideRoot');
- document.title=shard.attribute+' Guide — SbShards';
+ const displayTitle=shard.shardName||shard.attribute;
+ const attributeSubtitle=shard.shardName?'<p class="subline">Attribute: '+esc(shard.attribute)+'</p>':'';
+ const shardWiki=shard.wikiUrl||WIKI_ATTRIBUTES;
+ document.title=displayTitle+' Guide — SbShards';
  const allCategories=Array.from(new Set(methods.map(m=>classifyMethod(m))));
  root.innerHTML=
  '<div class="eyebrow">Individual shard guide · '+esc(shard.id)+'</div>'+
- '<section class="panel hero-card"><img class="shard-icon" src="'+ICON_BASE+encodeURIComponent(shard.id)+'.png" alt="'+esc(shard.attribute)+' shard icon"><div><div class="shard-meta"><span class="badge '+esc(shard.rarity.toLowerCase())+'">'+esc(shard.rarity)+'</span><span class="badge">'+esc(shard.id)+'</span><span class="badge">'+esc(kind)+'</span></div><h2>'+esc(shard.attribute)+'</h2><p>'+esc(shard.description||'Attribute shard')+'</p>'+progress+'</div></section>'+
+ '<section class="panel hero-card"><img class="shard-icon" src="'+ICON_BASE+encodeURIComponent(shard.id)+'.png" alt="'+esc(shard.attribute)+' shard icon"><div><div class="shard-meta"><span class="badge '+esc(shard.rarity.toLowerCase())+'">'+esc(shard.rarity)+'</span><span class="badge">'+esc(shard.id)+'</span><span class="badge">'+esc(kind)+'</span></div><h2>'+esc(displayTitle)+'</h2>'+attributeSubtitle+'<p>'+esc(shard.description||'Attribute shard')+'</p>'+progress+'</div></section>'+
  '<div class="section-title">Recommended route <small>Direct and guaranteed methods are prioritized where documented</small></div>'+
  '<section class="panel recommendation"><div class="recommendation-top"><strong>Best documented starting point</strong><span class="badge">'+esc(kind)+'</span></div><h3>'+esc(kind==='Guide unavailable'?'No route listed':kind)+'</h3><div class="route-line">'+esc(suggested)+'</div><p class="route-reason">'+esc(best?methodExplanation(best.text):'Check the wiki source for the latest information.')+'</p>'+
- (steps.length?'<div class="steps">'+steps.map(s=>'<div class="step"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>').join('')+'</div>':'')+'</section>'+
+ (steps.length?'<div class="steps">'+steps.map(s=>'<div class="step"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>').join('')+'</div>':'')+'</section>'+specialDetails(shard)+
  '<div class="section-title">All known ways to obtain it <small>'+methods.length+' source(s) from the shard catalogue</small></div>'+
  '<div class="method-list">'+(methods.length?methods.map((m,i)=>'<article class="method"><div class="method-head"><b>'+esc(classifyMethod(m))+'</b>'+(best&&i===best.index?'<span class="recommended-pill">Recommended</span>':'')+'</div><p>'+esc(m)+'</p></article>').join(''):'<div class="empty">No source details are recorded yet for this shard. Check the wiki article below.</div>')+'</div>'+
  '<div class="section-title">Efficiency tips</div>'+
  '<div class="efficiency-grid">'+tips.map(t=>'<article class="tip"><b>'+esc(t.title)+'</b><p>'+esc(t.text)+'</p></article>').join('')+
- '<article class="tip"><b>Hunting Fortune</b><p>Each full 100 Hunting Fortune grants one guaranteed extra shard; the remainder is your chance for one more. Upgrade the tool used for this hunt where possible.</p></article></div>'+
- '<section class="panel source-panel"><strong>Wiki references</strong><div class="source-links"><a href="'+WIKI_ATTRIBUTES+'" target="_blank" rel="noopener">Attribute shard table ↗</a><a href="'+WIKI_HUNTING+'" target="_blank" rel="noopener">Hunting mechanics ↗</a><a href="'+WIKI_TUTORIAL+'" target="_blank" rel="noopener">Hunting guide ↗</a><a href="'+WIKI_FORTUNE+'" target="_blank" rel="noopener">Hunting Fortune ↗</a></div><p class="fine-print">The recommendation is a practical ranking of documented methods, not a measured fastest-per-hour result. The wiki does not publish drop rates or average farming times for every source. Always check the linked wiki pages for the latest requirements.</p></section>';
+ '</div>'+
+ '<section class="panel source-panel"><strong>Wiki references</strong><div class="source-links"><a href="'+shardWiki+'" target="_blank" rel="noopener">Shard wiki page ↗</a><a href="'+WIKI_ATTRIBUTES+'" target="_blank" rel="noopener">Attribute shard table ↗</a><a href="'+WIKI_HUNTING+'" target="_blank" rel="noopener">Hunting mechanics ↗</a><a href="'+WIKI_TUTORIAL+'" target="_blank" rel="noopener">Hunting guide ↗</a><a href="'+WIKI_FORTUNE+'" target="_blank" rel="noopener">Hunting Fortune ↗</a></div><p class="fine-print">The recommendation is a practical ranking of documented methods, not a measured fastest-per-hour result. The wiki does not publish drop rates or average farming times for every source. Always check the linked wiki pages for the latest requirements.</p></section>';
 }
 async function init(){
  try{
