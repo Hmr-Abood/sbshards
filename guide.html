@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131b">
+<meta property="og:title" content="SbShards Hunting Guide">
+<meta property="og:description" content="Find the best documented way to obtain every Hypixel SkyBlock attribute shard.">
+<link rel="icon" type="image/svg+xml" href="./assets/sbshards-logo.svg">
+<link rel="apple-touch-icon" href="./assets/sbshards-logo.svg">
+<title>Hunting Guide — SbShards</title>
+<style>
+:root{color-scheme:dark;--bg:#10151b;--panel:#202830;--panel2:#171e25;--line:#3d4954;--text:#f1f5ea;--muted:#a8b5a0;--green:#8ed26c;--gold:#efc76c;--blue:#75bce8;--red:#ed8585;--shadow:0 12px 32px #0006}
+[data-theme=light]{color-scheme:light;--bg:#e7ece5;--panel:#f4f6ef;--panel2:#e4eadd;--line:#b8c4b3;--text:#1b261d;--muted:#60705f;--green:#397f29;--gold:#956a13;--blue:#286c9b;--red:#b53d3d;--shadow:0 12px 30px #24332220}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 Inter,system-ui,sans-serif;isolation:isolate;min-height:100vh}
+body:before{content:"";position:fixed;inset:-8px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#09110bd9,#0b100ee8),url("./assets/galatea-background.svg") center 25%/cover no-repeat;filter:blur(4px) saturate(.72);transform:scale(1.02)}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input{font:inherit}
+.wrap{max-width:1120px;margin:auto;padding:24px 20px 64px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text)}
+.brand:hover{text-decoration:none}
+.logo{width:50px;height:50px;flex:0 0 50px}
+.logo img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 5px #0009)}
+.brand strong{display:block;font:900 19px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.5px}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.4px;text-transform:uppercase}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;color:var(--text);background:linear-gradient(#3c4650,#252d34);border:2px solid #090d10;border-radius:4px;box-shadow:inset 0 0 0 1px #65717c55,0 3px 0 #0008;cursor:pointer}
+.btn:hover{border-color:#a5cc83;text-decoration:none}
+.btn.primary{background:linear-gradient(#78b851,#477f38);color:#fff;border-color:#1c3518}
+.mc-context{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:18px 0 0;padding:9px 12px;background:#171e22e8;border:2px solid #090d10;box-shadow:inset 0 0 0 1px #3d4954,0 3px #0007;color:#c7d4bd;font:900 10px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1px;text-transform:uppercase}
+.mc-chip{padding:5px 8px;background:#29352b;border:1px solid #566b4e;color:#dcebd0}
+.eyebrow{margin-top:30px;color:var(--green);font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}
+h1{margin:7px 0 8px;font:900 clamp(28px,4.5vw,43px)/1.08 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-1.5px;text-shadow:2px 2px #0008}
+.lead{max-width:760px;margin:0;color:var(--muted)}
+.panel{background:linear-gradient(145deg,#29333b,#192129);border:2px solid #090d10;border-radius:5px;box-shadow:inset 0 0 0 1px #46535e,0 4px #0008,0 12px 30px #0004}
+[data-theme=light] .panel{background:linear-gradient(145deg,#f4f7ef,#e0e8dc);border-color:#75816f;box-shadow:inset 0 0 0 1px #fff9,0 4px #75816f66}
+.hero-card{display:grid;grid-template-columns:100px minmax(0,1fr);gap:18px;align-items:center;margin:22px 0 15px;padding:17px}
+.shard-icon{width:96px;height:96px;object-fit:contain;image-rendering:pixelated;background:#111820;border:2px solid #080d11;border-radius:4px;padding:7px;box-shadow:inset 0 0 0 1px #ffffff15,0 3px #0007}
+.shard-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 7px}
+.badge{display:inline-flex;align-items:center;padding:3px 7px;border:1px solid #ffffff22;background:#12191f;border-radius:3px;color:#d8e2d1;font-size:10px;font-weight:900;letter-spacing:.6px;text-transform:uppercase}
+.badge.common{color:#e0e5e8}.badge.uncommon{color:#70df87}.badge.rare{color:#72baff}.badge.epic{color:#c697ff}.badge.legendary{color:#ffd16b}
+.hero-card h2{margin:0;font:900 clamp(23px,3vw,31px)/1.15 ui-monospace,SFMono-Regular,Consolas,monospace}
+.hero-card p{margin:6px 0 0;color:var(--muted)}
+.progress-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:11px;color:var(--muted);font-size:11px}
+.progress-track{width:min(220px,50vw);height:8px;background:#0e1419;border:1px solid #090d10;border-radius:2px;overflow:hidden}
+.progress-track i{display:block;height:100%;background:repeating-linear-gradient(90deg,#78ca5b 0 8px,#4f9f43 8px 10px)}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 10px;font:900 15px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.5px}
+.section-title small{font:500 11px/1.4 Inter,system-ui,sans-serif;letter-spacing:0;color:var(--muted)}
+.recommendation{padding:17px;border-color:#5b713f}
+.recommendation-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.recommendation-top strong{color:#b9e29d;font:900 11px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1px;text-transform:uppercase}
+.recommendation h3{margin:4px 0 8px;font:900 19px ui-monospace,SFMono-Regular,Consolas,monospace}
+.route-line{padding:10px 12px;background:#10171b;border:1px solid #59664e;border-left:3px solid var(--green);color:#e3ebdc;border-radius:3px}
+.route-reason{margin:9px 0 0;color:var(--muted);font-size:12px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.step{padding:12px;background:#151d22;border:1px solid #35434b;border-radius:4px}
+.step b{display:block;margin-bottom:4px;color:#b9e29d;font:900 10px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.8px;text-transform:uppercase}
+.step span{color:#c2cdbd;font-size:12px}
+.method-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.method{padding:12px;background:linear-gradient(145deg,#252e35,#171e24);border:1px solid #414d56;border-radius:4px}
+.method-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.method-head b{font:900 10px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.7px;text-transform:uppercase;color:#c9d6bf}
+.method p{margin:0;color:#d0d8cb;font-size:12px}
+.recommended-pill{color:#b9e29d;font-size:9px;font-weight:900;letter-spacing:.7px;text-transform:uppercase}
+.efficiency-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tip{padding:13px;background:#171e24;border:1px solid #3e4a52;border-radius:4px}
+.tip b{display:block;margin-bottom:5px;color:#b9e29d;font:900 10px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.7px;text-transform:uppercase}
+.tip p{margin:0;color:#c2cdbd;font-size:12px}
+.source-panel{margin-top:24px;padding:15px}
+.source-panel strong{display:block;margin-bottom:7px;font:900 11px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.8px;text-transform:uppercase}
+.source-links{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}
+.fine-print{margin:9px 0 0;color:var(--muted);font-size:11px}
+.error{padding:20px}
+.browser{margin-top:22px;padding:16px}
+.browser-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.browser input{flex:1;min-width:220px}
+.field{padding:10px 12px;background:#11181e;color:var(--text);border:2px solid #0b1014;border-radius:3px;outline:none}
+.field:focus{border-color:#99c77d}
+.guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.guide-item{display:flex;align-items:center;gap:10px;padding:9px;background:#1b242a;border:1px solid #3b4850;border-radius:4px;color:var(--text)}
+.guide-item:hover{border-color:#98c77a;text-decoration:none}
+.guide-item img{width:38px;height:38px;object-fit:contain;image-rendering:pixelated}
+.guide-item strong{display:block;font-size:12px}
+.guide-item small{display:block;color:var(--muted);font-size:10px}
+.empty{padding:16px;color:var(--muted);border:1px dashed #53615b;border-radius:4px}
+.hidden{display:none!important}
+.foot{margin-top:25px;color:var(--muted);font-size:11px;text-align:center}
+@media(max-width:760px){.steps,.efficiency-grid{grid-template-columns:1fr}.method-list{grid-template-columns:1fr}.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-card{grid-template-columns:76px minmax(0,1fr);gap:12px}.shard-icon{width:76px;height:76px}}
+@media(max-width:480px){.wrap{padding:16px 12px 48px}.guide-grid{grid-template-columns:1fr}.hero-card{align-items:start}.brand strong{font-size:16px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+  <a class="brand" href="./index.html">
+    <span class="logo"><img src="./assets/sbshards-logo.svg" alt="SbShards logo"></span>
+    <span><strong>SbShards</strong><small>Hunting guide</small></span>
+  </a>
+  <div class="actions">
+    <a class="btn" href="./index.html">← Back to tracker</a>
+    <button class="btn" id="themeToggle" type="button">☼ Theme</button>
+  </div>
+</header>
+<div class="mc-context"><span class="mc-chip">GALATEA</span><span>›</span><span>HUNTING GUIDE</span><span style="margin-left:auto;color:#91a58a">325 SHARDS · WIKI ROUTES</span></div>
+<div id="guideRoot"><div class="panel error">Loading shard guide…</div></div>
+<p class="foot">SbShards guide data is based on the Hypixel SkyBlock Wiki. Drop rates and exact farming times are not published for every route, so recommendations prioritize direct, guaranteed or practical sources rather than claiming an exact fastest rate.</p>
+</main>
+<script>
+const DATA_URL='./data/shards.json';
+const ICON_BASE='https://raw.githubusercontent.com/Campionnn/SkyShards/dee7f05909cc1438b4899408fd5e6c024c192701/public/shardIcons/';
+const WIKI_ATTRIBUTES='https://hypixelskyblock.minecraft.wiki/w/Attribute_Shard';
+const WIKI_HUNTING='https://hypixelskyblock.minecraft.wiki/w/Hunting';
+const WIKI_TUTORIAL='https://hypixelskyblock.minecraft.wiki/w/Tutorial:Hunting_Guide';
+const WIKI_FORTUNE='https://hypixelskyblock.minecraft.wiki/w/Hunting_Fortune';
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+let shards=[];
+const cumulative={Common:[0,1,3,5,9,15,22,30,40,54,72,96],Uncommon:[0,1,3,6,10,15,21,28,36,48,64],Rare:[0,1,3,6,9,13,17,22,28,36,48],Epic:[0,1,2,4,6,9,12,16,20,25,32],Legendary:[0,1,2,3,5,7,9,12,15,19,24]};
+function cleanMethod(value){return String(value||'').replace(/^\s*[-•]\s*/,'').trim().replace(/[.]$/,'')}
+function classifyMethod(value){
+ const t=value.toLowerCase();
+ if(/guaranteed drop/.test(t))return 'Guaranteed source';
+ if(/purchased|shop/.test(t))return 'Direct purchase';
+ if(/unlocked from|crafted using|crafting recipe|crafted with|tuning/.test(t))return 'Unlock / crafting';
+ if(/fusing/.test(t))return 'Fusion Machine';
+ if(/critter capsule/.test(t))return 'Critter Safari';
+ if(/catch with lasso/.test(t))return 'Lasso hunting';
+ if(/fishing net|caught by fishing/.test(t))return 'Water hunting';
+ if(/pocket black hole|huntaxe/.test(t))return 'Combat hunting';
+ if(/hunting traps/.test(t))return 'Passive Huntraps';
+ if(/charm/.test(t))return 'Charm hunting';
+ if(/floor drop|dropped by|obtained from|found in|reward|has a chance to drop/.test(t))return 'Drop / reward';
+ if(/hunted in/.test(t))return 'Location hunting';
+ return 'Special source';
+}
+function routeScore(value){
+ const t=value.toLowerCase();
+ if(/guaranteed drop/.test(t))return 120;
+ if(/purchased|shop/.test(t))return 115;
+ if(/unlocked from|crafted using|crafting recipe|obtained by tuning|tuning/.test(t))return 108;
+ if(/fusing/.test(t))return 94;
+ if(/catch with lasso|fishing net|caught by fishing|pocket black hole|huntaxe|critter capsule|hunted in/.test(t))return 88;
+ if(/floor drop|dropped by|obtained from|found in|reward/.test(t))return 78;
+ if(/hunting traps/.test(t))return 72;
+ if(/charm/.test(t))return 60;
+ return 50;
+}
+function methodExplanation(value){
+ const t=value.toLowerCase();
+ if(/guaranteed drop/.test(t))return 'The wiki explicitly marks this source as guaranteed. Target the named mob or activity directly.';
+ if(/purchased|shop/.test(t))return 'A direct shop source is usually the most predictable option, provided you meet its requirements and can afford it.';
+ if(/unlocked from/.test(t))return 'This is a progression unlock. Complete the listed collection or requirement, then claim the shard from that source.';
+ if(/crafted using|crafting recipe/.test(t))return 'Use the listed crafting recipe. Check the exact ingredients and collection requirements before gathering materials.';
+ if(/tuning/.test(t))return 'Use the listed tuning interaction and follow the in-game requirement shown for that shard.';
+ if(/fusing/.test(t))return 'Use the Fusion Machine with the exact ingredients described. Preview the result first: fusion consumes the input shards.';
+ if(/critter capsule/.test(t))return 'Use a Critter Capsule in the specified Critter Safari biome and target the named creature. If a floor drop is also listed, check that source too.';
+ if(/catch with lasso/.test(t))return 'Use a Lasso on the listed forest creature. Keep the target in view and reel when the stamina prompt is ready.';
+ if(/fishing net|caught by fishing/.test(t))return 'Use the listed water-hunting or fishing source. Upgrade your Fishing Net Pull to make tougher water hunts easier.';
+ if(/pocket black hole|huntaxe/.test(t))return 'For combat hunts, weaken the target with a Huntaxe, then capture it with a Pocket Black Hole when it is below 10% health.';
+ if(/hunting traps/.test(t))return 'Place Huntraps at the exact listed location. Traps collect shards passively over time; upgraded traps reduce the wait.';
+ if(/charm/.test(t))return 'Apply the listed charm effect to the named mob and kill it. This is chance-based unless the wiki marks it as a guaranteed drop.';
+ if(/floor drop|dropped by|obtained from|found in|reward|chance to drop/.test(t))return 'Farm the exact activity, boss, reward or container named in the source. The wiki does not list a drop rate here, so treat this as an RNG route.';
+ if(/hunted in/.test(t))return 'Travel to the named area and use the hunting method appropriate for the creature or shard category.';
+ return 'Follow the exact source shown by the wiki. Check the linked article for any current requirements or changes.';
+}
+function bestRoute(methods){
+ if(!methods.length)return null;
+ return methods.map((text,index)=>({text,index,score:routeScore(text)})).sort((a,b)=>b.score-a.score||a.index-b.index)[0];
+}
+function generalTips(methods){
+ const t=methods.join(' ').toLowerCase(),tips=[];
+ if(/lasso/.test(t))tips.push({title:'Lasso',text:'Lassos are for forest hunts. Hold the target in view and reel when the stamina bar is ready; higher-tier lassos add Hunting Fortune and reduce stamina faster.'});
+ if(/fishing net|caught by fishing/.test(t))tips.push({title:'Fishing Net',text:'Fishing Nets are used for water hunts. Upgrades increase range and Pull, helping with creatures that need multiple throws.'});
+ if(/pocket black hole|huntaxe/.test(t))tips.push({title:'Huntaxe + Black Hole',text:'Combat hunts use a Huntaxe to weaken eligible mobs. A Pocket Black Hole captures a target below 10% health.'});
+ if(/critter capsule/.test(t))tips.push({title:'Critter Capsule',text:'Use the capsule in the exact Critter Safari biome listed for the creature. Some shards also have a floor-drop route.'});
+ if(/hunting traps/.test(t))tips.push({title:'Huntraps',text:'Huntraps work passively in locations with shard sources. You can place up to five at once; upgrades reduce the time to catch a shard.'});
+ if(/charm/.test(t))tips.push({title:'Charm Chance',text:'Charm routes trigger when you kill a charmable mob while a charm effect is active. Treat them as RNG unless the specific source says Guaranteed Drop.'});
+ if(/fusing/.test(t))tips.push({title:'Fusion Machine',text:'Fusion uses the input shards. Check the exact family, category and rarity combination, then preview the output before confirming.'});
+ if(!tips.length)tips.push({title:'Hunting Fortune',text:'Hunting Fortune increases the chance of extra shards. Every full 100 Fortune grants one guaranteed extra shard; the remainder is the chance for one more.'});
+ return tips.slice(0,3);
+}
+function activeProgress(shard){
+ try{
+  const active=JSON.parse(localStorage.getItem('shardly-active')||'null');
+  if(!active)return null;
+  const key=active.profileId||active.uuid||(active.ign||'').toLowerCase()||'guest';
+  let levels={};
+  try{levels=JSON.parse(localStorage.getItem('shardly-levels:'+key)||'{}')||{}}catch(e){}
+  const raw=levels[shard.id]??active.levels?.[shard.id]??0;
+  return {name:active.ign||'Current player',level:Math.max(0,Math.min(10,Number(raw)||0))};
+ }catch(e){return null}
+}
+function progressBlock(shard){
+ const record=activeProgress(shard);
+ if(!record)return '';
+ return '<div class="progress-strip"><b>'+esc(record.name)+'</b><span>Level '+record.level+'/10</span><span class="progress-track"><i style="width:'+(record.level*10)+'%"></i></span><span>Local tracker progress</span></div>';
+}
+function stepsFor(method){
+ const t=method.toLowerCase(),steps=[];
+ if(/purchased|shop/.test(t)){
+  steps.push(['01 · Go to the source','Visit the exact shop named in the wiki entry.']);
+  steps.push(['02 · Check requirements','Confirm the unlock, currency or event condition before spending.']);
+  steps.push(['03 · Buy directly','Use the direct purchase route instead of farming random drops, when available.']);
+ }else if(/fusing/.test(t)){
+  steps.push(['01 · Gather inputs','Collect the exact shard family, category and rarity listed in the recipe.']);
+  steps.push(['02 · Open Fusion Machine','Select the correct inputs and inspect the preview.']);
+  steps.push(['03 · Confirm fusion','Both input sets are consumed when the fusion is completed.']);
+ }else if(/unlocked from|crafted using|crafting recipe|tuning/.test(t)){
+  steps.push(['01 · Meet the unlock','Work toward the named collection, recipe or tuning requirement.']);
+  steps.push(['02 · Prepare materials','Gather the required collection items or ingredients.']);
+  steps.push(['03 · Claim or craft','Complete the listed unlock or interaction to obtain the shard.']);
+ }else if(/hunting traps/.test(t)){
+  steps.push(['01 · Travel to the location','Use the exact region and surface/depth shown in the source.']);
+  steps.push(['02 · Place Huntraps','Place up to five traps at eligible shard locations.']);
+  steps.push(['03 · Let them work','Check them over time; upgraded traps reduce the waiting time.']);
+ }else if(/critter capsule/.test(t)){
+  steps.push(['01 · Enter the right biome','Go to the Critter Safari biome named in the route.']);
+  steps.push(['02 · Find the creature','Look for the exact creature named in the wiki entry.']);
+  steps.push(['03 · Use a Critter Capsule','Capture it; also check for a listed floor-drop option.']);
+ }else if(/pocket black hole|huntaxe/.test(t)){
+  steps.push(['01 · Prepare your tools','Bring a Huntaxe and a Pocket Black Hole.']);
+  steps.push(['02 · Weaken the target','Use the Huntaxe to bring the eligible mob below 10% health.']);
+  steps.push(['03 · Capture it','Place the Pocket Black Hole in range to obtain the combat shard.']);
+ }else if(/fishing net|caught by fishing/.test(t)){
+  steps.push(['01 · Go to the water source','Travel to the named water area or fishing spot.']);
+  steps.push(['02 · Use the right tool','Use a Fishing Net for water hunts; improve Pull for tougher creatures.']);
+  steps.push(['03 · Repeat the catch','Some water creatures require multiple throws before capture.']);
+ }else if(/lasso/.test(t)){
+  steps.push(['01 · Find the target','Travel to the named area and locate the forest creature.']);
+  steps.push(['02 · Cast your Lasso','Keep the mob in view while its stamina drains.']);
+  steps.push(['03 · Reel at the prompt','Reel when the stamina prompt is ready; avoid reeling too early.']);
+ }else if(/charm/.test(t)){
+  steps.push(['01 · Prepare the charm','Activate the charm effect required for the target mob.']);
+  steps.push(['02 · Find the named mob','Go to its spawn area and kill it while the charm is active.']);
+  steps.push(['03 · Repeat if needed','Charm captures are chance-based unless the source is explicitly guaranteed.']);
+ }else{
+  steps.push(['01 · Go to the listed source','Use the precise boss, activity, area or reward named below.']);
+  steps.push(['02 · Complete the activity','Follow its normal requirements and loot the reward.']);
+  steps.push(['03 · Repeat if it is RNG','No drop rate is listed, so the number of attempts can vary.']);
+ }
+ return steps;
+}
+function renderDirectory(){
+ const root=$('guideRoot');
+ root.innerHTML='<section class="eyebrow">Shard encyclopedia</section><h1>Hunting guides</h1><p class="lead">Choose any attribute shard to see its documented sources, the recommended route and the tools that make the hunt more efficient.</p><section class="panel browser"><div class="browser-row"><input class="field" id="guideSearch" placeholder="Search shards or attributes…"><span class="hint" id="guideCount"></span></div><div class="guide-grid" id="guideGrid"></div></section>';
+ const search=$('guideSearch'),grid=$('guideGrid');
+ function draw(){
+  const q=search.value.trim().toLowerCase();
+  const list=shards.filter(s=>(s.attribute+' '+s.id+' '+s.slug).toLowerCase().includes(q));
+  $('guideCount').textContent=list.length+' / '+shards.length;
+  grid.innerHTML=list.map(s=>'<a class="guide-item" href="./guide.html?id='+encodeURIComponent(s.id)+'"><img src="'+ICON_BASE+encodeURIComponent(s.id)+'.png" alt="" loading="lazy"><span><strong>'+esc(s.attribute)+'</strong><small>'+esc(s.id)+' · '+esc(s.rarity)+'</small></span></a>').join('')||'<div class="empty">No shards found.</div>';
+ }
+ search.addEventListener('input',draw);draw();
+}
+function renderGuide(shard){
+ const methods=(shard.howToHunt||[]).map(cleanMethod).filter(Boolean);
+ const best=bestRoute(methods);
+ const suggested=best?.text||'No hunting method is currently listed in the catalogue.';
+ const kind=best?classifyMethod(best.text):'Guide unavailable';
+ const tips=generalTips(methods);
+ const steps=best?stepsFor(best.text):[];
+ const progress=progressBlock(shard);
+ const root=$('guideRoot');
+ document.title=shard.attribute+' Guide — SbShards';
+ const allCategories=Array.from(new Set(methods.map(m=>classifyMethod(m))));
+ root.innerHTML=
+ '<div class="eyebrow">Individual shard guide · '+esc(shard.id)+'</div>'+
+ '<section class="panel hero-card"><img class="shard-icon" src="'+ICON_BASE+encodeURIComponent(shard.id)+'.png" alt="'+esc(shard.attribute)+' shard icon"><div><div class="shard-meta"><span class="badge '+esc(shard.rarity.toLowerCase())+'">'+esc(shard.rarity)+'</span><span class="badge">'+esc(shard.id)+'</span><span class="badge">'+esc(kind)+'</span></div><h2>'+esc(shard.attribute)+'</h2><p>'+esc(shard.description||'Attribute shard')+'</p>'+progress+'</div></section>'+
+ '<div class="section-title">Recommended route <small>Direct and guaranteed methods are prioritized where documented</small></div>'+
+ '<section class="panel recommendation"><div class="recommendation-top"><strong>Best documented starting point</strong><span class="badge">'+esc(kind)+'</span></div><h3>'+esc(kind==='Guide unavailable'?'No route listed':kind)+'</h3><div class="route-line">'+esc(suggested)+'</div><p class="route-reason">'+esc(best?methodExplanation(best.text):'Check the wiki source for the latest information.')+'</p>'+
+ (steps.length?'<div class="steps">'+steps.map(s=>'<div class="step"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>').join('')+'</div>':'')+'</section>'+
+ '<div class="section-title">All known ways to obtain it <small>'+methods.length+' source(s) from the shard catalogue</small></div>'+
+ '<div class="method-list">'+(methods.length?methods.map((m,i)=>'<article class="method"><div class="method-head"><b>'+esc(classifyMethod(m))+'</b>'+(best&&i===best.index?'<span class="recommended-pill">Recommended</span>':'')+'</div><p>'+esc(m)+'</p></article>').join(''):'<div class="empty">No source details are recorded yet for this shard. Check the wiki article below.</div>')+'</div>'+
+ '<div class="section-title">Efficiency tips</div>'+
+ '<div class="efficiency-grid">'+tips.map(t=>'<article class="tip"><b>'+esc(t.title)+'</b><p>'+esc(t.text)+'</p></article>').join('')+
+ '<article class="tip"><b>Hunting Fortune</b><p>Each full 100 Hunting Fortune grants one guaranteed extra shard; the remainder is your chance for one more. Upgrade the tool used for this hunt where possible.</p></article></div>'+
+ '<section class="panel source-panel"><strong>Wiki references</strong><div class="source-links"><a href="'+WIKI_ATTRIBUTES+'" target="_blank" rel="noopener">Attribute shard table ↗</a><a href="'+WIKI_HUNTING+'" target="_blank" rel="noopener">Hunting mechanics ↗</a><a href="'+WIKI_TUTORIAL+'" target="_blank" rel="noopener">Hunting guide ↗</a><a href="'+WIKI_FORTUNE+'" target="_blank" rel="noopener">Hunting Fortune ↗</a></div><p class="fine-print">The recommendation is a practical ranking of documented methods, not a measured fastest-per-hour result. The wiki does not publish drop rates or average farming times for every source. Always check the linked wiki pages for the latest requirements.</p></section>';
+}
+async function init(){
+ try{
+  const response=await fetch(DATA_URL,{cache:'no-cache'});
+  if(!response.ok)throw new Error('Could not load the shard catalogue.');
+  const data=await response.json();shards=(data.shards||[]);
+  const id=new URLSearchParams(location.search).get('id');
+  if(!id){renderDirectory();return}
+  const shard=shards.find(s=>String(s.id).toLowerCase()===String(id).toLowerCase());
+  if(!shard){$('guideRoot').innerHTML='<section class="panel error"><h2>Shard not found</h2><p>The shard ID '+esc(id)+' is not in this catalogue.</p><a class="btn primary" href="./index.html">Back to tracker</a></section>';return}
+  renderGuide(shard);
+ }catch(error){
+  $('guideRoot').innerHTML='<section class="panel error"><h2>Guide unavailable</h2><p>'+esc(error.message)+'</p><a class="btn" href="./index.html">Back to tracker</a></section>';
+ }
+}
+$('themeToggle').addEventListener('click',()=>{
+ const current=document.documentElement.dataset.theme||'dark';
+ const next=current==='light'?'dark':'light';
+ document.documentElement.dataset.theme=next;
+ try{localStorage.setItem('shardly-theme',next)}catch(e){}
+});
+try{document.documentElement.dataset.theme=localStorage.getItem('shardly-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}
+init();
+</script>
+</body>
+</html>
