@@ -145,7 +145,7 @@ function hypixelColor(code,fallback){return HYPIXEL_RANK_COLORS[String(code||'')
 function resolveHypixelRank(p){
  const rank=String(p?.rank||'').toUpperCase();
  const monthly=String(p?.monthlyPackageRank||'').toUpperCase();
- const paid=String(p?.newPackageRank||p?.packageRank||'').toUpperCase();
+ const paid=[p?.newPackageRank,p?.packageRank].map(value=>String(value||'').toUpperCase()).find(value=>value&&value!=='NONE'&&value!=='NORMAL')||'';
  if(rank&&rank!=='NORMAL'){
   const staff={
    ADMIN:{label:'ADMIN',color:'RED'},
