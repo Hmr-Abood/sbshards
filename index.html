@@ -89,6 +89,14 @@ body::before{content:"";position:fixed;inset:-9px;z-index:-1;pointer-events:none
 @media(max-width:900px){.lookup.custom-avatar-active{grid-template-columns:126px 1fr 1fr}}
 @media(max-width:620px){.lookup.custom-avatar-active{grid-template-columns:126px 1fr}}
 
+
+/* Per-player SkyBlock profile selector */
+.skyblock-profile-picker{display:grid;grid-template-columns:auto minmax(210px,340px) 1fr;gap:10px;align-items:center;margin:10px 0 8px;padding:11px 13px;background:linear-gradient(180deg,#252d34,#1a2026);border:2px solid #080b0f;border-radius:4px;box-shadow:inset 0 0 0 1px #39424d,0 3px 0 #0008}
+.skyblock-profile-picker label{font:900 10px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1px;color:#a9d88c;text-shadow:1px 1px #000}
+.skyblock-profile-picker .field{width:100%;min-width:0}
+.profile-picker-note{font-size:11px;color:#aab8a2}
+@media(max-width:700px){.skyblock-profile-picker{grid-template-columns:1fr;gap:7px}.profile-picker-note{line-height:1.4}}
+
 </style></head>
 <body>
 <main class="wrap" id="main">
@@ -96,6 +104,11 @@ body::before{content:"";position:fixed;inset:-9px;z-index:-1;pointer-events:none
 <div class="mc-context"><span class="mc-led"></span><span class="mc-chip">GALATEA</span><span>›</span><span>HUNTING MENU</span><span style="margin-left:auto;color:#91a58a">1.21 · COLLECTION TRACKER</span></div>
 <section class="hero"><div class="eyebrow">A smarter way to finish Hunting</div><h1>Max every attribute.</h1><p>Track all 325 known attributes, see exactly what is not level X yet, and calculate how many more shards each one needs.</p></section>
 <section class="lookup"><img class="player-avatar placeholder" id="playerAvatar" src="https://mc-heads.net/avatar/MHF_Steve/100" alt="Minecraft player skin"><div class="player-input"><input class="field" id="ign" maxlength="16" placeholder="Minecraft username"><span class="profile-state" id="playerLabel">Enter a username to preview the player skin.</span><div class="player-identity hidden" id="playerIdentity" aria-live="polite"></div></div><input class="field" id="uuid" placeholder="Player UUID (optional)"><select class="field" id="mode"><option value="normal">Normal</option><option value="ironman">Ironman</option></select><button class="btn primary" id="loadPlayer">Open tracker →</button></section>
+<div class="skyblock-profile-picker hidden" id="profilePicker">
+  <label for="skyblockProfile">SKYBLOCK PROFILE</label>
+  <select class="field" id="skyblockProfile" aria-label="Choose a SkyBlock profile"></select>
+  <span class="profile-picker-note" id="profilePickerNote">Choose which profile to track. Progress is saved separately for each profile.</span>
+</div>
 <div class="hint">Open tracker resolves the Minecraft username and checks their SkyBlock profiles. Hypixel does not publish Hunting attribute levels through this API, so another player's levels will not appear automatically.</div>
 <div class="notice"><b>Hunting levels are not public:</b> Hypixel can return a player's SkyBlock profiles, but its public API does not include their Hunting attribute levels. Every new profile starts at Level 0 until its owner imports or records their progress. To share real levels with others, the player will need to opt in through a future Shardly companion mod or share a Shardly progress export.</div>
 <div class="status" id="status"><span class="spinner"></span> Loading the attribute catalogue…</div>
@@ -127,7 +140,7 @@ body::before{content:"";position:fixed;inset:-9px;z-index:-1;pointer-events:none
 <aside class="overlay hidden" id="overlay"><h3 id="ovTitle">Shardly · Live progression</h3><p id="ovSummary">Your next objective</p><div class="next"><span style="font-size:10px;color:#aab6c9;text-transform:uppercase;letter-spacing:1px">Closest attribute to max</span><b id="ovNext">Load a profile</b><span id="ovHow" style="font-size:11px;color:#aab6c9">Your next target will appear here.</span><div class="meter" style="margin-top:9px"><i id="ovBar"></i></div></div><div class="overlayactions"><button id="copyOverlay">Copy OBS URL</button><button id="hideOverlay">Hide</button></div></aside>
 <script>
 const DATA_URL='./data/shards.json',API_BASE='https://sbshards.onrender.com',BAZAAR='https://api.hypixel.net/v2/skyblock/bazaar',SHARD_ICON_BASE='https://raw.githubusercontent.com/Campionnn/SkyShards/dee7f05909cc1438b4899408fd5e6c024c192701/public/shardIcons/';const CUMULATIVE={Common:[0,1,3,5,9,15,22,30,40,54,72,96],Uncommon:[0,1,3,6,10,15,21,28,36,48,64],Rare:[0,1,3,6,9,13,17,22,28,36,48],Epic:[0,1,2,4,6,9,12,16,20,25,32],Legendary:[0,1,2,3,5,7,9,12,15,19,24]};
-let shards=[],prices={},levels={},favorites=new Set(),favoritesOnly=false,player={ign:'',uuid:'',profileId:''},mode='normal',profileLoaded=false,skinTimer=null;
+let shards=[],prices={},levels={},favorites=new Set(),favoritesOnly=false,skyblockProfiles=[],player={ign:'',uuid:'',profileId:''},mode='normal',profileLoaded=false,skinTimer=null;
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function category(how){const t=how.join(' ').toLowerCase();if(/forest|lasso|critter capsule/.test(t))return 'Forest';if(/water|fishing net|underwater/.test(t))return 'Water';if(/combat|pocket black hole|huntaxe|boss|slayer|kuudra|dungeon/.test(t))return 'Combat';return 'Other'}
 function maxShards(s){return CUMULATIVE[s.rarity]?.[10]||0}
@@ -136,6 +149,77 @@ function hasLevel(s){return true}function getLevel(s){const value=Number(levels[
 function keyForPlayer(){return player.profileId||player.uuid||player.ign.toLowerCase()||'guest'}
 function loadFavoritesForPlayer(){try{favorites=new Set(JSON.parse(localStorage.getItem('shardly-favorites:'+keyForPlayer())||'[]'))}catch(e){favorites=new Set()}}
 function save(){try{localStorage.setItem('shardly-levels:'+keyForPlayer(),JSON.stringify(levels));localStorage.setItem('shardly-favorites:'+keyForPlayer(),JSON.stringify([...favorites]));localStorage.setItem('shardly-active',JSON.stringify({ign:player.ign,uuid:player.uuid,profileId:player.profileId,mode,levels,favorites:[...favorites]}))}catch(e){}}
+
+function profileName(profile,index=0){
+ const name=String(profile?.cute_name||('Profile '+(index+1)));
+ const gameMode=String(profile?.game_mode||'').toLowerCase();
+ const modeLabel=gameMode&&gameMode!=='normal'?' · '+gameMode.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase()):'';
+ const selected=profile?.selected?' · Selected':'';
+ return name+modeLabel+selected;
+}
+function profileMember(profile){
+ const members=profile?.members||{};
+ const wanted=(player.uuid||'').toLowerCase().replaceAll('-','');
+ const entry=Object.entries(members).find(([id])=>id.toLowerCase().replaceAll('-','')===wanted);
+ return entry?.[1]||(Object.keys(members).length===1?Object.values(members)[0]:null);
+}
+function populateSkyBlockProfiles(profiles,preferredId=''){
+ skyblockProfiles=Array.isArray(profiles)?profiles.filter(p=>p&&p.profile_id):[];
+ const picker=$('profilePicker'),select=$('skyblockProfile');
+ if(!skyblockProfiles.length){picker.classList.add('hidden');select.innerHTML='';return ''}
+ const chosen=skyblockProfiles.find(p=>p.profile_id===preferredId)
+  ||skyblockProfiles.find(p=>p.selected)
+  ||skyblockProfiles.slice().sort((a,b)=>(Number(b.last_save)||0)-(Number(a.last_save)||0))[0];
+ select.innerHTML=skyblockProfiles.map((p,i)=>'<option value="'+esc(p.profile_id)+'">'+esc(profileName(p,i))+'</option>').join('');
+ select.value=chosen.profile_id;
+ picker.classList.remove('hidden');
+ $('profilePickerNote').textContent=skyblockProfiles.length+' profile(s) found · progress and favorites are saved separately for each profile.';
+ return chosen.profile_id;
+}
+function switchSkyBlockProfile(profileId,initial=false){
+ const profile=skyblockProfiles.find(p=>p.profile_id===profileId);
+ if(!profile)return;
+ if(!initial)save();
+ const previousProfileId=player.profileId;
+ player.profileId=profile.profile_id;
+ const levelKey='shardly-levels:'+profile.profile_id;
+ const favoriteKey='shardly-favorites:'+profile.profile_id;
+ const savedLevels=localStorage.getItem(levelKey);
+ const savedFavorites=localStorage.getItem(favoriteKey);
+ if(savedLevels!==null){
+  try{levels=JSON.parse(savedLevels)||{}}catch(e){levels={}}
+ }else if(initial&&(!previousProfileId||previousProfileId===profile.profile_id)){
+  try{
+   const legacy=localStorage.getItem('shardly-levels:'+player.uuid);
+   if(legacy!==null)levels=JSON.parse(legacy)||{};
+  }catch(e){levels={}}
+ }else{
+  levels={};
+ }
+ if(savedFavorites!==null){
+  try{favorites=new Set(JSON.parse(savedFavorites)||[])}catch(e){favorites=new Set()}
+ }else if(initial&&(!previousProfileId||previousProfileId===profile.profile_id)){
+  try{
+   const legacy=JSON.parse(localStorage.getItem('shardly-favorites:'+player.uuid)||'[]');
+   favorites=new Set(Array.isArray(legacy)?legacy:[]);
+  }catch(e){favorites=new Set()}
+ }else{
+  favorites=new Set();
+ }
+ profileLoaded=Object.keys(levels).length>0;
+ try{localStorage.setItem('shardly-profile-choice:'+player.uuid,profile.profile_id)}catch(e){}
+ $('skyblockProfile').value=profile.profile_id;
+ save();
+ const member=profileMember(profile);
+ const stacks=member?.attributes?.stacks;
+ if(stacks&&typeof stacks==='object'){
+  try{importJsonObject({profile})}catch(e){}
+ }
+ render();
+ const name=profileName(profile,skyblockProfiles.indexOf(profile)).replace(' · Selected','');
+ setStatus('Tracking '+player.ign+' · '+name+'. '+(profileLoaded?'Loaded progress saved for this profile.':'Level 0 is a placeholder until progress is imported or synced.'));
+}
+
 function toggleFavorite(id){if(favorites.has(id))favorites.delete(id);else favorites.add(id);save();render();setStatus((favorites.has(id)?'Added ':'Removed ')+id+(favorites.has(id)?' to ':' from ')+'favorites.')}
 function applyVisibleLevel(){const chosen=$('bulkLevel').value;if(chosen==='')return setStatus('Choose a target level first.');const visible=[...$('grid').querySelectorAll('[data-shard-id]')].map(el=>el.dataset.shardId);if(!visible.length)return setStatus('No visible attributes to update.');const value=Number(chosen);if(!confirm('Set '+visible.length+' visible attributes to level '+value+'? This will overwrite their current levels for '+(player.ign||'this local profile')+'.'))return;for(const id of visible)levels[id]=value;profileLoaded=true;save();render();$('bulkLevel').value='';setStatus('Updated '+visible.length+' visible attributes to level '+value+'. Progress saved locally.')}
 function clearFilters(){$('search').value='';$('rarity').value='';$('source').value='';$('completion').value='missing';$('sort').value='remaining';favoritesOnly=false;render();$('favoritesToggle').classList.remove('active');$('favoritesToggle').setAttribute('aria-pressed','false');setStatus('Filters cleared.')}
@@ -242,6 +326,8 @@ async function openTracker(){
  if(inputUuid&&!/^[a-fA-F0-9]{32}$/.test(inputUuid))return setStatus('UUID must be 32 hexadecimal characters (dashes are optional).');
 
  clearPlayerIdentity();
+ $('profilePicker').classList.add('hidden');
+ skyblockProfiles=[];
  const same=(ign||'Player').toLowerCase()===(player.ign||'').toLowerCase()&&(!inputUuid||inputUuid===player.uuid);
  player={ign:ign||'Player',uuid:inputUuid,profileId:same?(player.profileId||''):''};
  mode=$('mode').value;
@@ -281,21 +367,11 @@ async function openTracker(){
   const profiles=Array.isArray(payload.profiles)?payload.profiles:[];
   if(!profiles.length)throw Error('Hypixel returned no SkyBlock profiles for this player.');
 
-  const chosen=profiles.find(p=>p.selected)||profiles.slice().sort((a,b)=>(Number(b.last_save)||0)-(Number(a.last_save)||0))[0];
-  if(!chosen)throw Error('No usable SkyBlock profile was returned.');
-
-  const members=chosen.members||{};
-  const memberEntry=Object.entries(members).find(([id])=>id.toLowerCase().replaceAll('-','')===player.uuid.toLowerCase().replaceAll('-',''));
-  const member=memberEntry?.[1]||(Object.keys(members).length===1?Object.values(members)[0]:null);
-  const stacks=member?.attributes?.stacks;
-
-  if(stacks&&typeof stacks==='object'){
-   importJsonObject({profile:chosen});
-  }else{
-   render();
-   const selectedName=chosen.cute_name||'selected profile';
-   setStatus('Found '+player.ign+' · '+profiles.length+' SkyBlock profile(s) · '+selectedName+'. Hypixel does not provide Hunting levels publicly; '+(profileLoaded?'showing progress saved in this browser for this player.':'Level 0 is a placeholder, not this player\'s actual progress.'));
-  }
+  const savedChoice=localStorage.getItem('shardly-profile-choice:'+player.uuid)||'';
+  const preferredId=player.profileId||savedChoice;
+  const chosenId=populateSkyBlockProfiles(profiles,preferredId);
+  if(!chosenId)throw Error('No usable SkyBlock profile was returned.');
+  switchSkyBlockProfile(chosenId,true);
  }catch(err){
   setStatus((profileLoaded?'Loaded saved progress. ':'')+'Player lookup: '+err.message);
   if(!profileLoaded)updateStats();
@@ -314,7 +390,8 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&active===$('search')&&$('search').value){$('search').value='';render();setStatus('Search cleared.')}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();$('export').click()}
 });
-$('loadPlayer').addEventListener('click',openTracker);$('ign').addEventListener('input',()=>{clearPlayerIdentity();if($('ign').value.trim().toLowerCase()!==(player.ign||'').toLowerCase())$('uuid').value='';clearTimeout(skinTimer);skinTimer=setTimeout(updateSkin,250)});$('ign').addEventListener('keydown',e=>{if(e.key==='Enter')openTracker()});$('uuid').addEventListener('input',()=>{clearTimeout(skinTimer);skinTimer=setTimeout(updateSkin,250)});$('uuid').addEventListener('keydown',e=>{if(e.key==='Enter')openTracker()});
+$('loadPlayer').addEventListener('click',openTracker);
+$('skyblockProfile').addEventListener('change',()=>switchSkyBlockProfile($('skyblockProfile').value,false));$('ign').addEventListener('input',()=>{clearPlayerIdentity();if($('ign').value.trim().toLowerCase()!==(player.ign||'').toLowerCase())$('uuid').value='';clearTimeout(skinTimer);skinTimer=setTimeout(updateSkin,250)});$('ign').addEventListener('keydown',e=>{if(e.key==='Enter')openTracker()});$('uuid').addEventListener('input',()=>{clearTimeout(skinTimer);skinTimer=setTimeout(updateSkin,250)});$('uuid').addEventListener('keydown',e=>{if(e.key==='Enter')openTracker()});
 ['search','rarity','source','completion','sort'].forEach(id=>$(id).addEventListener('input',render));
 $('themeToggle').addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;localStorage.setItem('shardly-theme',t)});document.documentElement.dataset.theme=localStorage.getItem('shardly-theme')||'dark';
 $('overlayToggle').addEventListener('click',()=>$('overlay').classList.toggle('hidden'));$('hideOverlay').addEventListener('click',()=>$('overlay').classList.add('hidden'));$('copyOverlay').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href.split('?')[0]+'?overlay=1');$('copyOverlay').textContent='Copied OBS URL'}catch(e){$('copyOverlay').textContent='Clipboard unavailable'}});
