@@ -22,6 +22,7 @@ app.add_middleware(
 
 MOJANG_PROFILE_URL = "https://api.mojang.com/users/profiles/minecraft/{}"
 HYPIXEL_PROFILES_URL = "https://api.hypixel.net/v2/skyblock/profiles"
+HYPIXEL_PLAYER_URL = "https://api.hypixel.net/v2/player"
 
 
 @app.get("/")
@@ -91,3 +92,59 @@ async def get_skyblock_profiles(player_uuid: str) -> dict[str, Any]:
         raise HTTPException(status_code=502, detail=payload.get("cause", "Hypixel profile lookup failed."))
 
     return payload
+
+
+@app.get("/api/player/{player_uuid}")
+async def get_player_rank(player_uuid: str) -> dict[str, Any]:
+    """Return the small set of Hypixel identity and rank fields Shardly needs."""
+    normalized_uuid = player_uuid.replace("-", "")
+    if not re.fullmatch(r"[0-9a-fA-F]{32}", normalized_uuid):
+        raise HTTPException(status_code=400, detail="Invalid player UUID.")
+
+    api_key = os.getenv("HYPIXEL_API_KEY")
+    if not api_key:
+        raise HTTPException(
+            status_code=503,
+            detail="Hypixel API key is not configured on the Shardly backend.",
+        )
+
+    async with httpx.AsyncClient(timeout=15.0) as client:
+        try:
+            response = await client.get(
+                HYPIXEL_PLAYER_URL,
+                params={"uuid": normalized_uuid},
+                headers={"API-Key": api_key},
+            )
+        except httpx.HTTPError:
+            raise HTTPException(status_code=502, detail="Hypixel player lookup is temporarily unreachable.")
+
+    if response.status_code == 403:
+        raise HTTPException(status_code=502, detail="Hypixel rejected the API key. Check the Render environment variable.")
+    if response.status_code == 429:
+        raise HTTPException(status_code=429, detail="Hypixel API rate limit reached. Try again shortly.")
+    if response.is_error:
+        raise HTTPException(status_code=502, detail=f"Hypixel API returned HTTP {response.status_code}.")
+
+    payload = response.json()
+    if not payload.get("success"):
+        raise HTTPException(status_code=502, detail=payload.get("cause", "Hypixel player lookup failed."))
+
+    player = payload.get("player")
+    if not isinstance(player, dict):
+        return {"success": True, "player": None}
+
+    allowed_fields = (
+        "uuid",
+        "displayname",
+        "rank",
+        "packageRank",
+        "newPackageRank",
+        "monthlyPackageRank",
+        "rankPlusColor",
+        "monthlyRankColor",
+        "prefix",
+    )
+    return {
+        "success": True,
+        "player": {key: player[key] for key in allowed_fields if key in player},
+    }
