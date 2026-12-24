@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10131b"><title>Shardly — SkyBlock Attribute Tracker</title>
+<meta name="theme-color" content="#10131b">
+<link rel="icon" type="image/svg+xml" href="./assets/shardly-logo.svg">
+<link rel="apple-touch-icon" href="./assets/shardly-logo.svg">
+<meta property="og:image" content="https://hmr-abood.github.io/sbshards/assets/shardly-logo.svg">
+<meta name="twitter:card" content="summary"><title>Shardly — SkyBlock Attribute Tracker</title>
 <style>
 :root{color-scheme:dark;--bg:#0c1018;--panel:#141b27;--panel2:#1c2635;--line:#2b394d;--text:#edf3fc;--muted:#91a0b5;--accent:#a58aff;--mint:#70e0c5;--shadow:0 18px 50px #0005}
 [data-theme=light]{color-scheme:light;--bg:#f4f6fb;--panel:#fff;--panel2:#eef2f8;--line:#dce3ee;--text:#172237;--muted:#66758d;--accent:#7658df;--mint:#128d78;--shadow:0 15px 40px #25334a12}
@@ -108,10 +112,15 @@ body::before{content:"";position:fixed;inset:-9px;z-index:-1;pointer-events:none
 @keyframes refreshPulse{to{opacity:.25;box-shadow:0 0 1px #77d66e}}
 @media(max-width:700px){.top{flex-wrap:wrap}.refresh-timer{order:0}.brand{order:1}.top .actions{order:2;margin-left:auto}}
 
+
+/* Shardly brand icon */
+.logo{width:50px;height:50px;flex:0 0 50px;padding:0;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none}
+.logo img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 3px 5px #0009)}
+
 </style></head>
 <body>
 <main class="wrap" id="main">
-<header class="top"><div class="refresh-timer" id="refreshTimer" title="Refreshes this player's Hypixel profile every five minutes"><span class="refresh-dot"></span><span class="refresh-label">AUTO REFRESH</span><strong id="refreshCountdown">--:--</strong></div><div class="brand"><div class="logo">✦</div><div><strong>Shardly</strong><small>SkyBlock attribute tracker</small></div></div><div class="actions"><button class="btn" id="overlayToggle">▣ Stream overlay</button><button class="btn" id="themeToggle">☼ Theme</button></div></header>
+<header class="top"><div class="refresh-timer" id="refreshTimer" title="Refreshes this player's Hypixel profile every five minutes"><span class="refresh-dot"></span><span class="refresh-label">AUTO REFRESH</span><strong id="refreshCountdown">--:--</strong></div><div class="brand"><div class="logo"><img src="./assets/shardly-logo.svg" alt="Shardly logo" draggable="false"></div><div><strong>Shardly</strong><small>SkyBlock attribute tracker</small></div></div><div class="actions"><button class="btn" id="overlayToggle">▣ Stream overlay</button><button class="btn" id="themeToggle">☼ Theme</button></div></header>
 <div class="mc-context"><span class="mc-led"></span><span class="mc-chip">GALATEA</span><span>›</span><span>HUNTING MENU</span><span style="margin-left:auto;color:#91a58a">1.21 · COLLECTION TRACKER</span></div>
 <section class="hero"><div class="eyebrow">A smarter way to finish Hunting</div><h1>Max every attribute.</h1><p>Track all 325 known attributes, see exactly what is not level X yet, and calculate how many more shards each one needs.</p></section>
 <section class="lookup"><img class="player-avatar placeholder" id="playerAvatar" src="https://mc-heads.net/avatar/MHF_Steve/100" alt="Minecraft player skin"><div class="player-input"><input class="field" id="ign" maxlength="16" placeholder="Minecraft username"><div class="player-identity hidden" id="playerIdentity" aria-live="polite"></div></div><input class="field" id="uuid" placeholder="Player UUID (optional)"><button class="btn primary" id="loadPlayer">Open tracker →</button></section>
