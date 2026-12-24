@@ -97,10 +97,21 @@ body::before{content:"";position:fixed;inset:-9px;z-index:-1;pointer-events:none
 .profile-picker-note{font-size:11px;color:#aab8a2}
 @media(max-width:700px){.skyblock-profile-picker{grid-template-columns:1fr;gap:7px}.profile-picker-note{line-height:1.4}}
 
+
+/* Five-minute refresh countdown */
+.refresh-timer{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding:8px 10px;background:linear-gradient(180deg,#202a25,#141b19);border:2px solid #090e0b;border-radius:4px;box-shadow:inset 0 0 0 1px #405744,0 3px 0 #0008;color:#b9c9b3;font:900 9px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.8px;white-space:nowrap}
+.refresh-timer strong{min-width:37px;color:#8fe08c;font-size:13px;text-align:right;text-shadow:1px 1px #000}
+.refresh-dot{width:7px;height:7px;border-radius:1px;background:#77d66e;box-shadow:0 0 8px #77d66e}
+.refresh-timer.paused .refresh-dot{background:#e2b85d;box-shadow:0 0 7px #e2b85d}
+.refresh-timer.paused strong{color:#e2b85d}
+.refresh-timer.refreshing .refresh-dot{animation:refreshPulse .8s ease-in-out infinite alternate}
+@keyframes refreshPulse{to{opacity:.25;box-shadow:0 0 1px #77d66e}}
+@media(max-width:700px){.top{flex-wrap:wrap}.refresh-timer{order:0}.brand{order:1}.top .actions{order:2;margin-left:auto}}
+
 </style></head>
 <body>
 <main class="wrap" id="main">
-<header class="top"><div class="brand"><div class="logo">✦</div><div><strong>Shardly</strong><small>SkyBlock attribute tracker</small></div></div><div class="actions"><button class="btn" id="overlayToggle">▣ Stream overlay</button><button class="btn" id="themeToggle">☼ Theme</button></div></header>
+<header class="top"><div class="refresh-timer" id="refreshTimer" title="Refreshes this player's Hypixel profile every five minutes"><span class="refresh-dot"></span><span class="refresh-label">AUTO REFRESH</span><strong id="refreshCountdown">--:--</strong></div><div class="brand"><div class="logo">✦</div><div><strong>Shardly</strong><small>SkyBlock attribute tracker</small></div></div><div class="actions"><button class="btn" id="overlayToggle">▣ Stream overlay</button><button class="btn" id="themeToggle">☼ Theme</button></div></header>
 <div class="mc-context"><span class="mc-led"></span><span class="mc-chip">GALATEA</span><span>›</span><span>HUNTING MENU</span><span style="margin-left:auto;color:#91a58a">1.21 · COLLECTION TRACKER</span></div>
 <section class="hero"><div class="eyebrow">A smarter way to finish Hunting</div><h1>Max every attribute.</h1><p>Track all 325 known attributes, see exactly what is not level X yet, and calculate how many more shards each one needs.</p></section>
 <section class="lookup"><img class="player-avatar placeholder" id="playerAvatar" src="https://mc-heads.net/avatar/MHF_Steve/100" alt="Minecraft player skin"><div class="player-input"><input class="field" id="ign" maxlength="16" placeholder="Minecraft username"><span class="profile-state" id="playerLabel">Enter a username to preview the player skin.</span><div class="player-identity hidden" id="playerIdentity" aria-live="polite"></div></div><input class="field" id="uuid" placeholder="Player UUID (optional)"><select class="field" id="mode"><option value="normal">Normal</option><option value="ironman">Ironman</option></select><button class="btn primary" id="loadPlayer">Open tracker →</button></section>
@@ -140,7 +151,7 @@ body::before{content:"";position:fixed;inset:-9px;z-index:-1;pointer-events:none
 <aside class="overlay hidden" id="overlay"><h3 id="ovTitle">Shardly · Live progression</h3><p id="ovSummary">Your next objective</p><div class="next"><span style="font-size:10px;color:#aab6c9;text-transform:uppercase;letter-spacing:1px">Closest attribute to max</span><b id="ovNext">Load a profile</b><span id="ovHow" style="font-size:11px;color:#aab6c9">Your next target will appear here.</span><div class="meter" style="margin-top:9px"><i id="ovBar"></i></div></div><div class="overlayactions"><button id="copyOverlay">Copy OBS URL</button><button id="hideOverlay">Hide</button></div></aside>
 <script>
 const DATA_URL='./data/shards.json',API_BASE='https://sbshards.onrender.com',BAZAAR='https://api.hypixel.net/v2/skyblock/bazaar',SHARD_ICON_BASE='https://raw.githubusercontent.com/Campionnn/SkyShards/dee7f05909cc1438b4899408fd5e6c024c192701/public/shardIcons/';const CUMULATIVE={Common:[0,1,3,5,9,15,22,30,40,54,72,96],Uncommon:[0,1,3,6,10,15,21,28,36,48,64],Rare:[0,1,3,6,9,13,17,22,28,36,48],Epic:[0,1,2,4,6,9,12,16,20,25,32],Legendary:[0,1,2,3,5,7,9,12,15,19,24]};
-let shards=[],prices={},levels={},favorites=new Set(),favoritesOnly=false,skyblockProfiles=[],player={ign:'',uuid:'',profileId:''},mode='normal',profileLoaded=false,skinTimer=null;
+let shards=[],prices={},levels={},favorites=new Set(),favoritesOnly=false,skyblockProfiles=[],player={ign:'',uuid:'',profileId:''},mode='normal',profileLoaded=false,skinTimer=null,usernameAutoLookupTimer=null,refreshInterval=null,refreshCountdown=300,refreshInProgress=false;
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function category(how){const t=how.join(' ').toLowerCase();if(/forest|lasso|critter capsule/.test(t))return 'Forest';if(/water|fishing net|underwater/.test(t))return 'Water';if(/combat|pocket black hole|huntaxe|boss|slayer|kuudra|dungeon/.test(t))return 'Combat';return 'Other'}
 function maxShards(s){return CUMULATIVE[s.rarity]?.[10]||0}
@@ -182,6 +193,7 @@ function switchSkyBlockProfile(profileId,initial=false){
  if(!initial)save();
  const previousProfileId=player.profileId;
  player.profileId=profile.profile_id;
+ resetRefreshCountdown();
  const levelKey='shardly-levels:'+profile.profile_id;
  const favoriteKey='shardly-favorites:'+profile.profile_id;
  const savedLevels=localStorage.getItem(levelKey);
@@ -290,6 +302,60 @@ async function loadPlayerRank(uuid){
  }
 }
 
+function formatRefreshCountdown(seconds){
+ const safe=Math.max(0,Number(seconds)||0);
+ const minutes=Math.floor(safe/60),remaining=safe%60;
+ return String(minutes).padStart(2,'0')+':'+String(remaining).padStart(2,'0');
+}
+function updateRefreshClock(){
+ const timer=$('refreshTimer'),display=$('refreshCountdown');
+ if(!timer||!display)return;
+ const active=!!(player.uuid&&player.profileId);
+ const inputName=$('ign').value.trim().toLowerCase();
+ const currentName=(player.ign||'').trim().toLowerCase();
+ const paused=active&&inputName!==currentName;
+ timer.classList.toggle('paused',paused);
+ timer.classList.toggle('refreshing',refreshInProgress);
+ display.textContent=active?formatRefreshCountdown(refreshCountdown):'--:--';
+ timer.title=!active?'Open a player tracker to start automatic refresh.':paused?'Automatic refresh is paused while you change the username.':'The selected player/profile refreshes in '+formatRefreshCountdown(refreshCountdown)+'.';
+ const label=timer.querySelector('.refresh-label');
+ if(label)label.textContent=refreshInProgress?'REFRESHING':paused?'PAUSED':'AUTO REFRESH';
+}
+function resetRefreshCountdown(){refreshCountdown=300;updateRefreshClock()}
+async function refreshActiveTracker(){
+ if(refreshInProgress||!player.uuid||!player.profileId)return;
+ const currentName=(player.ign||'').toLowerCase();
+ if($('ign').value.trim().toLowerCase()!==currentName)return;
+ refreshInProgress=true;updateRefreshClock();
+ try{
+  setStatus('Refreshing '+player.ign+'…');
+  await openTracker(true);
+ }finally{
+  refreshInProgress=false;refreshCountdown=300;updateRefreshClock();
+ }
+}
+function tickRefreshCountdown(){
+ if(!player.uuid||!player.profileId){updateRefreshClock();return}
+ if($('ign').value.trim().toLowerCase()!==(player.ign||'').toLowerCase()){updateRefreshClock();return}
+ if(refreshCountdown>0)refreshCountdown--;
+ updateRefreshClock();
+ if(refreshCountdown===0&&!refreshInProgress){
+  refreshCountdown=300;
+  refreshActiveTracker().catch(error=>setStatus('Automatic refresh failed: '+error.message));
+ }
+}
+function scheduleUsernameAutoLookup(){
+ clearTimeout(usernameAutoLookupTimer);
+ const requestedName=$('ign').value.trim();
+ if(!requestedName)return;
+ usernameAutoLookupTimer=setTimeout(()=>{
+  const currentName=$('ign').value.trim();
+  if(currentName!==requestedName)return;
+  if(!/^[A-Za-z0-9_]{1,16}$/.test(currentName)){setStatus('Enter a valid Minecraft username.');return}
+  if(currentName.toLowerCase()===(player.ign||'').toLowerCase()&&player.uuid)return;
+  openTracker();
+ },2000);
+}
 function setStatus(message){$('status').textContent=message}
 function updateStats(){const tracked=shards.filter(hasLevel),maxed=tracked.filter(s=>getLevel(s)===10).length,missing=tracked.length-maxed,remaining=tracked.reduce((sum,s)=>sum+remainingShards(s,getLevel(s)),0),pct=tracked.length?Math.round(maxed/tracked.length*100):0;$('maxed').textContent=tracked.length?maxed:'—';$('missing').textContent=tracked.length?missing:'—';$('remaining').textContent=tracked.length?remaining.toLocaleString():'—';$('progress').textContent=tracked.length?pct+'%':'—';$('bar').style.width=tracked.length?pct+'%':'0%';$('progressText').textContent=tracked.length?tracked.length+' / '+shards.length+' tracked · '+maxed+' maxed':'No attribute levels loaded';const next=tracked.filter(s=>getLevel(s)<10).sort((a,b)=>remainingShards(a,getLevel(a))-remainingShards(b,getLevel(b)))[0];$('ovTitle').textContent=(player.ign||'Shardly')+' · Attribute progress';$('ovSummary').textContent=tracked.length?maxed+' maxed · '+missing+' tracked below X':'Profile data not loaded';$('ovNext').textContent=next?next.attribute:(tracked.length?'All tracked attributes maxed!':'Import profile data to show your next target');$('ovHow').textContent=next?(10-getLevel(next))+' levels to go · '+remainingShards(next,getLevel(next))+' shards remaining':'A username alone cannot reveal your Hypixel attribute levels.';$('ovBar').style.width=tracked.length?pct+'%':'0%'}
 function render(){
@@ -313,7 +379,8 @@ function render(){
 async function loadCatalogue(){const r=await fetch(DATA_URL,{cache:'no-cache'});if(!r.ok)throw Error('Could not load data/shards.json (HTTP '+r.status+').');const data=await r.json();shards=(data.shards||[]).map(s=>({...s,category:category(s.howToHunt||[])}));if(shards.length<300)throw Error('The shard catalogue looks incomplete ('+shards.length+' entries).');}
 async function loadBazaar(){if(mode==='ironman')return;try{const r=await fetch(BAZAAR);if(!r.ok)return;const j=await r.json();if(!j.success)return;for(const s of shards){const keys=['ATTRIBUTE_SHARD_'+s.id,'SHARD_'+s.id,s.id];const key=keys.find(k=>j.products?.[k]);if(key){const q=j.products[key].quick_status||{};prices[s.id]={ask:Number(q.sellPrice)||null,bid:Number(q.buyPrice)||null}}}}catch(e){}}
 function updateSkin(){const name=$('ign').value.trim(),uuid=$('uuid').value.trim().replaceAll('-',''),img=$('playerAvatar'),label=$('playerLabel');if(name.toLowerCase()==='ikalazar'){img.onerror=null;img.onload=null;img.src='./assets/ikalazar-avatar.svg';img.alt='ikalazar custom profile image';img.classList.remove('placeholder');img.classList.add('custom-avatar');img.closest('.lookup')?.classList.add('custom-avatar-active');label.textContent='Custom profile picture · ikalazar';return}img.classList.remove('custom-avatar');img.closest('.lookup')?.classList.remove('custom-avatar-active');img.alt='Minecraft player skin';if(!name&&!uuid){img.onerror=null;img.src='https://mc-heads.net/avatar/MHF_Steve/100.png';img.classList.add('placeholder');label.textContent='Enter a username to preview the player skin.';return}if(name&&!/^[A-Za-z0-9_]{1,16}$/.test(name)){label.textContent='Enter a valid Minecraft username.';return}if(uuid&&!/^[a-fA-F0-9]{32}$/.test(uuid)){label.textContent='UUID format is invalid; previewing by username.'}const id=uuid||name;const urls=['https://mc-heads.net/avatar/'+encodeURIComponent(id)+'/100.png','https://mc-heads.net/head/'+encodeURIComponent(id)+'/100.png','https://minotar.net/helm/'+encodeURIComponent(name||id)+'/100.png','https://mc-heads.net/avatar/MHF_Steve/100.png'];let attempt=0;img.classList.remove('placeholder');img.onload=()=>{img.classList.remove('placeholder');label.textContent='Skin loaded · '+(name||'UUID')};img.onerror=()=>{attempt++;if(attempt<urls.length){img.src=urls[attempt]+'?v=2'}else{img.classList.add('placeholder');label.textContent='Could not load this skin image. Check the username or UUID.'}};img.src=urls[0]+'?v=2';label.textContent='Loading Minecraft skin…'}
-async function openTracker(){
+async function openTracker(isAutoRefresh=false){
+ clearTimeout(usernameAutoLookupTimer);
  const ign=$('ign').value.trim();
  let inputUuid=$('uuid').value.trim().replaceAll('-','');
  // If the username changed, never reuse the UUID resolved for the previous player.
@@ -390,8 +457,11 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&active===$('search')&&$('search').value){$('search').value='';render();setStatus('Search cleared.')}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();$('export').click()}
 });
-$('loadPlayer').addEventListener('click',openTracker);
-$('skyblockProfile').addEventListener('change',()=>switchSkyBlockProfile($('skyblockProfile').value,false));$('ign').addEventListener('input',()=>{clearPlayerIdentity();if($('ign').value.trim().toLowerCase()!==(player.ign||'').toLowerCase())$('uuid').value='';clearTimeout(skinTimer);skinTimer=setTimeout(updateSkin,250)});$('ign').addEventListener('keydown',e=>{if(e.key==='Enter')openTracker()});$('uuid').addEventListener('input',()=>{clearTimeout(skinTimer);skinTimer=setTimeout(updateSkin,250)});$('uuid').addEventListener('keydown',e=>{if(e.key==='Enter')openTracker()});
+$('loadPlayer').addEventListener('click',()=>openTracker(false));
+$('skyblockProfile').addEventListener('change',()=>switchSkyBlockProfile($('skyblockProfile').value,false));
+if(refreshInterval)clearInterval(refreshInterval);
+refreshInterval=setInterval(tickRefreshCountdown,1000);
+updateRefreshClock();$('ign').addEventListener('input',()=>{clearPlayerIdentity();if($('ign').value.trim().toLowerCase()!==(player.ign||'').toLowerCase())$('uuid').value='';clearTimeout(skinTimer);skinTimer=setTimeout(updateSkin,250);scheduleUsernameAutoLookup();updateRefreshClock()});$('ign').addEventListener('keydown',e=>{if(e.key==='Enter')openTracker()});$('uuid').addEventListener('input',()=>{clearTimeout(skinTimer);skinTimer=setTimeout(updateSkin,250)});$('uuid').addEventListener('keydown',e=>{if(e.key==='Enter')openTracker()});
 ['search','rarity','source','completion','sort'].forEach(id=>$(id).addEventListener('input',render));
 $('themeToggle').addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;localStorage.setItem('shardly-theme',t)});document.documentElement.dataset.theme=localStorage.getItem('shardly-theme')||'dark';
 $('overlayToggle').addEventListener('click',()=>$('overlay').classList.toggle('hidden'));$('hideOverlay').addEventListener('click',()=>$('overlay').classList.add('hidden'));$('copyOverlay').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href.split('?')[0]+'?overlay=1');$('copyOverlay').textContent='Copied OBS URL'}catch(e){$('copyOverlay').textContent='Clipboard unavailable'}});
