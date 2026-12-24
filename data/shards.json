@@ -3443,9 +3443,11 @@
       "slug": "miracle_chance",
       "rarity": "Legendary",
       "howToHunt": [
-        "- lIlIlIlIlIlIlI%gray%% Critter Safari."
+        "- Complete the 7 Bells quest in the Critter Safari; return to Hunter Tobias to trigger the cutscene that levels Miracle Chance."
       ],
-      "description": "Increases your chance of finding Dyes by 0.1–1%."
+      "description": "Increases your chance of finding Dyes by 0.1–1%.",
+      "shardName": "Rainbug Shard",
+      "wikiUrl": "https://hypixelskyblock.minecraft.wiki/w/Rainbug_Shard"
     },
     {
       "id": "L52",
