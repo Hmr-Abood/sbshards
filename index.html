@@ -522,6 +522,58 @@ body{background:#111510!important;background-image:none!important;color:var(--te
   .shard-progress-label{margin-top:8px}
 }
 
+
+
+/* Custom Minecraft-style scrollbars */
+html{
+  scrollbar-color:#718b59 #11171d;
+  scrollbar-width:thin;
+}
+*::-webkit-scrollbar{
+  width:10px;
+  height:10px;
+}
+*::-webkit-scrollbar-track{
+  background:#11171d;
+  border-left:1px solid #080c10;
+}
+*::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,#91b96c,#527c43);
+  border:2px solid #11171d;
+  border-radius:2px;
+  box-shadow:inset 1px 1px #ffffff35,inset -1px -1px #0005;
+}
+*::-webkit-scrollbar-thumb:hover{
+  background:linear-gradient(180deg,#acd584,#6a9b51);
+}
+*::-webkit-scrollbar-corner{background:#11171d}
+
+/* Category progress tracks must occupy the full card width. */
+.category-tab-progress{
+  display:block;
+  width:100%;
+  height:8px;
+  margin:9px 0 6px;
+  overflow:hidden;
+  box-sizing:border-box;
+  background:#0b1014;
+  border:1px solid #080b0f;
+  box-shadow:inset 0 1px 2px #000;
+}
+.category-tab-progress i{
+  display:block;
+  height:100%;
+  max-width:100%;
+  background:repeating-linear-gradient(90deg,#76c85c 0 8px,#5caf4c 8px 10px);
+  box-shadow:0 0 7px #65c85a66;
+  transition:width .2s ease;
+}
+.category-tab-foot{align-items:center}
+.category-tab-foot span:last-child{color:#c5e8a7;white-space:nowrap}
+@media(max-width:620px){
+  *::-webkit-scrollbar{width:7px;height:7px}
+  .category-tab-progress{height:7px}
+}
 </style></head>
 <body>
 <main class="wrap" id="main">
@@ -820,8 +872,13 @@ function scheduleUsernameAutoLookup(){
 function setStatus(message,state){const el=$('status');const text=String(message||'');const kind=state||(/failed|error|unavailable|invalid|could not|no skyblock|not found|must be|unresolved/i.test(text)?'error':(/refreshing|loading|resolving|checking/i.test(text)?'loading':(/copied|updated|saved|imported|added|removed|tracking /i.test(text)?'success':'info')));el.dataset.state=kind;el.setAttribute('role',kind==='error'?'alert':'status');el.textContent=text;}
 function renderCategoryOverview(){
  const tracked=shards.filter(hasLevel),maxed=tracked.filter(s=>getLevel(s)===10).length,fusion=shards.filter(s=>!hasLevel(s));
+ const shardProgress=group=>{
+  const required=group.reduce((sum,shard)=>sum+maxShards(shard),0);
+  const invested=group.reduce((sum,shard)=>sum+maxShards(shard)-remainingShards(shard,getLevel(shard)),0);
+  return required?Math.round(invested/required*100):0;
+ };
  $('overviewSummary').textContent=tracked.length?tracked.length+' obtainable shards · '+maxed+' maxed · '+fusion.length+' fusion-only':'No catalogue data loaded';
- $('overviewTotal').textContent=tracked.length?Math.round(maxed/tracked.length*100)+'% COMPLETE':'—';
+ $('overviewTotal').textContent=tracked.length?shardProgress(tracked)+'% SHARD PROGRESS':'—';
  const categories=['Forest','Water','Combat','Other'];
  const texture='https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/';
  const icons={
@@ -832,8 +889,8 @@ function renderCategoryOverview(){
   Other:'https://hypixelskyblock.minecraft.wiki/images/Book.png',
   Fusion:texture+'item/nether_star.png'
  };
- const button=(name,count,done,total,extra='')=>'<button type="button" class="category-tab '+extra+'" data-category-tab="'+name+'" aria-pressed="'+String(selectedCategory===name)+'"><span class="category-tab-head"><span class="category-tab-title"><img class="category-tab-icon" src="'+icons[name]+'" alt="" aria-hidden="true">'+name.toUpperCase()+'</span><span class="category-tab-count">'+count+' SHARDS</span></span>'+(total===null?'':'<span class="category-tab-progress"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></span><span class="category-tab-foot"><span>'+done+'/'+total+' maxed</span><span>'+(total?Math.round(done/total*100):0)+'%</span></span>')+'</button>';
- $('categoryTabs').innerHTML=button('All',tracked.length,maxed,tracked.length,'all-tab')+categories.map(name=>{const group=tracked.filter(s=>s.category===name),done=group.filter(s=>getLevel(s)===10).length;return button(name,shards.filter(s=>s.category===name&&hasLevel(s)).length,done,group.length)}).join('')+button('Fusion',fusion.length,0,null,'fusion-tab');
+ const button=(name,count,done,total,progress,extra='')=>'<button type="button" class="category-tab '+extra+'" data-category-tab="'+name+'" aria-pressed="'+String(selectedCategory===name)+'"><span class="category-tab-head"><span class="category-tab-title"><img class="category-tab-icon" src="'+icons[name]+'" alt="" aria-hidden="true">'+name.toUpperCase()+'</span><span class="category-tab-count">'+count+' SHARDS</span></span>'+(total===null?'':'<span class="category-tab-progress" role="progressbar" aria-label="'+name+' shard progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+progress+'"><i style="width:'+progress+'%"></i></span><span class="category-tab-foot"><span>'+done+'/'+total+' maxed</span><span>'+progress+'% shard progress</span></span>')+'</button>';
+ $('categoryTabs').innerHTML=button('All',tracked.length,maxed,tracked.length,shardProgress(tracked),'all-tab')+categories.map(name=>{const group=tracked.filter(s=>s.category===name),done=group.filter(s=>getLevel(s)===10).length;return button(name,shards.filter(s=>s.category===name&&hasLevel(s)).length,done,group.length,shardProgress(group))}).join('')+button('Fusion',fusion.length,0,null,0,'fusion-tab');
  $('categoryTabs').querySelectorAll('[data-category-tab]').forEach(el=>el.addEventListener('click',()=>{selectedCategory=el.dataset.categoryTab==='Fusion'?'Fusion':el.dataset.categoryTab;$('source').value=['Forest','Water','Combat','Other'].includes(selectedCategory)?selectedCategory:'';$('availability').value=selectedCategory==='Fusion'?'fusion':'';render()}));
 }
 function isIronmanProfile(){
