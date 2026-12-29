@@ -750,6 +750,41 @@ html{
  }
 }
 @media(prefers-reduced-motion:reduce){.side-nav{transition:transform .22s ease-out,box-shadow .2s ease}}
+
+/* Bottom-right confirmation toast for copied profile links */
+#copyToast{
+ position:fixed;z-index:3000;right:22px;bottom:22px;
+ display:flex;align-items:center;gap:11px;
+ max-width:min(360px,calc(100vw - 28px));
+ padding:12px 16px 12px 12px;
+ color:#edf7e7;background:linear-gradient(180deg,#28372b,#18231b);
+ border:2px solid #090e0a;border-radius:4px;
+ box-shadow:inset 0 0 0 1px #648454,0 5px 0 #0008,0 12px 30px #0008;
+ font:700 12px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;
+ opacity:0;visibility:hidden;pointer-events:none;
+ transform:translate3d(0,calc(100% + 35px),0);
+ transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .28s ease,visibility .28s;
+}
+#copyToast.show{
+ opacity:1;visibility:visible;transform:translate3d(0,0,0)
+}
+#copyToast .toast-icon{
+ width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;
+ color:#efffe7;background:linear-gradient(#83c95c,#477f39);
+ border:1px solid #b2df8d;box-shadow:inset 1px 1px #ffffff55,0 2px #0006;
+ font-size:15px
+}
+#copyToast .toast-text{min-width:0}
+#copyToast .toast-title{display:block;color:#a7df86;font-size:9px;letter-spacing:1.1px;margin-bottom:2px}
+[data-theme="light"] #copyToast{
+ color:#30442b;background:linear-gradient(180deg,#f5faef,#e3eedb);
+ border-color:#879a79;box-shadow:inset 0 0 0 1px #fff,0 4px 0 #7d8f7055,0 10px 25px #26351f33
+}
+@media(max-width:620px){
+ #copyToast{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:calc(100vw - 28px);padding:10px 13px 10px 10px}
+}
+@media(prefers-reduced-motion:reduce){#copyToast{transition:opacity .18s ease,visibility .18s}}
+
 </style>
 <title>Hypixel SkyBlock Attribute Shard Tracker &amp; Calculator | SbShards</title>
 <meta name="description" content="Track your Hypixel SkyBlock Hunting attributes, see exact missing shard counts, plan upgrades to Level X, and estimate Bazaar Instant Buy costs. Includes Ironman support and hunting guides.">
@@ -769,6 +804,7 @@ html{
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SbShards","url":"https://hmr-abood.github.io/sbshards/","description":"Hypixel SkyBlock attribute shard tracker, progression calculator, and hunting guide."}</script>
 </head>
 <body>
+<div id="copyToast" role="status" aria-live="polite" aria-atomic="true"><span class="toast-icon" aria-hidden="true">✓</span><span class="toast-text"><span class="toast-title">COPIED</span>Profile link copied to clipboard</span></div>
 <main class="wrap" id="main">
 <header class="top"><div class="refresh-timer" id="refreshTimer" title="Refreshes this player's Hypixel profile every five minutes"><span class="refresh-dot"></span><span class="refresh-label">AUTO REFRESH</span><strong id="refreshCountdown">--:--</strong></div><div class="brand"><div class="logo"><img src="./assets/sbshards-logo.svg" alt="SbShards logo" draggable="false"></div><div><strong>SbShards</strong><small>SkyBlock attribute tracker</small></div></div><div class="actions"><button class="btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><img id="themeIcon" src="https://mcheads.ru/heads/medium/front/tjzz.png" alt="Minecraft moon"></button><a class="btn coffee-link" href="https://ko-fi.com/q971_" target="_blank" rel="noopener noreferrer"><img src="https://mcheads.ru/heads/medium/front/emct.png" alt="" aria-hidden="true"> Buy Me a Coffee</a></div></header>
 <nav class="side-nav" id="sideNav" aria-label="Page navigation">
@@ -1077,6 +1113,16 @@ function scheduleUsernameAutoLookup(){
   if(currentName.toLowerCase()===(player.ign||'').toLowerCase()&&player.uuid)return;
   openTracker();
  },2000);
+}
+let copyToastTimer;
+function showCopyToast(){
+ const toast=$('copyToast');
+ if(!toast)return;
+ clearTimeout(copyToastTimer);
+ toast.classList.remove('show');
+ void toast.offsetWidth;
+ toast.classList.add('show');
+ copyToastTimer=setTimeout(()=>toast.classList.remove('show'),2800);
 }
 function setStatus(message,state){const el=$('status');const text=String(message||'');const kind=state||(/failed|error|unavailable|invalid|could not|no skyblock|not found|must be|unresolved/i.test(text)?'error':(/refreshing|loading|resolving|checking/i.test(text)?'loading':(/copied|updated|saved|imported|added|removed|tracking /i.test(text)?'success':'info')));el.dataset.state=kind;el.setAttribute('role',kind==='error'?'alert':'status');el.textContent=text;}
 function renderCategoryOverview(){
@@ -1486,7 +1532,7 @@ async function copyProfileLink(){
  if(player.profileId)url.searchParams.set('profile',player.profileId);
  const shareUrl=url.toString();
  const copied=await copyTextToClipboard(shareUrl);
- if(copied){setStatus('Shareable profile link copied.');return}
+ if(copied){setStatus('Shareable profile link copied.');showCopyToast();return}
  try{
   window.prompt('Copy your shareable profile link:',shareUrl);
   setStatus('Your profile link is ready in the copy dialog.');
