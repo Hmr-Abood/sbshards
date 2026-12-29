@@ -1444,22 +1444,55 @@ function rememberRecentProfile(profile){
 }
 async function copyTextToClipboard(value){
  const text=String(value);
- if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text);return true}catch(e){}}
+ if(navigator.clipboard&&window.isSecureContext){
+  try{await navigator.clipboard.writeText(text);return true}catch(error){}
+ }
  let field;
+ const previousFocus=document.activeElement;
  try{
-  field=document.createElement('textarea');field.value=text;field.setAttribute('readonly','');
-  field.style.position='fixed';field.style.top='0';field.style.left='-9999px';field.style.opacity='0';
-  document.body.appendChild(field);field.focus();field.select();field.setSelectionRange(0,field.value.length);
-  return !!document.execCommand('copy');
- }catch(e){return false}finally{if(field)field.remove()}
+  field=document.createElement('textarea');
+  field.value=text;
+  field.readOnly=true;
+  field.setAttribute('aria-hidden','true');
+  Object.assign(field.style,{
+   position:'fixed',top:'0',left:'0',width:'2px',height:'2px',
+   padding:'0',border:'0',outline:'0',background:'transparent',
+   color:'transparent',opacity:'0.01',fontSize:'16px',zIndex:'-1',
+   pointerEvents:'none'
+  });
+  document.body.appendChild(field);
+  field.focus({preventScroll:true});
+  field.select();
+  field.setSelectionRange(0,field.value.length);
+  let copied=false;
+  try{copied=document.execCommand('copy')}catch(error){}
+  return copied;
+ }catch(error){
+  return false;
+ }finally{
+  if(field)field.remove();
+  if(previousFocus&&previousFocus.isConnected&&typeof previousFocus.focus==='function'){
+   try{previousFocus.focus({preventScroll:true})}catch(error){}
+  }
+ }
 }
 async function copyProfileLink(){
- if(!player.uuid)return setStatus('Open a player tracker first.');
- const url=new URL(location.href);url.search='';
- url.searchParams.set('ign',player.ign||'');url.searchParams.set('uuid',player.uuid);
+ if(!player.uuid){setStatus('Open a player tracker first.');return}
+ const url=new URL(location.href);
+ url.search='';
+ url.hash='';
+ url.searchParams.set('ign',player.ign||'');
+ url.searchParams.set('uuid',String(player.uuid).replaceAll('-',''));
  if(player.profileId)url.searchParams.set('profile',player.profileId);
- const copied=await copyTextToClipboard(url.toString());
- setStatus(copied?'Shareable profile link copied.':'Copy is blocked by this browser. Open the share link and copy it from the address bar.');
+ const shareUrl=url.toString();
+ const copied=await copyTextToClipboard(shareUrl);
+ if(copied){setStatus('Shareable profile link copied.');return}
+ try{
+  window.prompt('Copy your shareable profile link:',shareUrl);
+  setStatus('Your profile link is ready in the copy dialog.');
+ }catch(error){
+  setStatus('Could not copy the link in this browser. Try opening the site in your browser directly.');
+ }
 }
 
 function importJsonObject(data){
@@ -1507,6 +1540,7 @@ document.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();$('export').click()}
 });
 $('loadPlayer').addEventListener('click',()=>openTracker(false));
+$('copyProfileLink').addEventListener('click',copyProfileLink);
 $('skyblockProfile').addEventListener('change',()=>switchSkyBlockProfile($('skyblockProfile').value,false));
 
 // Touch-friendly navigation drawer: tap to open, tap outside or choose a link to close.
