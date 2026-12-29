@@ -879,7 +879,7 @@ function render(){
  let list=shards.filter(s=>(selectedCategory==='Fusion'?s.obtainable===false:selectedCategory==='All'||s.category===selectedCategory)&&(!q||(s.attribute+' '+s.id+' '+s.slug).toLowerCase().includes(q))&&(!rarity||s.rarity===rarity)&&(!src||s.category===src)&&(completion==='all'||(completion==='maxed'?hasLevel(s)&&getLevel(s)===10:completion==='low'||completion==='mid'||completion==='high'?hasLevel(s)&&inLevelBand(s):!hasLevel(s)||getLevel(s)<10))&&(!availability||(availability==='fusion'?s.obtainable===false:s.obtainable!==false))&&(!favoritesOnly||favorites.has(s.id)));
  const sort=$('sort').value,rarityOrder={Common:0,Uncommon:1,Rare:2,Epic:3,Legendary:4};
  list.sort((a,b)=>{
-  const la=getLevel(a),lb=getLevel(b),ra=remainingShards(a,la),rb=remainingShards(b,lb),pa=prices[a.id]?.instantBuy,pb=prices[b.id]?.instantBuy;
+  const la=getLevel(a),lb=getLevel(b),ra=remainingShards(a,la),rb=remainingShards(b,lb),pa=instantBuyAverage(a.id,ra),pb=instantBuyAverage(b.id,rb);
   if(sort==='name')return a.attribute.localeCompare(b.attribute);
   if(sort==='category')return a.category.localeCompare(b.category)||a.attribute.localeCompare(b.attribute);
   if(sort==='rarity')return (rarityOrder[a.rarity]??99)-(rarityOrder[b.rarity]??99)||a.attribute.localeCompare(b.attribute);
