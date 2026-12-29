@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hmr-abood.github.io/sbshards/sitemap.xml
