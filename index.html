@@ -264,6 +264,7 @@ function switchSkyBlockProfile(profileId,initial=false){
  try{localStorage.setItem('shardly-profile-choice:'+player.uuid,profile.profile_id)}catch(e){}
  $('skyblockProfile').value=profile.profile_id;
  save();
+ rememberRecentProfile({...player,profileName:profileName(profile,skyblockProfiles.indexOf(profile)).replace(' · Selected','')});
  const member=profileMember(profile);
  const stacks=member?.attributes?.stacks;
  if(stacks&&typeof stacks==='object'){
