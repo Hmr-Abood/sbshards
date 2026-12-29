@@ -232,12 +232,37 @@ html,body,body *,body *::before,body *::after{
 .bulk-tools .field{min-width:0}
 .favorite-filter{padding:7px 11px;font-size:10px}
 #favoritesToggle.active{border-color:#e3bd5f;background:linear-gradient(#786239,#4c3c22);color:#fff0b8}
-.shard .meta{line-height:1.45}
-.shard .how{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:0;margin:6px 0}
+.shard .meta{line-height:1.35}
+.shard{position:relative;gap:10px;padding:10px;background:linear-gradient(145deg,#242c33,#171e24);border:2px solid #080b0f;border-radius:3px;box-shadow:inset 0 0 0 1px #3a454b,0 3px 0 #0008;transition:border-color .15s,transform .15s}
+.shard:hover{transform:translateY(-1px);border-color:#8caa70;box-shadow:inset 0 0 0 1px #91b477,0 4px 0 #0009}
+.shardimg-link{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;align-self:flex-start;background:#10161b;border:2px solid #080b0f;box-shadow:inset 0 0 0 1px #344039}
+.shardimg{width:100%;height:100%;padding:4px;border-radius:0;background:transparent}
+.shardbody{display:flex;flex-direction:column;gap:5px}
+.shardhead{align-items:center;min-height:25px;gap:6px}
+.shardname{font-size:12px;color:#f0f5e9;line-height:1.3}
+.rarity{padding:2px 4px;font-size:8px;letter-spacing:.4px;white-space:nowrap}
+.favorite-btn{width:23px;height:22px;font-size:13px}
+.shard .meta{font-size:9px;color:#a5b29f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shard .how{display:none}
+.shard .levelrow{margin:3px 0 1px;gap:6px}
+.shard .levelrow>span{font-size:9px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+.level-controls{gap:3px}
+.level-controls .levelselect{width:62px;padding:4px 5px;font-size:10px;min-height:25px}
+.step-btn{width:22px;height:24px;font-size:12px}
+.shard .bar{height:8px;margin:1px 0 0;border:1px solid #080b0f;border-radius:1px;background:repeating-linear-gradient(90deg,#0c1115 0 8px,#202a2e 8px 10px);box-shadow:inset 0 1px 2px #000}
+.shard .bar i{background:repeating-linear-gradient(90deg,#77cf5c 0 7px,#58a948 7px 9px);box-shadow:0 0 7px #67ca5a55}
+.shardfoot{align-items:center;margin-top:1px}
+.shardfoot .meta{font-size:9px}
+.shardfoot a{font-size:9px!important;white-space:nowrap}
 .shardfoot a:last-child{display:none}
+.shard-progress-label{display:flex;justify-content:space-between;gap:8px;color:#aab7a2;font-size:9px}
+.shard-progress-label strong{color:#e7f0df;font-variant-numeric:tabular-nums}
+.shard.rarity-common{border-top-color:#9ca5a9}.shard.rarity-uncommon{border-top-color:#62c77b}.shard.rarity-rare{border-top-color:#58a9ed}.shard.rarity-epic{border-top-color:#ae79e9}.shard.rarity-legendary{border-top-color:#d7aa50}
 .stats{gap:9px;margin:16px 0}
 .stat{padding:11px 12px}
 .stat strong{font-size:23px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shard{gap:8px;padding:8px}.shardimg-link{width:38px;height:38px;flex-basis:38px}.shard .shardhead{flex-wrap:wrap}.shard .rarity{font-size:7px}.shard .levelrow{align-items:flex-start;flex-direction:column}.shard .level-controls{align-self:flex-end;margin-top:-24px}.shardfoot .guide-link{font-size:8px!important}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.shard{padding:9px;gap:10px}.shardimg-link{width:44px;height:44px;flex-basis:44px}.shard .levelrow{flex-direction:row;align-items:center}.shard .level-controls{margin-top:0}.shard .rarity{font-size:8px}}
 @media(max-width:760px){.collection-controls{grid-template-columns:minmax(0,1fr) auto}.collection-search{grid-column:1/-1}.sort-control{grid-column:1/-1}.sort-control .field{flex:1;width:auto}.collection-menu{justify-self:stretch}.collection-menu>summary{width:100%}.collection-heading{margin-bottom:8px}.collection-panel{right:auto;left:0}.tools-panel{right:0;left:auto}}
 @media(max-width:420px){.collection-toolbar{padding:9px}.collection-controls{gap:6px}.collection-menu>summary{padding:0 8px}.collection-panel{grid-template-columns:1fr 1fr}.tools-panel{grid-template-columns:1fr 1fr}.bulk-tools{grid-template-columns:1fr 1fr}.bulk-tools label{grid-column:1/-1}.stats{gap:7px}.stat{padding:9px}.stat strong{font-size:20px}}
 </style></head>
@@ -517,7 +542,7 @@ function render(){
  $('activeFilterCount').textContent=String(activeFilters);
  $('grid').innerHTML=list.length?list.map(s=>{
   const level=getLevel(s),left=remainingShards(s,level),pct=level*10,how=(s.howToHunt||[]).join(' '),fav=favorites.has(s.id),fusionOnly=s.obtainable===false;
-  return '<article class="shard rarity-'+esc(s.rarity.toLowerCase())+'" data-shard-id="'+esc(s.id)+'"><a class="shardimg-link" href="./guide.html?id='+encodeURIComponent(s.id)+'" title="Open '+esc(s.attribute)+' hunting guide"><img class="shardimg" src="'+SHARD_ICON_BASE+encodeURIComponent(s.id)+'.png" alt="'+esc(s.attribute)+' shard icon" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;./assets/shard-placeholder.svg&quot;;this.classList.add(&quot;image-fallback&quot;)"></a><div class="shardbody"><div class="shardhead"><a class="shardname shardname-link" href="./guide.html?id='+encodeURIComponent(s.id)+'" title="Open hunting guide for '+esc(s.attribute)+'">'+esc(s.attribute)+'</a><button class="favorite-btn '+(fav?'active':'')+'" data-favorite="'+esc(s.id)+'" aria-label="'+(fav?'Remove':'Add')+' '+esc(s.attribute)+' '+(fav?'from':'to')+' favorites" title="'+(fav?'Remove favorite':'Add favorite')+'">'+(fav?'★':'☆')+'</button><span class="rarity">'+esc(s.rarity)+'</span></div><div class="meta">'+esc(s.id)+' · '+(fusionOnly?'<b>FUSION ONLY</b> · ':'')+esc(s.category)+'</div><div class="how" title="'+esc(s.description+' '+how)+'">'+esc(how)+'</div><div class="levelrow"><span class="'+(level===10?'complete':'incomplete')+'">'+(level===10?'MAXED':'NOT MAXED')+' · '+level+'/10'+'</span><div class="level-controls"><button class="step-btn" data-step="-1" data-id="'+esc(s.id)+'" aria-label="Decrease level" '+(level<=0?'disabled':'')+'>−</button><select class="field levelselect" data-level="'+esc(s.id)+'" aria-label="Set level for '+esc(s.attribute)+'">'+Array.from({length:11},(_,n)=>'<option value="'+n+'" '+(n===level?'selected':'')+'>Lv '+n+'</option>').join('')+'</select><button class="step-btn" data-step="1" data-id="'+esc(s.id)+'" aria-label="Increase level" '+(level>=10?'disabled':'')+'>+</button></div></div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="shardfoot"><span class="meta">'+(level===10?'Fully maxed':left+' shards to max')+'</span><a class="guide-link" href="./guide.html?id='+encodeURIComponent(s.id)+'">Hunt guide →</a><a href="https://hypixelskyblock.minecraft.wiki/w/Attributes" target="_blank" rel="noopener">Wiki ↗</a></div></div></article>'
+  return '<article class="shard rarity-'+esc(s.rarity.toLowerCase())+'" data-shard-id="'+esc(s.id)+'"><a class="shardimg-link" href="./guide.html?id='+encodeURIComponent(s.id)+'" title="Open '+esc(s.attribute)+' hunting guide"><img class="shardimg" src="'+SHARD_ICON_BASE+encodeURIComponent(s.id)+'.png" alt="'+esc(s.attribute)+' shard icon" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;./assets/shard-placeholder.svg&quot;;this.classList.add(&quot;image-fallback&quot;)"></a><div class="shardbody"><div class="shardhead"><a class="shardname shardname-link" href="./guide.html?id='+encodeURIComponent(s.id)+'" title="Open hunting guide for '+esc(s.attribute)+'">'+esc(s.attribute)+'</a><button class="favorite-btn '+(fav?'active':'')+'" data-favorite="'+esc(s.id)+'" aria-label="'+(fav?'Remove':'Add')+' '+esc(s.attribute)+' '+(fav?'from':'to')+' favorites" title="'+(fav?'Remove favorite':'Add favorite')+'">'+(fav?'★':'☆')+'</button><span class="rarity">'+esc(s.rarity)+'</span></div><div class="meta">'+esc(s.id)+' · '+(fusionOnly?'<b>FUSION ONLY</b> · ':'')+esc(s.category)+'</div><div class="shard-progress-label"><span>PROGRESS</span><strong>'+level+'/10 · '+pct+'%</strong></div><div class="bar" role="progressbar" aria-label="'+esc(s.attribute)+' progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="'+level+'"><i style="width:'+pct+'%"></i></div><div class="levelrow"><span class="'+(level===10?'complete':'incomplete')+'">'+(level===10?'MAXED':'NOT MAXED')+'</span><div class="level-controls"><button class="step-btn" data-step="-1" data-id="'+esc(s.id)+'" aria-label="Decrease level" '+(level<=0?'disabled':'')+'>−</button><select class="field levelselect" data-level="'+esc(s.id)+'" aria-label="Set level for '+esc(s.attribute)+'">'+Array.from({length:11},(_,n)=>'<option value="'+n+'" '+(n===level?'selected':'')+'>Lv '+n+'</option>').join('')+'</select><button class="step-btn" data-step="1" data-id="'+esc(s.id)+'" aria-label="Increase level" '+(level>=10?'disabled':'')+'>+</button></div></div><div class="shardfoot"><span class="meta">'+(level===10?'Fully maxed':left+' shards to max')+'</span><a class="guide-link" href="./guide.html?id='+encodeURIComponent(s.id)+'">Hunt guide →</a><a href="https://hypixelskyblock.minecraft.wiki/w/Attributes" target="_blank" rel="noopener">Wiki ↗</a></div></div></article>'
  }).join(''):'<div class="empty-state"><span class="empty-icon">'+(favoritesOnly?'☆':'⌕')+'</span><strong>'+(favoritesOnly&&!favorites.size?'Your favorites list is empty':'No matching attributes')+'</strong><p>'+(favoritesOnly&&!favorites.size?'Tap the star on any shard card to save it here for quick access.':'Try a different search or remove one or more filters to see more results.')+'</p><button class="btn" type="button" data-empty-reset>Clear filters</button></div>';
  $('grid').setAttribute('aria-busy','false');
  $('grid').querySelector('[data-empty-reset]')?.addEventListener('click',()=>{favoritesOnly=false;clearFilters()});
