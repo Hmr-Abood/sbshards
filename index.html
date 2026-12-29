@@ -139,6 +139,13 @@ html,body,body *,body *::before,body *::after{
 }
 
 /* Quality-of-life controls */
+.player-input{position:relative}
+.player-suggestions{position:absolute;z-index:20;top:calc(100% + 5px);left:0;right:0;max-height:280px;overflow:auto;background:#141b20;border:2px solid #080b0f;box-shadow:inset 0 0 0 1px #526050,0 8px 22px #000b;border-radius:4px;padding:5px}
+.player-suggestion{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;background:transparent;border:0;border-bottom:1px solid #344038;color:#e6f2df;text-align:left;cursor:pointer;font:inherit;font-size:12px}
+.player-suggestion:last-child{border-bottom:0}.player-suggestion:hover,.player-suggestion:focus{background:#293b2b;outline:none}
+.player-suggestion small{color:#a9d88c;font-size:9px;text-transform:uppercase}
+.player-suggestion strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-suggestions .suggestion-note{padding:9px;color:#a9b7a4;font-size:10px}
 .recent-profiles{margin:10px 0 18px;padding:10px 12px;background:linear-gradient(180deg,#252d34,#1a2026);border:2px solid #080b0f;box-shadow:inset 0 0 0 1px #39424d,0 3px 0 #0008}
 .recent-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:#cfe0c5;font-size:10px;letter-spacing:1px}
 .recent-list{display:flex;gap:7px;flex-wrap:wrap}
@@ -200,7 +207,7 @@ html,body,body *,body *::before,body *::after{
 <header class="top"><div class="refresh-timer" id="refreshTimer" title="Refreshes this player's Hypixel profile every five minutes"><span class="refresh-dot"></span><span class="refresh-label">AUTO REFRESH</span><strong id="refreshCountdown">--:--</strong></div><div class="brand"><div class="logo"><img src="./assets/sbshards-logo.svg" alt="SbShards logo" draggable="false"></div><div><strong>SbShards</strong><small>SkyBlock attribute tracker</small></div></div><div class="actions"><button class="btn" id="manualRefresh" title="Refresh the selected SkyBlock profile">↻ Refresh</button><button class="btn" id="overlayToggle">▣ Stream overlay</button><button class="btn" id="themeToggle">☼ Theme</button></div></header>
 <div class="mc-context"><span class="mc-led"></span><span class="mc-chip">GALATEA</span><span>›</span><span>HUNTING MENU</span><span style="margin-left:auto;color:#91a58a">1.21 · COLLECTION TRACKER</span></div>
 <section class="hero"><div class="eyebrow">A smarter way to finish Hunting</div><h1>Max every attribute.</h1><p>Track all 325 known attributes, see exactly what is not level X yet, and calculate how many more shards each one needs.</p></section>
-<section class="lookup"><img class="player-avatar placeholder" id="playerAvatar" src="https://mc-heads.net/avatar/MHF_Steve/100" alt="Minecraft player skin"><div class="player-input"><input class="field" id="ign" maxlength="16" placeholder="Minecraft username"><div class="player-identity hidden" id="playerIdentity" aria-live="polite"></div></div><input class="field" id="uuid" placeholder="Player UUID (optional)"><button class="btn primary" id="loadPlayer">Open tracker →</button></section>
+<section class="lookup"><img class="player-avatar placeholder" id="playerAvatar" src="https://mc-heads.net/avatar/MHF_Steve/100" alt="Minecraft player skin"><div class="player-input"><input class="field" id="ign" maxlength="16" placeholder="Minecraft username" autocomplete="off" aria-autocomplete="list" aria-controls="playerSuggestions"><div class="player-suggestions hidden" id="playerSuggestions" role="listbox"></div><div class="player-identity hidden" id="playerIdentity" aria-live="polite"></div></div><input class="field" id="uuid" placeholder="Player UUID (optional)"><button class="btn primary" id="loadPlayer">Open tracker →</button></section>
 <section class="recent-profiles hidden" id="recentProfiles" aria-label="Recently tracked players"><div class="recent-head"><span>RECENTLY TRACKED</span><button class="btn" id="clearRecent" type="button">Clear</button></div><div class="recent-list" id="recentList"></div></section>
 <div class="skyblock-profile-picker hidden" id="profilePicker">
   <label for="skyblockProfile">SKYBLOCK PROFILE</label>
@@ -586,10 +593,46 @@ async function openTracker(isAutoRefresh=false){
 function getRecentProfiles(){
  try{return JSON.parse(localStorage.getItem('shardly-recent-profiles')||'[]').filter(p=>p&&p.ign&&p.uuid).slice(0,6)}catch(e){return []}
 }
+let playerSuggestTimer=null,playerSuggestController=null,recentHideTimer=null;
+function showRecentProfiles(){
+ const root=$('recentProfiles');
+ if(root)root.classList.toggle('hidden',!getRecentProfiles().length||document.activeElement!==$('ign'));
+}
+function hidePlayerSuggestions(){const box=$('playerSuggestions');if(box){box.classList.add('hidden');box.innerHTML=''}}
+async function fetchPlayerSuggestions(query){
+ if(playerSuggestController)playerSuggestController.abort();
+ const controller=new AbortController();playerSuggestController=controller;
+ try{
+  const response=await fetch('https://vrc.lol/minecraft-api?suggest='+encodeURIComponent(query)+'&limit=8',{signal:controller.signal});
+  if(!response.ok)throw Error('Suggestion service unavailable');
+  const data=await response.json();
+  const rows=Array.isArray(data)?data:(data.suggestions||data.players||data.results||[]);
+  const unique=[...new Map(rows.map(item=>{
+   const name=typeof item==='string'?item:(item.username||item.name||item.player?.username||'');
+   return [String(name).toLowerCase(),{name:String(name),type:Array.isArray(item?.types)?item.types.join(', '):(item?.type||'Minecraft player')}];
+  }).filter(([key,value])=>key&&/^[A-Za-z0-9_]{1,16}$/.test(value.name))).values()].slice(0,8);
+  const box=$('playerSuggestions');
+  if(!unique.length){hidePlayerSuggestions();showRecentProfiles();return}
+  $('recentProfiles').classList.add('hidden');
+  box.innerHTML=unique.map(p=>'<button class="player-suggestion" type="button" role="option" data-player-name="'+esc(p.name)+'"><strong>'+esc(p.name)+'</strong><small>'+esc(p.type)+'</small></button>').join('');
+  box.classList.remove('hidden');
+  box.querySelectorAll('[data-player-name]').forEach(button=>button.addEventListener('mousedown',e=>e.preventDefault()));
+  box.querySelectorAll('[data-player-name]').forEach(button=>button.addEventListener('click',()=>{
+   $('ign').value=button.dataset.playerName;$('uuid').value='';hidePlayerSuggestions();$('recentProfiles').classList.add('hidden');openTracker(false);
+  }));
+ }catch(error){if(error.name!=='AbortError')hidePlayerSuggestions()}
+}
+function schedulePlayerSuggestions(value){
+ clearTimeout(playerSuggestTimer);
+ const query=value.trim();
+ if(query.length<2){hidePlayerSuggestions();showRecentProfiles();return}
+ $('recentProfiles').classList.add('hidden');
+ playerSuggestTimer=setTimeout(()=>fetchPlayerSuggestions(query),260);
+}
 function renderRecentProfiles(){
  const root=$('recentProfiles'),list=$('recentList'),recent=getRecentProfiles();
  if(!root||!list)return;
- root.classList.toggle('hidden',!recent.length);
+ root.classList.add('hidden');
  list.innerHTML=recent.map((p,i)=>'<button class="recent-player" type="button" data-recent="'+i+'"><span>◉</span><span>'+esc(p.ign)+'</span><small>'+esc(p.profileName||'SkyBlock')+'</small></button>').join('');
  list.querySelectorAll('[data-recent]').forEach(button=>button.addEventListener('click',()=>{
   const p=recent[Number(button.dataset.recent)];if(!p)return;
@@ -641,7 +684,13 @@ $('loadPlayer').addEventListener('click',()=>openTracker(false));
 $('skyblockProfile').addEventListener('change',()=>switchSkyBlockProfile($('skyblockProfile').value,false));
 if(refreshInterval)clearInterval(refreshInterval);
 refreshInterval=setInterval(tickRefreshCountdown,1000);
-updateRefreshClock();$('ign').addEventListener('input',()=>{clearPlayerIdentity();if($('ign').value.trim().toLowerCase()!==(player.ign||'').toLowerCase())$('uuid').value='';clearTimeout(skinTimer);skinTimer=setTimeout(updateSkin,250);scheduleUsernameAutoLookup();updateRefreshClock()});$('ign').addEventListener('keydown',e=>{if(e.key==='Enter')openTracker()});$('uuid').addEventListener('input',()=>{clearTimeout(skinTimer);skinTimer=setTimeout(updateSkin,250)});$('uuid').addEventListener('keydown',e=>{if(e.key==='Enter')openTracker()});
+updateRefreshClock();$('ign').addEventListener('focus',()=>{clearTimeout(recentHideTimer);showRecentProfiles()});
+ $('ign').addEventListener('blur',()=>{recentHideTimer=setTimeout(()=>{hidePlayerSuggestions();$('recentProfiles').classList.add('hidden')},180)});
+ $('ign').addEventListener('input',()=>{clearPlayerIdentity();if($('ign').value.trim().toLowerCase()!==(player.ign||'').toLowerCase())$('uuid').value='';clearTimeout(skinTimer);skinTimer=setTimeout(updateSkin,250);scheduleUsernameAutoLookup();schedulePlayerSuggestions($('ign').value);updateRefreshClock()});
+ $('ign').addEventListener('keydown',e=>{if(e.key==='Enter'){const first=$('playerSuggestions').querySelector('[data-player-name]');if(first&& !$('playerSuggestions').classList.contains('hidden')){e.preventDefault();first.click()}else openTracker()}if(e.key==='Escape'){hidePlayerSuggestions();$('recentProfiles').classList.add('hidden')}});
+ $('recentProfiles').addEventListener('mousedown',e=>{if(e.target.closest('[data-recent]'))e.preventDefault()});
+ document.addEventListener('click',e=>{if(!e.target.closest('.player-input')&&!e.target.closest('#recentProfiles')){$('recentProfiles').classList.add('hidden');hidePlayerSuggestions()}});
+$('uuid').addEventListener('input',()=>{clearTimeout(skinTimer);skinTimer=setTimeout(updateSkin,250)});$('uuid').addEventListener('keydown',e=>{if(e.key==='Enter')openTracker()});
 ['search','rarity','source','completion','sort'].forEach(id=>$(id).addEventListener('input',render));
 $('themeToggle').addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;localStorage.setItem('shardly-theme',t)});document.documentElement.dataset.theme=localStorage.getItem('shardly-theme')||'dark';
 $('overlayToggle').addEventListener('click',()=>$('overlay').classList.toggle('hidden'));$('hideOverlay').addEventListener('click',()=>$('overlay').classList.add('hidden'));$('copyOverlay').addEventListener('click',async()=>{const copied=await copyTextToClipboard(location.href.split('?')[0]+'?overlay=1');$('copyOverlay').textContent=copied?'Copied OBS URL':'Copy unavailable';});
