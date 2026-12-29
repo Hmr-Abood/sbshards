@@ -1441,6 +1441,18 @@ document.addEventListener('keydown',e=>{
 });
 $('loadPlayer').addEventListener('click',()=>openTracker(false));
 $('skyblockProfile').addEventListener('change',()=>switchSkyBlockProfile($('skyblockProfile').value,false));
+
+// Keep the navigation highlight in sync with the section in view.
+const navLinks=[...document.querySelectorAll('.side-nav a[href^="#"]')];
+const navSections=navLinks.map(link=>$(link.getAttribute('href').slice(1))).filter(Boolean);
+if('IntersectionObserver' in window){
+ const navObserver=new IntersectionObserver(entries=>{
+  const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+  if(!visible)return;
+  navLinks.forEach(link=>{const active=link.hash==='#'+visible.target.id;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
+ },{rootMargin:'-18% 0px -62% 0px',threshold:[0,.1,.25,.5]});
+ navSections.forEach(section=>navObserver.observe(section));
+}
 if(refreshInterval)clearInterval(refreshInterval);
 refreshInterval=setInterval(tickRefreshCountdown,1000);
 updateRefreshClock();
