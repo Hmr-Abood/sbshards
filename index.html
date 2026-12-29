@@ -571,6 +571,40 @@ html{
   .category-tab-progress{height:7px}
 }
 .hero .hero-browse{margin-top:10px}
+
+/* Focus the first screen on the actual shard tracker. */
+.hero{margin:18px 0 13px}
+.hero h1{font-size:clamp(24px,3.2vw,34px);margin:5px 0 7px;letter-spacing:-.5px}
+.hero p{font-size:12px;max-width:720px;line-height:1.45}
+.hero-browse{margin-top:5px!important;font-size:11px!important}
+.mc-context{margin-top:10px;padding:6px 9px;font-size:9px}
+.lookup{padding:10px;gap:8px}
+.lookup .player-avatar{width:48px;height:48px}
+.lookup .player-avatar.custom-avatar{width:124px;height:76px}
+.player-profile-details{margin-top:3px}
+.player-mini-stats{margin-top:5px}
+.hint{font-size:10px}
+.status{margin-top:8px;min-height:32px;padding:6px 9px;font-size:11px}
+.stats{gap:8px;margin:12px 0 16px}
+.stat{padding:10px 12px}
+.stat strong{font-size:21px;margin:1px 0 3px}
+.stat label{font-size:9px}
+.stat .hint{margin:3px 0}
+.category-overview{margin:12px 0}
+.collection-toolbar{margin-top:12px}
+.collection-heading h2{margin:0;font-size:17px}
+.collection-controls{margin-top:8px}
+.grid{margin-top:10px}
+.shopping-planner{margin-top:28px}
+@media(max-width:700px){
+ .hero{margin:14px 0 10px}
+ .hero h1{font-size:25px;line-height:1.12}
+ .mc-context{gap:6px}
+ .stats{margin:10px 0 13px}
+ .stat{padding:9px}
+ .stat strong{font-size:18px}
+ .lookup{gap:7px}
+}
 </style>
 <title>Hypixel SkyBlock Attribute Shard Tracker &amp; Calculator | SbShards</title>
 <meta name="description" content="Track your Hypixel SkyBlock Hunting attributes, see exact missing shard counts, plan upgrades to Level X, and estimate Bazaar Instant Buy costs. Includes Ironman support and hunting guides.">
@@ -610,16 +644,7 @@ html{
 <div class="stat"><label>Shards to max everything</label><strong id="remaining">—</strong><span class="hint">Based on current levels</span></div>
 <div class="stat"><label>Completion</label><strong id="progress">—</strong><span class="hint">Level X across all attributes</span></div>
 </section>
-<section class="shopping-planner" id="shoppingPlanner" aria-label="Missing shard shopping list">
- <div class="planner-head"><div><span class="planner-kicker">UPGRADE PLANNER</span><h2>Missing shards</h2><p>Buy-list quantities to reach level X for every obtainable attribute.</p></div><div class="planner-actions"><label class="planner-sort">Sort <select class="field" id="plannerSort"><option value="cost">Cheapest upgrades</option><option value="quantity">Most shards needed</option><option value="name">Name A–Z</option></select></label><button class="btn" id="copyShoppingList" type="button">Copy list</button></div></div>
- <div class="planner-summary" id="plannerSummary">
-  <div><small>SHARDS NEEDED</small><strong id="plannerQuantity">—</strong></div>
-  <div><small>ESTIMATED COST</small><strong id="plannerCost">—</strong></div>
-  <div><small>UNPRICED ITEMS</small><strong id="plannerUnpriced">—</strong></div>
- </div>
- <div class="planner-note" id="plannerNote">Quantities use the tracked levels above. Bazaar prices are estimates, not guaranteed execution prices.</div>
- <div class="planner-list" id="plannerList"><div class="planner-empty">Loading attribute catalogue…</div></div>
-</section>
+
 <section class="category-overview" aria-label="Collection overview">
  <div class="overview-top"><div><strong>COLLECTION OVERVIEW</strong><span id="overviewSummary">Loading shard progress…</span></div><div class="overview-total" id="overviewTotal">—</div></div>
  <div class="category-tabs" id="categoryTabs" role="group" aria-label="Filter shard category"></div>
@@ -641,6 +666,16 @@ html{
  </div>
 </section>
 <section class="grid" id="grid" aria-live="polite" aria-busy="true"><div class="skeleton-card"><div class="skeleton-top"><div class="skeleton-square"></div><div style="flex:1"><div class="skeleton-line wide"></div><div class="skeleton-line short"></div></div></div><div class="skeleton-line medium"></div><div class="skeleton-line wide"></div><div class="skeleton-line short"></div></div><div class="skeleton-card"><div class="skeleton-top"><div class="skeleton-square"></div><div style="flex:1"><div class="skeleton-line wide"></div><div class="skeleton-line short"></div></div></div><div class="skeleton-line medium"></div><div class="skeleton-line wide"></div><div class="skeleton-line short"></div></div><div class="skeleton-card"><div class="skeleton-top"><div class="skeleton-square"></div><div style="flex:1"><div class="skeleton-line wide"></div><div class="skeleton-line short"></div></div></div><div class="skeleton-line medium"></div><div class="skeleton-line wide"></div><div class="skeleton-line short"></div></div></section>
+<section class="shopping-planner" id="shoppingPlanner" aria-label="Missing shard shopping list">
+ <div class="planner-head"><div><span class="planner-kicker">UPGRADE PLANNER</span><h2>Missing shards</h2><p>Buy-list quantities to reach level X for every obtainable attribute.</p></div><div class="planner-actions"><label class="planner-sort">Sort <select class="field" id="plannerSort"><option value="cost">Cheapest upgrades</option><option value="quantity">Most shards needed</option><option value="name">Name A–Z</option></select></label><button class="btn" id="copyShoppingList" type="button">Copy list</button></div></div>
+ <div class="planner-summary" id="plannerSummary">
+  <div><small>SHARDS NEEDED</small><strong id="plannerQuantity">—</strong></div>
+  <div><small>ESTIMATED COST</small><strong id="plannerCost">—</strong></div>
+  <div><small>UNPRICED ITEMS</small><strong id="plannerUnpriced">—</strong></div>
+ </div>
+ <div class="planner-note" id="plannerNote">Quantities use the tracked levels above. Bazaar prices are estimates, not guaranteed execution prices.</div>
+ <div class="planner-list" id="plannerList"><div class="planner-empty">Loading attribute catalogue…</div></div>
+</section>
 <p class="foot">Catalogue data: SkyShards (MIT) and community wiki. Level costs follow the Hypixel SkyBlock Attributes wiki. Shard prices are best-effort and are hidden on Ironman. Not affiliated with Hypixel.</p>
 </main>
 <aside class="overlay hidden" id="overlay"><h3 id="ovTitle">SbShards · Live progression</h3><p id="ovSummary">Your next objective</p><div class="next"><span style="font-size:10px;color:#aab6c9;text-transform:uppercase;letter-spacing:1px">Closest attribute to max</span><b id="ovNext">Load a profile</b><span id="ovHow" style="font-size:11px;color:#aab6c9">Your next target will appear here.</span><div class="meter" style="margin-top:9px"><i id="ovBar"></i></div></div><div class="overlayactions"><button id="copyOverlay">Copy OBS URL</button><button id="hideOverlay">Hide</button></div></aside>
