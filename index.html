@@ -141,11 +141,17 @@ html,body,body *,body *::before,body *::after{
 /* Quality-of-life controls */
 .player-input{position:relative}
 .player-suggestions{position:absolute;z-index:20;top:calc(100% + 5px);left:0;right:0;max-height:280px;overflow:auto;background:#141b20;border:2px solid #080b0f;box-shadow:inset 0 0 0 1px #526050,0 8px 22px #000b;border-radius:4px;padding:5px}
-.player-suggestion{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;background:transparent;border:0;border-bottom:1px solid #344038;color:#e6f2df;text-align:left;cursor:pointer;font:inherit;font-size:12px}
-.player-suggestion:last-child{border-bottom:0}.player-suggestion:hover,.player-suggestion:focus{background:#293b2b;outline:none}
-.player-suggestion small{color:#a9d88c;font-size:9px;text-transform:uppercase}
-.player-suggestion strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.player-suggestions .suggestion-note{padding:9px;color:#a9b7a4;font-size:10px}
+.player-suggestion{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;background:transparent;border:0;border-bottom:1px solid #344038;color:#e6f2df;text-align:left;cursor:pointer;font:inherit;font-size:12px}
+.player-suggestion:last-child{border-bottom:0}.player-suggestion:hover,.player-suggestion:focus,.player-suggestion[aria-selected="true"]{background:#293b2b;outline:1px solid #91c879;outline-offset:-1px}
+.player-suggestion-main{display:flex;align-items:center;gap:9px;min-width:0}
+.player-suggestion-head{width:28px;height:28px;image-rendering:pixelated;flex:0 0 28px;background:#29332c;border:1px solid #526050}
+.player-suggestion-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-suggestion-name mark{background:#d8bd65;color:#172016;padding:0 1px}
+.player-suggestion small{color:#a9d88c;font-size:9px;text-transform:uppercase;white-space:nowrap}
+.player-suggestions .suggestion-note{display:flex;align-items:center;gap:8px;padding:10px;color:#a9b7a4;font-size:10px}
+.player-suggestions .suggestion-note .spinner{flex:0 0 12px}
+.player-suggestions .suggestion-empty{color:#d7e3d0}
+.player-suggestions .suggestion-error{color:#ffb4a9}
 .recent-profiles{margin:10px 0 18px;padding:10px 12px;background:linear-gradient(180deg,#252d34,#1a2026);border:2px solid #080b0f;box-shadow:inset 0 0 0 1px #39424d,0 3px 0 #0008}
 .recent-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:#cfe0c5;font-size:10px;letter-spacing:1px}
 .recent-list{display:flex;gap:7px;flex-wrap:wrap}
@@ -593,41 +599,77 @@ async function openTracker(isAutoRefresh=false){
 function getRecentProfiles(){
  try{return JSON.parse(localStorage.getItem('shardly-recent-profiles')||'[]').filter(p=>p&&p.ign&&p.uuid).slice(0,6)}catch(e){return []}
 }
-let playerSuggestTimer=null,playerSuggestController=null,recentHideTimer=null;
+let playerSuggestTimer=null,playerSuggestController=null,recentHideTimer=null,playerSuggestionIndex=-1;
 function showRecentProfiles(){
  const root=$('recentProfiles');
  if(root)root.classList.toggle('hidden',!getRecentProfiles().length||document.activeElement!==$('ign'));
 }
-function hidePlayerSuggestions(){const box=$('playerSuggestions');if(box){box.classList.add('hidden');box.innerHTML=''}}
+function hidePlayerSuggestions(){
+ const box=$('playerSuggestions');
+ playerSuggestionIndex=-1;
+ if(box){box.classList.add('hidden');box.innerHTML='';$('ign').removeAttribute('aria-activedescendant')}
+}
+function suggestionMarkup(name,query){
+ const lower=name.toLowerCase(),needle=query.toLowerCase(),at=lower.indexOf(needle);
+ const shown=at<0?esc(name):esc(name.slice(0,at))+'<mark>'+esc(name.slice(at,at+query.length))+'</mark>'+esc(name.slice(at+query.length));
+ return shown;
+}
+function setPlayerSuggestionIndex(index){
+ const box=$('playerSuggestions'),items=[...box.querySelectorAll('[data-player-name]')];
+ if(!items.length){playerSuggestionIndex=-1;return}
+ playerSuggestionIndex=(index+items.length)%items.length;
+ items.forEach((item,i)=>{const active=i===playerSuggestionIndex;item.setAttribute('aria-selected',String(active));if(active){$('ign').setAttribute('aria-activedescendant','player-option-'+i);item.scrollIntoView({block:'nearest'})}});
+}
+function renderPlayerSuggestions(names,query){
+ const box=$('playerSuggestions');
+ if(!names.length){
+  box.innerHTML='<div class="suggestion-note suggestion-empty">No matching Minecraft usernames found.</div>';
+  box.classList.remove('hidden');playerSuggestionIndex=-1;return;
+ }
+ box.innerHTML=names.map((p,i)=>'<button class="player-suggestion" type="button" role="option" aria-selected="false" id="player-option-'+i+'" data-player-name="'+esc(p.name)+'"><span class="player-suggestion-main"><img class="player-suggestion-head" src="https://mc-heads.net/avatar/'+encodeURIComponent(p.name)+'/32" alt="" loading="lazy"><strong class="player-suggestion-name">'+suggestionMarkup(p.name,query)+'</strong></span><small>'+esc(p.type)+'</small></button>').join('');
+ box.classList.remove('hidden');
+ box.querySelectorAll('[data-player-name]').forEach(button=>{
+  button.addEventListener('mousedown',e=>e.preventDefault());
+  button.addEventListener('click',()=>{
+   $('ign').value=button.dataset.playerName;$('uuid').value='';hidePlayerSuggestions();$('recentProfiles').classList.add('hidden');openTracker(false);
+  });
+ });
+}
 async function fetchPlayerSuggestions(query){
  if(playerSuggestController)playerSuggestController.abort();
  const controller=new AbortController();playerSuggestController=controller;
+ const timeout=setTimeout(()=>controller.abort(),6500);
+ const box=$('playerSuggestions');
+ box.innerHTML='<div class="suggestion-note"><span class="spinner"></span> Searching Minecraft usernames…</div>';
+ box.classList.remove('hidden');
  try{
   const response=await fetch('https://vrc.lol/minecraft-api?suggest='+encodeURIComponent(query)+'&limit=8',{signal:controller.signal});
   if(!response.ok)throw Error('Suggestion service unavailable');
   const data=await response.json();
+  if($('ign').value.trim()!==query||document.activeElement!==$('ign'))return;
   const rows=Array.isArray(data)?data:(data.suggestions||data.players||data.results||[]);
   const unique=[...new Map(rows.map(item=>{
    const name=typeof item==='string'?item:(item.username||item.name||item.player?.username||'');
    return [String(name).toLowerCase(),{name:String(name),type:Array.isArray(item?.types)?item.types.join(', '):(item?.type||'Minecraft player')}];
   }).filter(([key,value])=>key&&/^[A-Za-z0-9_]{1,16}$/.test(value.name))).values()].slice(0,8);
-  const box=$('playerSuggestions');
-  if(!unique.length){hidePlayerSuggestions();showRecentProfiles();return}
   $('recentProfiles').classList.add('hidden');
-  box.innerHTML=unique.map(p=>'<button class="player-suggestion" type="button" role="option" data-player-name="'+esc(p.name)+'"><strong>'+esc(p.name)+'</strong><small>'+esc(p.type)+'</small></button>').join('');
-  box.classList.remove('hidden');
-  box.querySelectorAll('[data-player-name]').forEach(button=>button.addEventListener('mousedown',e=>e.preventDefault()));
-  box.querySelectorAll('[data-player-name]').forEach(button=>button.addEventListener('click',()=>{
-   $('ign').value=button.dataset.playerName;$('uuid').value='';hidePlayerSuggestions();$('recentProfiles').classList.add('hidden');openTracker(false);
-  }));
- }catch(error){if(error.name!=='AbortError')hidePlayerSuggestions()}
+  renderPlayerSuggestions(unique,query);
+ }catch(error){
+  if(error.name!=='AbortError'&&$('ign').value.trim()===query&&document.activeElement===$('ign')){
+   box.innerHTML='<div class="suggestion-note suggestion-error">Username suggestions are temporarily unavailable. You can still open the tracker with this name.</div>';
+   box.classList.remove('hidden');
+  }else if(error.name==='AbortError'&&$('ign').value.trim()===query&&document.activeElement===$('ign')){
+   box.innerHTML='<div class="suggestion-note suggestion-error">Search timed out. Try typing again.</div>';box.classList.remove('hidden');
+  }
+ }finally{clearTimeout(timeout)}
 }
 function schedulePlayerSuggestions(value){
  clearTimeout(playerSuggestTimer);
  const query=value.trim();
+ if(playerSuggestController)playerSuggestController.abort();
  if(query.length<2){hidePlayerSuggestions();showRecentProfiles();return}
  $('recentProfiles').classList.add('hidden');
- playerSuggestTimer=setTimeout(()=>fetchPlayerSuggestions(query),260);
+ playerSuggestTimer=setTimeout(()=>fetchPlayerSuggestions(query),320);
 }
 function renderRecentProfiles(){
  const root=$('recentProfiles'),list=$('recentList'),recent=getRecentProfiles();
@@ -687,7 +729,16 @@ refreshInterval=setInterval(tickRefreshCountdown,1000);
 updateRefreshClock();$('ign').addEventListener('focus',()=>{clearTimeout(recentHideTimer);showRecentProfiles()});
  $('ign').addEventListener('blur',()=>{recentHideTimer=setTimeout(()=>{hidePlayerSuggestions();$('recentProfiles').classList.add('hidden')},180)});
  $('ign').addEventListener('input',()=>{clearPlayerIdentity();if($('ign').value.trim().toLowerCase()!==(player.ign||'').toLowerCase())$('uuid').value='';clearTimeout(skinTimer);skinTimer=setTimeout(updateSkin,250);scheduleUsernameAutoLookup();schedulePlayerSuggestions($('ign').value);updateRefreshClock()});
- $('ign').addEventListener('keydown',e=>{if(e.key==='Enter'){const first=$('playerSuggestions').querySelector('[data-player-name]');if(first&& !$('playerSuggestions').classList.contains('hidden')){e.preventDefault();first.click()}else openTracker()}if(e.key==='Escape'){hidePlayerSuggestions();$('recentProfiles').classList.add('hidden')}});
+ $('ign').addEventListener('keydown',e=>{
+  const box=$('playerSuggestions'),visible=!box.classList.contains('hidden'),items=box.querySelectorAll('[data-player-name]');
+  if(visible&&items.length&&e.key==='ArrowDown'){e.preventDefault();setPlayerSuggestionIndex(playerSuggestionIndex+1);return}
+  if(visible&&items.length&&e.key==='ArrowUp'){e.preventDefault();setPlayerSuggestionIndex(playerSuggestionIndex<0?items.length-1:playerSuggestionIndex-1);return}
+  if(e.key==='Enter'){
+   if(visible&&items.length){e.preventDefault();const target=playerSuggestionIndex>=0?items[playerSuggestionIndex]:items[0];target.click()}
+   else openTracker();
+  }
+  if(e.key==='Escape'){hidePlayerSuggestions();$('recentProfiles').classList.add('hidden')}
+ });
  $('recentProfiles').addEventListener('mousedown',e=>{if(e.target.closest('[data-recent]'))e.preventDefault()});
  document.addEventListener('click',e=>{if(!e.target.closest('.player-input')&&!e.target.closest('#recentProfiles')){$('recentProfiles').classList.add('hidden');hidePlayerSuggestions()}});
 $('uuid').addEventListener('input',()=>{clearTimeout(skinTimer);skinTimer=setTimeout(updateSkin,250)});$('uuid').addEventListener('keydown',e=>{if(e.key==='Enter')openTracker()});
