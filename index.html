@@ -493,7 +493,7 @@ body{background:#111510!important;background-image:none!important;color:var(--te
 </section>
 <section class="shopping-planner" id="shoppingPlanner" aria-label="Missing shard shopping list">
  <div class="planner-head"><div><span class="planner-kicker">UPGRADE PLANNER</span><h2>Missing shards</h2><p>Buy-list quantities to reach level X for every obtainable attribute.</p></div><div class="planner-actions"><label class="planner-sort">Sort <select class="field" id="plannerSort"><option value="cost">Cheapest upgrades</option><option value="quantity">Most shards needed</option><option value="name">Name A–Z</option></select></label><button class="btn" id="copyShoppingList" type="button">Copy list</button></div></div>
- <div class="planner-summary">
+ <div class="planner-summary" id="plannerSummary">
   <div><small>SHARDS NEEDED</small><strong id="plannerQuantity">—</strong></div>
   <div><small>ESTIMATED COST</small><strong id="plannerCost">—</strong></div>
   <div><small>UNPRICED ITEMS</small><strong id="plannerUnpriced">—</strong></div>
@@ -760,19 +760,32 @@ function renderCategoryOverview(){
  $('categoryTabs').innerHTML=button('All',tracked.length,maxed,tracked.length,'all-tab')+categories.map(name=>{const group=tracked.filter(s=>s.category===name),done=group.filter(s=>getLevel(s)===10).length;return button(name,shards.filter(s=>s.category===name&&hasLevel(s)).length,done,group.length)}).join('')+button('Fusion',fusion.length,0,null,'fusion-tab');
  $('categoryTabs').querySelectorAll('[data-category-tab]').forEach(el=>el.addEventListener('click',()=>{selectedCategory=el.dataset.categoryTab==='Fusion'?'Fusion':el.dataset.categoryTab;$('source').value=['Forest','Water','Combat','Other'].includes(selectedCategory)?selectedCategory:'';$('availability').value=selectedCategory==='Fusion'?'fusion':'';render()}));
 }
+function isIronmanProfile(){
+ const selected=skyblockProfiles.find(profile=>profile.profile_id===player.profileId);
+ return String(selected?.game_mode||'').toLowerCase()==='ironman';
+}
 function renderShoppingPlanner(){
+ const ironman=isIronmanProfile();
  const rows=shards.filter(s=>hasLevel(s)&&getLevel(s)<10).map(s=>{
   const quantity=remainingShards(s,getLevel(s)),unit=prices[s.id]?.ask;
   return {shard:s,quantity,unit,total:unit!=null?unit*quantity:null};
  });
+ const hasPrices=rows.some(row=>row.unit!=null);
  const mode=$('plannerSort')?.value||'cost';
- rows.sort((a,b)=>mode==='name'?a.shard.attribute.localeCompare(b.shard.attribute):mode==='quantity'?b.quantity-a.quantity||a.shard.attribute.localeCompare(b.shard.attribute):(a.total==null?Infinity:a.total)-(b.total==null?Infinity:b.total)||a.shard.attribute.localeCompare(b.shard.attribute));
+ rows.sort((a,b)=>mode==='name'?a.shard.attribute.localeCompare(b.shard.attribute):mode==='quantity'?b.quantity-a.quantity||a.shard.attribute.localeCompare(b.shard.attribute):hasPrices?(a.total==null?Infinity:a.total)-(b.total==null?Infinity:b.total)||a.shard.attribute.localeCompare(b.shard.attribute):b.quantity-a.quantity||a.shard.attribute.localeCompare(b.shard.attribute));
+ $('plannerSort').disabled=ironman||!hasPrices;
+ $('plannerSort').closest('.planner-sort')?.classList.toggle('hidden',ironman||!hasPrices);
+ $('copyShoppingList').textContent='Copy list';
  const quantity=rows.reduce((sum,row)=>sum+row.quantity,0),priced=rows.filter(row=>row.total!=null),unpriced=rows.length-priced.length,knownCost=priced.reduce((sum,row)=>sum+row.total,0);
- $('plannerQuantity').textContent=quantity.toLocaleString();
- $('plannerCost').textContent=rows.length?(unpriced?'≈ '+Math.round(knownCost).toLocaleString()+'+':'≈ '+Math.round(knownCost).toLocaleString()):'0';
- $('plannerUnpriced').textContent=String(unpriced);
- $('plannerNote').textContent=unpriced?('Partial estimate from Bazaar sell offers. '+unpriced+' item(s) have no Bazaar quote; the final cost may be higher. Prices and order-book depth can change.'): 'Estimated from current Bazaar sell offers. Prices and order-book depth can change; actual purchase cost may differ.';
- $('plannerList').innerHTML=rows.length?rows.map(row=>'<div class="planner-item"><div class="planner-item-main"><img src="'+SHARD_ICON_BASE+encodeURIComponent(row.shard.id)+'.png" alt="" loading="lazy" onerror="this.onerror=null;this.src=&quot;./assets/shard-placeholder.svg&quot;"><span class="planner-item-name"><strong>'+esc(row.shard.attribute)+'</strong><small>'+esc(row.shard.rarity)+' · Lv '+getLevel(row.shard)+' → 10 · '+row.quantity.toLocaleString()+' shards</small></span></div><span class="planner-item-cost"><strong>'+(row.total==null?'No quote':'≈ '+Math.round(row.total).toLocaleString()+' coins')+'</strong><small>'+(row.unit==null?'Bazaar unavailable':Math.round(row.unit).toLocaleString()+' / shard')+'</small></span></div>').join(''):'<div class="planner-empty">Everything obtainable is maxed. Fusion-only attributes are excluded.</div>';
+ $('plannerSummary').innerHTML=ironman
+  ?'<div><small>SHARDS NEEDED</small><strong>'+quantity.toLocaleString()+'</strong></div><div><small>ATTRIBUTES TO MAX</small><strong>'+rows.length.toLocaleString()+'</strong></div>'
+  :'<div><small>SHARDS NEEDED</small><strong>'+quantity.toLocaleString()+'</strong></div><div><small>ATTRIBUTES TO MAX</small><strong>'+rows.length.toLocaleString()+'</strong></div>';
+ $('plannerNote').textContent=ironman
+  ?'Ironman profile detected. Bazaar and market costs are hidden.'
+  :hasPrices
+   ?'Prices are estimates from available Bazaar offers and may change before purchase.'
+   :'Shard quantities are ready. Live Bazaar prices are not currently available for this catalogue, so no coin estimates are shown.';
+ $('plannerList').innerHTML=rows.length?rows.map(row=>'<div class="planner-item"><div class="planner-item-main"><img src="'+SHARD_ICON_BASE+encodeURIComponent(row.shard.id)+'.png" alt="" loading="lazy" onerror="this.onerror=null;this.src=&quot;./assets/shard-placeholder.svg&quot;"><span class="planner-item-name"><strong>'+esc(row.shard.attribute)+'</strong><small>'+esc(row.shard.rarity)+' · Lv '+getLevel(row.shard)+' → 10</small></span></div><span class="planner-item-cost"><strong>'+row.quantity.toLocaleString()+' shards</strong><small>needed</small></span></div>').join(''):'<div class="planner-empty">Everything obtainable is maxed. Fusion-only attributes are excluded.</div>';
 }
 async function copyShoppingList(){
  const rows=shards.filter(s=>hasLevel(s)&&getLevel(s)<10).map(s=>({s,quantity:remainingShards(s,getLevel(s))})).sort((a,b)=>a.s.attribute.localeCompare(b.s.attribute));
