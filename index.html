@@ -731,16 +731,20 @@ html{
   padding:14px 10px;gap:6px;justify-content:center;
   overflow-y:auto;overscroll-behavior:contain;
   border-radius:0 7px 7px 0;
-  transform:translate3d(calc(-100% + 44px),-50%,0);
+  transform:translate3d(calc(-100% + 34px),-50%,0);
  }
  .side-nav-label{padding:8px 10px 10px;margin-bottom:5px}
  .side-nav a{font-size:11px;padding:10px 9px;gap:9px}
- .side-nav-toggle{width:44px}
+ .side-nav-toggle{
+  top:50%;bottom:auto;width:34px;height:58px;
+  transform:translateY(-50%);
+  border-radius:6px 0 0 6px;font-size:17px;
+ }
 }
 @media(hover:none),(pointer:coarse){
  @media(max-width:620px){
   .side-nav:hover,.side-nav:focus-within{
-   transform:translate3d(calc(-100% + 44px),-50%,0);
+   transform:translate3d(calc(-100% + 34px),-50%,0);
   }
   .side-nav.open{transform:translate3d(0,-50%,0)}
  }
