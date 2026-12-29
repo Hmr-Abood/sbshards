@@ -825,7 +825,7 @@ function renderShoppingPlanner(){
  const ironman=isIronmanProfile();
  const rows=shards.filter(s=>hasLevel(s)&&getLevel(s)<10).map(shard=>{
   const quantity=remainingShards(shard,getLevel(shard));
-  const unit=prices[shard.id]?.ask;
+  const unit=prices[shard.id]?.instantBuy;
   return {shard,quantity,unit,total:unit!=null?unit*quantity:null};
  });
  const priced=rows.filter(row=>row.total!=null);
@@ -847,7 +847,7 @@ function renderShoppingPlanner(){
  $('plannerNote').textContent=ironman
   ?'Ironman profile detected. Bazaar prices and coin estimates are hidden.'
   :hasPrices
-   ?'Estimates use current Bazaar instant-buy prices. '+(unpriced?unpriced+' attributes have no active Bazaar quote. ':'All listed attributes have a live quote. ')+'Prices can change at any time.'
+   ?'Only the Bazaar Instant Buy price is shown; estimates use the current Instant Buy price. '+(unpriced?unpriced+' attributes have no active Bazaar quote. ':'All listed attributes have a live quote. ')+'Prices can change at any time.'
    :'Live Bazaar quotes could not be loaded. Shard quantities remain accurate; coin estimates are hidden.';
  $('plannerList').innerHTML=rows.length?rows.map(row=>{
   const detail=ironman?'needed':row.unit!=null?row.quantity.toLocaleString()+' × '+formatCoins(row.unit)+' each':'needed · no live quote';
@@ -862,7 +862,7 @@ async function copyShoppingList(){
  const lines=rows.map(({shard,quantity})=>{
   const base=shard.attribute+' | '+getLevel(shard)+'/10 | '+quantity;
   if(ironman)return base;
-  const price=prices[shard.id]?.ask;
+  const price=prices[shard.id]?.instantBuy;
   return base+' | '+(price!=null?Math.round(price*quantity).toLocaleString()+' coins':'No live quote');
  });
  const text=rows.length?['SbShards missing shard shopping list',...(ironman?[]:[header]),...lines].join('\\n'):'All obtainable attributes are maxed.';
@@ -878,7 +878,7 @@ function render(){
  let list=shards.filter(s=>(selectedCategory==='Fusion'?s.obtainable===false:selectedCategory==='All'||s.category===selectedCategory)&&(!q||(s.attribute+' '+s.id+' '+s.slug).toLowerCase().includes(q))&&(!rarity||s.rarity===rarity)&&(!src||s.category===src)&&(completion==='all'||(completion==='maxed'?hasLevel(s)&&getLevel(s)===10:completion==='low'||completion==='mid'||completion==='high'?hasLevel(s)&&inLevelBand(s):!hasLevel(s)||getLevel(s)<10))&&(!availability||(availability==='fusion'?s.obtainable===false:s.obtainable!==false))&&(!favoritesOnly||favorites.has(s.id)));
  const sort=$('sort').value,rarityOrder={Common:0,Uncommon:1,Rare:2,Epic:3,Legendary:4};
  list.sort((a,b)=>{
-  const la=getLevel(a),lb=getLevel(b),ra=remainingShards(a,la),rb=remainingShards(b,lb),pa=prices[a.id]?.ask,pb=prices[b.id]?.ask;
+  const la=getLevel(a),lb=getLevel(b),ra=remainingShards(a,la),rb=remainingShards(b,lb),pa=prices[a.id]?.instantBuy,pb=prices[b.id]?.instantBuy;
   if(sort==='name')return a.attribute.localeCompare(b.attribute);
   if(sort==='category')return a.category.localeCompare(b.category)||a.attribute.localeCompare(b.attribute);
   if(sort==='rarity')return (rarityOrder[a.rarity]??99)-(rarityOrder[b.rarity]??99)||a.attribute.localeCompare(b.attribute);
@@ -931,8 +931,8 @@ async function loadBazaar(){
    const product=productId?data.products[productId]:null;
    if(!product)continue;
    const quick=product.quick_status||{};
-   const ask=Number(quick.sellPrice),bid=Number(quick.buyPrice);
-   next[shard.id]={ask:Number.isFinite(ask)&&ask>0?ask:null,bid:Number.isFinite(bid)&&bid>0?bid:null};
+   const instantBuy=Number(quick.sellPrice);
+   next[shard.id]={instantBuy:Number.isFinite(instantBuy)&&instantBuy>0?instantBuy:null};
   }
   prices=next;
  }catch(error){
