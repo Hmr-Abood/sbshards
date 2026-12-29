@@ -314,6 +314,74 @@ html,body,body *,body *::before,body *::after{
 .shard.rarity-legendary{background:linear-gradient(145deg,#302c22 0%,#20242a 55%,#171d23 100%)}
 @media(prefers-reduced-motion:reduce){.shard,.shard:hover{transition:none;transform:none}}
 
+
+/* Visual cleanup: restrained Minecraft inventory UI */
+:root{--bg:#111510;--panel:#1b211b;--panel2:#252d25;--line:#394438;--text:#e8eee3;--muted:#a2ad9b;--accent:#91bd70;--mint:#91bd70;--shadow:none}
+body{background:#111510!important;background-image:none!important;color:var(--text)}
+.wrap{max-width:1180px;padding-top:20px}
+.brand strong,.hero h1,.toolbar h2,.stat strong,.mc-context,.inventory-tools strong{ text-shadow:none!important}
+.brand strong{font-size:16px;letter-spacing:.2px}
+.brand small{letter-spacing:.8px}
+.logo{width:36px;height:36px;border-radius:3px;box-shadow:none}
+.top{padding-bottom:13px;border-bottom:1px solid #303a30}
+.actions .btn{font-size:10px}
+.mc-context{margin-top:12px;padding:6px 9px;background:#171d17;border:1px solid #354033;box-shadow:none;font-size:9px}
+.mc-context .mc-chip{background:#252e24;border:1px solid #45533e;padding:3px 6px}
+.hero{margin:25px 0 16px}
+.hero h1{font-size:clamp(25px,3.5vw,36px);letter-spacing:-.6px;color:#f0f4eb}
+.hero p{font-size:12px;max-width:620px}
+.eyebrow{font-size:9px;letter-spacing:1.2px}
+.lookup{background:#1a211a;border:1px solid #3a4637;box-shadow:none;padding:10px;border-radius:4px}
+.field,.btn{box-shadow:none!important;border-radius:3px}
+.field{background:#101610;border:1px solid #3c4938}
+.field:focus{border-color:#9bc77a;box-shadow:0 0 0 2px #91bd7022!important}
+.btn{background:#252e24;border:1px solid #465440;color:#e8eee3}
+.btn:hover{background:#303d2d;border-color:#819d6d}
+.btn.primary{background:#557d43;border-color:#71985b;color:white}
+.stats{gap:8px;margin:14px 0}
+.stat{padding:11px 12px;background:#1b221b;border:1px solid #394638;border-radius:3px;box-shadow:none}
+.stat label{font-size:9px;letter-spacing:.7px;text-transform:uppercase}
+.stat strong{font-size:22px;color:#edf3e8}
+.stat .hint{font-size:9px}
+.bar,.meter{border-radius:1px;box-shadow:none}
+.bar i,.meter i{background:#86b967;box-shadow:none}
+.category-overview{padding:12px;background:#1a211a;border:1px solid #3b4738;box-shadow:none;border-radius:3px}
+.overview-top strong{font-size:10px;letter-spacing:.7px}
+.overview-top span{font-size:10px}
+.overview-total{color:#c6d9b8}
+.category-tabs{gap:7px}
+.category-tab{background:#202820!important;border:1px solid #3b4937!important;border-radius:3px!important;box-shadow:none!important;padding:9px!important}
+.category-tab:hover,.category-tab[aria-pressed=true]{border-color:#8caf70!important;background:#293528!important}
+.category-tab-title{font-size:10px;letter-spacing:.3px}
+.category-tab-icon{width:22px;height:22px;flex-basis:22px;filter:none}
+.category-tab-count,.category-tab-foot{font-size:9px}
+.category-tab-progress{height:4px;border:0;background:#111710}
+.category-tab-progress i{background:#83b765}
+.collection-toolbar{margin:16px 0 10px;padding:11px;background:#1a211a;border:1px solid #3a4637;box-shadow:none;border-radius:3px}
+.collection-heading h2{font-size:13px;color:#edf3e8}
+.collection-heading .hint{font-size:9px}
+.collection-controls{gap:7px}
+.collection-menu>summary{background:#252e24;border:1px solid #465440;box-shadow:none;border-radius:3px}
+.collection-panel{background:#1b221b;border:1px solid #465440;box-shadow:0 8px 20px #0008;border-radius:3px}
+.grid{gap:8px}
+.shard{min-height:0;padding:9px;background:#1c231d!important;border:1px solid #394638!important;border-top:2px solid var(--rarity-color,#8b9685)!important;border-radius:3px!important;box-shadow:none!important}
+.shard:before{display:none}
+.shard:hover{transform:translateY(-1px);box-shadow:0 3px 10px #0004!important;border-color:#819c6e!important}
+.shard .shardimg-link{width:40px;height:40px;flex-basis:40px;background:#121812;border:1px solid #3d4939;box-shadow:none}
+.shard .rarity{border:0;background:transparent;text-shadow:none;font-size:8px}
+.shard .shardname-link{text-shadow:none}
+.shard .meta{color:#a7b2a0}
+.shard .bar{height:5px;background:#101610}
+.shard .bar i{background:#85b866;box-shadow:none}
+.shard .complete{color:#91cf7b;text-shadow:none}
+.shard .incomplete{color:#d9b96f}
+.favorite-btn{box-shadow:none!important}
+.empty{border:1px dashed #53614e;border-radius:3px;background:#171e17}
+.foot{font-size:9px;color:#899584}
+.overlay{background:#1b231bf5;border:1px solid #53634b;border-radius:3px;box-shadow:0 8px 24px #0008;backdrop-filter:none}
+.overlay .next{background:#252f24;border-radius:3px}
+@media(max-width:760px){.wrap{padding:14px 12px 42px}.hero{margin:20px 0 13px}.stats{margin:10px 0}.category-overview{padding:9px}.collection-toolbar{padding:9px}}
+
 </style></head>
 <body>
 <main class="wrap" id="main">
