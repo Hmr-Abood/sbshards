@@ -217,6 +217,12 @@ html,body,body *,body *::before,body *::after{
 .category-tab{min-width:0;text-align:left;padding:10px;background:linear-gradient(180deg,#303a42,#202830);border:2px solid #0a0e12;box-shadow:inset 1px 1px #ffffff14,0 2px #0007;color:#e9f1e5;cursor:pointer;font:inherit}
 .category-tab:hover,.category-tab[aria-pressed="true"]{border-color:#a6c77c;background:linear-gradient(180deg,#354832,#253626)}
 .category-tab-head{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:10px;font-weight:800}
+.category-tab-title{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.category-tab-icon{width:25px;height:25px;object-fit:contain;image-rendering:pixelated;flex:0 0 25px;filter:drop-shadow(1px 2px 0 #0009)}
+.category-tab.all-tab .category-tab-icon{width:22px;height:22px;flex-basis:22px}
+.category-tab.fusion-tab .category-tab-icon{width:22px;height:22px;flex-basis:22px}
+.category-tab:hover .category-tab-icon,.category-tab[aria-pressed="true"] .category-tab-icon{transform:translateY(-1px)}
+.category-tab-icon{transition:transform .12s ease}
 .category-tab-count{font-size:9px;color:#a9b99f;white-space:nowrap}
 .category-tab-progress{height:5px;margin:8px 0 5px;background:#0d1217;border:1px solid #080b0f;overflow:hidden}
 .category-tab-progress i{display:block;height:100%;background:linear-gradient(90deg,#7da85b,#b8d77d)}
@@ -568,7 +574,15 @@ function renderCategoryOverview(){
  $('overviewSummary').textContent=tracked.length?tracked.length+' obtainable shards · '+maxed+' maxed · '+fusion.length+' fusion-only':'No catalogue data loaded';
  $('overviewTotal').textContent=tracked.length?Math.round(maxed/tracked.length*100)+'% COMPLETE':'—';
  const categories=['Forest','Water','Combat','Other'];
- const button=(name,count,done,total,extra='')=>'<button type="button" class="category-tab '+extra+'" data-category-tab="'+name+'" aria-pressed="'+String(selectedCategory===name)+'"><span class="category-tab-head"><span>'+name.toUpperCase()+'</span><span class="category-tab-count">'+count+' SHARDS</span></span>'+(total===null?'':'<span class="category-tab-progress"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></span><span class="category-tab-foot"><span>'+done+'/'+total+' maxed</span><span>'+(total?Math.round(done/total*100):0)+'%</span></span>')+'</button>';
+ const icons={
+  All:'https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/compass.png',
+  Forest:'https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/jungle_sapling.png',
+  Water:'https://mcasset.cloud/1.21.4/assets/minecraft/textures/block/water_still.png',
+  Combat:'https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/iron_sword.png',
+  Other:'https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/chest.png',
+  Fusion:'https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/nether_star.png'
+ };
+ const button=(name,count,done,total,extra='')=>'<button type="button" class="category-tab '+extra+'" data-category-tab="'+name+'" aria-pressed="'+String(selectedCategory===name)+'"><span class="category-tab-head"><span class="category-tab-title"><img class="category-tab-icon" src="'+icons[name]+'" alt="" aria-hidden="true">'+name.toUpperCase()+'</span><span class="category-tab-count">'+count+' SHARDS</span></span>'+(total===null?'':'<span class="category-tab-progress"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></span><span class="category-tab-foot"><span>'+done+'/'+total+' maxed</span><span>'+(total?Math.round(done/total*100):0)+'%</span></span>')+'</button>';
  $('categoryTabs').innerHTML=button('All',tracked.length,maxed,tracked.length,'all-tab')+categories.map(name=>{const group=tracked.filter(s=>s.category===name),done=group.filter(s=>getLevel(s)===10).length;return button(name,shards.filter(s=>s.category===name&&hasLevel(s)).length,done,group.length)}).join('')+button('Fusion',fusion.length,0,null,'fusion-tab');
  $('categoryTabs').querySelectorAll('[data-category-tab]').forEach(el=>el.addEventListener('click',()=>{selectedCategory=el.dataset.categoryTab==='Fusion'?'Fusion':el.dataset.categoryTab;$('source').value=['Forest','Water','Combat','Other'].includes(selectedCategory)?selectedCategory:'';$('availability').value=selectedCategory==='Fusion'?'fusion':'';render()}));
 }
