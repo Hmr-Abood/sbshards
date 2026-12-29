@@ -207,6 +207,25 @@ html,body,body *,body *::before,body *::after{
 @media(prefers-reduced-motion:reduce){.skeleton-line:after,.skeleton-square:after{animation:none}.shard{transition:none}}
 
 
+
+/* Category overview and inventory-style navigation */
+.category-overview{margin:18px 0 12px;padding:13px;background:linear-gradient(180deg,#222c35,#171e25);border:2px solid #080b0f;box-shadow:inset 0 0 0 1px #3a4853,0 4px 0 #0008}
+.overview-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.overview-top>div:first-child{display:grid;gap:3px}.overview-top strong{font-size:11px;letter-spacing:1px;color:#e7f0df}.overview-top span{font-size:10px;color:#a9b99f}
+.overview-total{font-size:11px;color:#c8d9b8;text-align:right;white-space:nowrap}
+.category-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.category-tab{min-width:0;text-align:left;padding:10px;background:linear-gradient(180deg,#303a42,#202830);border:2px solid #0a0e12;box-shadow:inset 1px 1px #ffffff14,0 2px #0007;color:#e9f1e5;cursor:pointer;font:inherit}
+.category-tab:hover,.category-tab[aria-pressed="true"]{border-color:#a6c77c;background:linear-gradient(180deg,#354832,#253626)}
+.category-tab-head{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:10px;font-weight:800}
+.category-tab-count{font-size:9px;color:#a9b99f;white-space:nowrap}
+.category-tab-progress{height:5px;margin:8px 0 5px;background:#0d1217;border:1px solid #080b0f;overflow:hidden}
+.category-tab-progress i{display:block;height:100%;background:linear-gradient(90deg,#7da85b,#b8d77d)}
+.category-tab-foot{display:flex;justify-content:space-between;gap:5px;color:#a9b99f;font-size:9px}
+.category-tab.fusion-tab{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:8px 10px}
+.category-tab.fusion-tab .category-tab-head{font-size:10px}
+@media(max-width:760px){.category-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.category-overview{padding:10px}.overview-top{align-items:flex-start}}
+@media(max-width:420px){.category-tab{padding:8px}.category-tab-head{font-size:9px}.category-tab-foot{font-size:8px}.overview-total{font-size:9px}}
+
 /* Streamlined collection controls */
 .collection-toolbar{margin:24px 0 14px;padding:12px;background:linear-gradient(180deg,#252d34,#1a2026);border:2px solid #080b0f;box-shadow:inset 0 0 0 1px #39424d,0 4px 0 #0008}
 .collection-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
@@ -286,6 +305,10 @@ html,body,body *,body *::before,body *::after{
 <div class="stat"><label>Shards to max everything</label><strong id="remaining">—</strong><span class="hint">Based on current levels</span></div>
 <div class="stat"><label>Completion</label><strong id="progress">—</strong><span class="hint">Level X across all attributes</span></div>
 </section>
+<section class="category-overview" aria-label="Collection overview">
+ <div class="overview-top"><div><strong>COLLECTION OVERVIEW</strong><span id="overviewSummary">Loading shard progress…</span></div><div class="overview-total" id="overviewTotal">—</div></div>
+ <div class="category-tabs" id="categoryTabs" role="group" aria-label="Filter shard category"></div>
+</section>
 <section class="collection-toolbar">
  <div class="collection-heading"><div><h2>Shard collection</h2><span class="hint" id="count">325 attributes</span></div><button class="btn favorite-filter" id="favoritesToggle" aria-pressed="false">☆ Favorites <span id="favCount">0</span></button></div>
  <div class="collection-controls"><input class="field collection-search" id="search" placeholder="Search shards or attributes…" aria-label="Search shards or attributes"><label class="sort-control"><span>Sort</span><select class="field" id="sort"><option value="remaining">Most shards remaining</option><option value="least">Closest to max</option><option value="price">Lowest buy price</option><option value="highprice">Highest buy price</option><option value="level">Lowest level first</option><option value="highlevel">Highest level first</option><option value="name">Name A–Z</option><option value="category">Category A–Z</option><option value="rarity">Rarity</option></select></label>
@@ -308,7 +331,7 @@ html,body,body *,body *::before,body *::after{
 <aside class="overlay hidden" id="overlay"><h3 id="ovTitle">SbShards · Live progression</h3><p id="ovSummary">Your next objective</p><div class="next"><span style="font-size:10px;color:#aab6c9;text-transform:uppercase;letter-spacing:1px">Closest attribute to max</span><b id="ovNext">Load a profile</b><span id="ovHow" style="font-size:11px;color:#aab6c9">Your next target will appear here.</span><div class="meter" style="margin-top:9px"><i id="ovBar"></i></div></div><div class="overlayactions"><button id="copyOverlay">Copy OBS URL</button><button id="hideOverlay">Hide</button></div></aside>
 <script>
 const DATA_URL='./data/shards.json',API_BASE='https://sbshards.onrender.com',BAZAAR='https://api.hypixel.net/v2/skyblock/bazaar',SHARD_ICON_BASE='https://raw.githubusercontent.com/Campionnn/SkyShards/dee7f05909cc1438b4899408fd5e6c024c192701/public/shardIcons/';const CUMULATIVE={Common:[0,1,3,5,9,15,22,30,40,54,72,96],Uncommon:[0,1,3,6,10,15,21,28,36,48,64],Rare:[0,1,3,6,9,13,17,22,28,36,48],Epic:[0,1,2,4,6,9,12,16,20,25,32],Legendary:[0,1,2,3,5,7,9,12,15,19,24]};
-let shards=[],prices={},levels={},favorites=new Set(),favoritesOnly=false,skyblockProfiles=[],player={ign:'',uuid:'',profileId:''},profileLoaded=false,skinTimer=null,usernameAutoLookupTimer=null,refreshInterval=null,refreshCountdown=300,refreshInProgress=false;
+let shards=[],prices={},levels={},favorites=new Set(),favoritesOnly=false,selectedCategory='All',skyblockProfiles=[],player={ign:'',uuid:'',profileId:''},profileLoaded=false,skinTimer=null,usernameAutoLookupTimer=null,refreshInterval=null,refreshCountdown=300,refreshInProgress=false;
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function category(how){const t=how.join(' ').toLowerCase();if(/forest|lasso|critter capsule/.test(t))return 'Forest';if(/water|fishing net|underwater/.test(t))return 'Water';if(/combat|pocket black hole|huntaxe|boss|slayer|kuudra|dungeon/.test(t))return 'Combat';return 'Other'}
 function maxShards(s){return CUMULATIVE[s.rarity]?.[10]||0}
@@ -392,7 +415,7 @@ function switchSkyBlockProfile(profileId,initial=false){
 
 function toggleFavorite(id){if(favorites.has(id))favorites.delete(id);else favorites.add(id);save();render();setStatus((favorites.has(id)?'Added ':'Removed ')+id+(favorites.has(id)?' to ':' from ')+'favorites.')}
 function applyVisibleLevel(){const chosen=$('bulkLevel').value;if(chosen==='')return setStatus('Choose a target level first.');const visible=[...$('grid').querySelectorAll('[data-shard-id]')].map(el=>el.dataset.shardId);if(!visible.length)return setStatus('No visible attributes to update.');const value=Number(chosen);if(!confirm('Set '+visible.length+' visible attributes to level '+value+'? This will overwrite their current levels for '+(player.ign||'this local profile')+'.'))return;for(const id of visible)levels[id]=value;profileLoaded=true;save();render();$('bulkLevel').value='';setStatus('Updated '+visible.length+' visible attributes to level '+value+'. Progress saved locally.')}
-function clearFilters(){$('search').value='';$('rarity').value='';$('source').value='';$('completion').value='missing';$('availability').value='';$('sort').value='remaining';favoritesOnly=false;render();$('filterMenu').open=false;$('favoritesToggle').classList.remove('active');$('favoritesToggle').setAttribute('aria-pressed','false');setStatus('Filters cleared.')}
+function clearFilters(){$('search').value='';$('rarity').value='';$('source').value='';$('completion').value='missing';$('availability').value='';$('sort').value='remaining';favoritesOnly=false;selectedCategory='All';render();$('filterMenu').open=false;$('favoritesToggle').classList.remove('active');$('favoritesToggle').setAttribute('aria-pressed','false');setStatus('Filters cleared.')}
 
 const HYPIXEL_RANK_COLORS={
  BLACK:'#000000',DARK_BLUE:'#0000AA',DARK_GREEN:'#00AA00',DARK_AQUA:'#00AAAA',
@@ -515,11 +538,21 @@ function scheduleUsernameAutoLookup(){
  },2000);
 }
 function setStatus(message,state){const el=$('status');const text=String(message||'');const kind=state||(/failed|error|unavailable|invalid|could not|no skyblock|not found|must be|unresolved/i.test(text)?'error':(/refreshing|loading|resolving|checking/i.test(text)?'loading':(/copied|updated|saved|imported|added|removed|tracking /i.test(text)?'success':'info')));el.dataset.state=kind;el.setAttribute('role',kind==='error'?'alert':'status');el.textContent=text;}
+function renderCategoryOverview(){
+ const tracked=shards.filter(hasLevel),maxed=tracked.filter(s=>getLevel(s)===10).length,fusion=shards.filter(s=>!hasLevel(s));
+ $('overviewSummary').textContent=tracked.length?tracked.length+' obtainable shards · '+maxed+' maxed · '+fusion.length+' fusion-only':'No catalogue data loaded';
+ $('overviewTotal').textContent=tracked.length?Math.round(maxed/tracked.length*100)+'% COMPLETE':'—';
+ const categories=['Forest','Water','Combat','Other'];
+ const button=(name,count,done,total,extra='')=>'<button type="button" class="category-tab '+extra+'" data-category-tab="'+name+'" aria-pressed="'+String(selectedCategory===name)+'"><span class="category-tab-head"><span>'+name.toUpperCase()+'</span><span class="category-tab-count">'+count+' SHARDS</span></span>'+(total===null?'':'<span class="category-tab-progress"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></span><span class="category-tab-foot"><span>'+done+'/'+total+' maxed</span><span>'+(total?Math.round(done/total*100):0)+'%</span></span>')+'</button>';
+ $('categoryTabs').innerHTML=categories.map(name=>{const group=tracked.filter(s=>s.category===name),done=group.filter(s=>getLevel(s)===10).length;return button(name,shards.filter(s=>s.category===name&&hasLevel(s)).length,done,group.length)}).join('')+button('Fusion',fusion.length,0,null,'fusion-tab');
+ $('categoryTabs').querySelectorAll('[data-category-tab]').forEach(el=>el.addEventListener('click',()=>{selectedCategory=el.dataset.categoryTab==='Fusion'?'Fusion':el.dataset.categoryTab;$('source').value=['Forest','Water','Combat','Other'].includes(selectedCategory)?selectedCategory:'';$('availability').value=selectedCategory==='Fusion'?'fusion':'';render()}));
+}
 function updateStats(){const tracked=shards.filter(hasLevel),maxed=tracked.filter(s=>getLevel(s)===10).length,missing=tracked.length-maxed,remaining=tracked.reduce((sum,s)=>sum+remainingShards(s,getLevel(s)),0),pct=tracked.length?Math.round(maxed/tracked.length*100):0;$('maxed').textContent=tracked.length?maxed:'—';$('missing').textContent=tracked.length?missing:'—';$('remaining').textContent=tracked.length?remaining.toLocaleString():'—';$('progress').textContent=tracked.length?pct+'%':'—';$('bar').style.width=tracked.length?pct+'%':'0%';$('progressText').textContent=tracked.length?tracked.length+' obtainable shards · '+maxed+' maxed':'No attribute levels loaded';const next=tracked.filter(s=>getLevel(s)<10).sort((a,b)=>remainingShards(a,getLevel(a))-remainingShards(b,getLevel(b)))[0];$('ovTitle').textContent=(player.ign||'SbShards')+' · Attribute progress';$('ovSummary').textContent=tracked.length?maxed+' maxed · '+missing+' tracked below X':'Profile data not loaded';$('ovNext').textContent=next?next.attribute:(tracked.length?'All tracked attributes maxed!':'Import profile data to show your next target');$('ovHow').textContent=next?(10-getLevel(next))+' levels to go · '+remainingShards(next,getLevel(next))+' shards remaining':'A username alone cannot reveal your Hypixel attribute levels.';$('ovBar').style.width=tracked.length?pct+'%':'0%'}
 function render(){
  const q=$('search').value.trim().toLowerCase(),rarity=$('rarity').value,src=$('source').value,completion=$('completion').value,availability=$('availability').value;
  const inLevelBand=s=>{const level=getLevel(s);return completion==='low'?level>=0&&level<=3:completion==='mid'?level>=4&&level<=6:completion==='high'?level>=7&&level<10:false};
- let list=shards.filter(s=>(!q||(s.attribute+' '+s.id+' '+s.slug).toLowerCase().includes(q))&&(!rarity||s.rarity===rarity)&&(!src||s.category===src)&&(completion==='all'||(completion==='maxed'?hasLevel(s)&&getLevel(s)===10:completion==='low'||completion==='mid'||completion==='high'?hasLevel(s)&&inLevelBand(s):!hasLevel(s)||getLevel(s)<10))&&(!availability||(availability==='fusion'?s.obtainable===false:s.obtainable!==false))&&(!favoritesOnly||favorites.has(s.id)));
+ renderCategoryOverview();
+ let list=shards.filter(s=>(selectedCategory==='Fusion'?s.obtainable===false:selectedCategory==='All'||s.category===selectedCategory)&&(!q||(s.attribute+' '+s.id+' '+s.slug).toLowerCase().includes(q))&&(!rarity||s.rarity===rarity)&&(!src||s.category===src)&&(completion==='all'||(completion==='maxed'?hasLevel(s)&&getLevel(s)===10:completion==='low'||completion==='mid'||completion==='high'?hasLevel(s)&&inLevelBand(s):!hasLevel(s)||getLevel(s)<10))&&(!availability||(availability==='fusion'?s.obtainable===false:s.obtainable!==false))&&(!favoritesOnly||favorites.has(s.id)));
  const sort=$('sort').value,rarityOrder={Common:0,Uncommon:1,Rare:2,Epic:3,Legendary:4};
  list.sort((a,b)=>{
   const la=getLevel(a),lb=getLevel(b),ra=remainingShards(a,la),rb=remainingShards(b,lb),pa=prices[a.id]?.ask,pb=prices[b.id]?.ask;
@@ -537,7 +570,7 @@ function render(){
  $('favCount').textContent=String(favorites.size);
  $('favoritesToggle').classList.toggle('active',favoritesOnly);
  $('favoritesToggle').setAttribute('aria-pressed',String(favoritesOnly));
- const activeFilters=[rarity,src,completion!=='missing'?completion:'',availability].filter(Boolean).length+(favoritesOnly?1:0);
+ const activeFilters=[rarity,src,completion!=='missing'?completion:'',availability].filter(Boolean).length+(favoritesOnly?1:0)+(selectedCategory!=='All'?1:0);
  $('activeFilterCount').textContent=String(activeFilters);
  $('grid').innerHTML=list.length?list.map(s=>{
   const level=getLevel(s),left=remainingShards(s,level),pct=level*10,how=(s.howToHunt||[]).join(' '),fav=favorites.has(s.id),fusionOnly=s.obtainable===false;
@@ -813,7 +846,7 @@ updateRefreshClock();$('ign').addEventListener('focus',()=>{clearTimeout(recentH
  $('recentProfiles').addEventListener('mousedown',e=>{if(e.target.closest('[data-recent]'))e.preventDefault()});
  document.addEventListener('click',e=>{if(!e.target.closest('.player-input')&&!e.target.closest('#recentProfiles')){$('recentProfiles').classList.add('hidden');hidePlayerSuggestions()}});
 $('uuid').addEventListener('input',()=>{clearTimeout(skinTimer);skinTimer=setTimeout(updateSkin,250)});$('uuid').addEventListener('keydown',e=>{if(e.key==='Enter')openTracker()});
-['search','rarity','source','completion','availability','sort'].forEach(id=>$(id).addEventListener('input',render));
+['search','rarity','source','completion','availability','sort'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='source'&&$('source').value){selectedCategory=$('source').value;$('availability').value=''}else if(id==='availability'&&$('availability').value==='fusion'){selectedCategory='Fusion';$('source').value=''}else if((id==='source'||id==='availability')&&!$('source').value&&!$('availability').value){selectedCategory='All'}render()}));
 $('themeToggle').addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;localStorage.setItem('shardly-theme',t)});document.documentElement.dataset.theme=localStorage.getItem('shardly-theme')||'dark';
 $('overlayToggle').addEventListener('click',()=>$('overlay').classList.toggle('hidden'));$('hideOverlay').addEventListener('click',()=>$('overlay').classList.add('hidden'));$('copyOverlay').addEventListener('click',async()=>{const copied=await copyTextToClipboard(location.href.split('?')[0]+'?overlay=1');$('copyOverlay').textContent=copied?'Copied OBS URL':'Copy unavailable';});
 $('export').addEventListener('click',()=>{const payload={version:3,ign:player.ign,uuid:player.uuid,profileId:player.profileId,levels,favorites:[...favorites]};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sbshards-progress.json';a.click();URL.revokeObjectURL(a.href)});
