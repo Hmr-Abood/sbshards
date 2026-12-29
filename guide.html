@@ -142,6 +142,30 @@ html,body,body *,body *::before,body *::after{
 }
 @media(prefers-reduced-motion:reduce){.guide-skeleton-icon:after,.guide-skeleton-line:after{animation:none}}
 
+
+/* Visual cleanup: consistent compact inventory styling */
+:root{--bg:#111510;--panel:#1b211b;--panel2:#252d25;--line:#394438;--text:#e8eee3;--muted:#a2ad9b;--green:#91bd70;--gold:#d9b96f;--blue:#79b5d8;--red:#d9877e;--shadow:none}
+body{background:#111510!important;color:var(--text)}
+body:before{display:none!important}
+.wrap{max-width:1120px;padding-top:20px}
+.brand strong,h1,h2,h3,.section-title,.recommendation-top strong,.step b{ text-shadow:none!important}
+.top{padding-bottom:13px;border-bottom:1px solid #303a30}
+.logo{filter:none}
+.mc-context{background:#171d17;border:1px solid #354033;box-shadow:none;border-radius:3px}
+.btn{background:#252e24;border:1px solid #465440;border-radius:3px;box-shadow:none}
+.btn.primary{background:#557d43;border-color:#71985b}
+.panel{background:#1b221b;border:1px solid #3c4938;border-radius:3px;box-shadow:none}
+.hero-card,.browser,.source-panel{border-radius:3px}
+.shard-icon{border-radius:3px;box-shadow:none}
+.badge{border-radius:2px}
+.route-line,.step,.method,.tip,.special-location,.guide-item{border-radius:3px;box-shadow:none}
+.route-line{background:#151c15;border-color:#4b5c40}
+.step,.method,.tip,.special-location,.guide-item{background:#202820;border-color:#3b4937}
+.progress-track{border-radius:1px}
+.progress-track i{background:#83b765}
+a{color:#a6d184}
+@media(max-width:760px){.wrap{padding:15px 12px 42px}}
+
 </style>
 </head>
 <body>
