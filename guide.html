@@ -110,6 +110,38 @@ h1{margin:7px 0 8px;font:900 clamp(28px,4.5vw,43px)/1.08 ui-monospace,SFMono-Reg
 html,body,body *,body *::before,body *::after{
   font-family:"Minecraft",ui-monospace,monospace !important;
 }
+
+/* Guide loading and responsive refinements */
+.guide-skeleton{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.guide-skeleton-card{display:flex;align-items:center;gap:10px;padding:12px;background:#1b242a;border:1px solid #3b4850;border-radius:4px;overflow:hidden}
+.guide-skeleton-icon,.guide-skeleton-line{position:relative;overflow:hidden;background:#354148;border-radius:3px}
+.guide-skeleton-icon{width:42px;height:42px;flex:0 0 42px}.guide-skeleton-line{height:9px;margin:7px 0}
+.guide-skeleton-line.long{width:125px;max-width:100%}.guide-skeleton-line.short{width:70px}
+.guide-skeleton-icon:after,.guide-skeleton-line:after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,#ffffff18,transparent);animation:guideSweep 1.35s infinite}
+@keyframes guideSweep{to{transform:translateX(100%)}}
+.guide-empty{grid-column:1/-1;padding:26px 18px;text-align:center;border:1px dashed #53615b;background:#151d22;color:var(--muted);border-radius:4px}
+.guide-empty strong{display:block;color:#e3efdc;margin-bottom:6px}.guide-empty p{margin:0 0 12px;font-size:11px}
+.guide-error{padding:22px;border-color:#805050;background:#291c1d}.guide-error h2{color:#ffb4a9}
+@media(max-width:760px){
+ .wrap{padding:18px 14px 48px}.top{align-items:flex-start;gap:10px;flex-wrap:wrap}
+ .top .actions{display:flex;width:100%;gap:8px}.top .actions .btn{flex:1;justify-content:center;min-height:43px;text-align:center}
+ .mc-context{font-size:9px;gap:6px}.hero-card{grid-template-columns:66px minmax(0,1fr);gap:10px;padding:12px}
+ .shard-icon{width:66px;height:66px}.steps,.efficiency-grid{grid-template-columns:1fr}
+ .method-list{grid-template-columns:1fr}.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .guide-item{min-height:60px;padding:10px}.guide-item img{width:42px;height:42px}
+ .browser{padding:12px}.browser-row{display:grid;grid-template-columns:1fr}.browser input{min-width:0;width:100%;min-height:44px}
+ .guide-skeleton{grid-template-columns:repeat(2,minmax(0,1fr))}.source-links{gap:9px 14px}
+}
+@media(max-width:480px){
+ .wrap{padding:14px 10px 42px}.guide-grid,.guide-skeleton{grid-template-columns:1fr}
+ .hero-card{grid-template-columns:58px minmax(0,1fr);align-items:start}.shard-icon{width:58px;height:58px}
+ .hero-card h2{font-size:19px;line-height:1.25;overflow-wrap:anywhere}.badge{font-size:8px}
+ .guide-item{min-height:56px}.guide-item img{width:38px;height:38px}
+ .special-grid{grid-template-columns:1fr}.recommendation,.source-panel{padding:12px}
+ .source-links{display:grid;grid-template-columns:1fr 1fr}.guide-empty{padding:22px 12px}
+}
+@media(prefers-reduced-motion:reduce){.guide-skeleton-icon:after,.guide-skeleton-line:after{animation:none}}
+
 </style>
 </head>
 <body>
@@ -125,7 +157,7 @@ html,body,body *,body *::before,body *::after{
   </div>
 </header>
 <div class="mc-context"><span class="mc-chip">GALATEA</span><span>›</span><span>HUNTING GUIDE</span><span style="margin-left:auto;color:#91a58a">325 SHARDS · WIKI ROUTES</span></div>
-<div id="guideRoot"><div class="panel error">Loading shard guide…</div></div>
+<div id="guideRoot" aria-busy="true"><div class="panel browser"><div class="eyebrow">LOADING SHARD DATA</div><div class="guide-skeleton"><div class="guide-skeleton-card"><div class="guide-skeleton-icon"></div><div style="flex:1"><div class="guide-skeleton-line long"></div><div class="guide-skeleton-line short"></div></div></div><div class="guide-skeleton-card"><div class="guide-skeleton-icon"></div><div style="flex:1"><div class="guide-skeleton-line long"></div><div class="guide-skeleton-line short"></div></div></div><div class="guide-skeleton-card"><div class="guide-skeleton-icon"></div><div style="flex:1"><div class="guide-skeleton-line long"></div><div class="guide-skeleton-line short"></div></div></div><div class="guide-skeleton-card"><div class="guide-skeleton-icon"></div><div style="flex:1"><div class="guide-skeleton-line long"></div><div class="guide-skeleton-line short"></div></div></div><div class="guide-skeleton-card"><div class="guide-skeleton-icon"></div><div style="flex:1"><div class="guide-skeleton-line long"></div><div class="guide-skeleton-line short"></div></div></div><div class="guide-skeleton-card"><div class="guide-skeleton-icon"></div><div style="flex:1"><div class="guide-skeleton-line long"></div><div class="guide-skeleton-line short"></div></div></div></div></div></div>
 <p class="foot">SbShards guide data is based on the Hypixel SkyBlock Wiki. Drop rates and exact farming times are not published for every route, so recommendations prioritize direct, guaranteed or practical sources rather than claiming an exact fastest rate.</p>
 </main>
 <script>
@@ -274,14 +306,15 @@ function stepsFor(method){
  return steps;
 }
 function renderDirectory(){
- const root=$('guideRoot');
+ const root=$('guideRoot');root.setAttribute('aria-busy','false');
  root.innerHTML='<section class="eyebrow">Shard encyclopedia</section><h1>Hunting guides</h1><p class="lead">Choose any attribute shard to see its documented sources, the recommended route and the tools that make the hunt more efficient.</p><section class="panel browser"><div class="browser-row"><input class="field" id="guideSearch" placeholder="Search shards or attributes…"><span class="hint" id="guideCount"></span></div><div class="guide-grid" id="guideGrid"></div></section>';
  const search=$('guideSearch'),grid=$('guideGrid');
  function draw(){
   const q=search.value.trim().toLowerCase();
   const list=shards.filter(s=>(s.attribute+' '+s.id+' '+s.slug).toLowerCase().includes(q));
   $('guideCount').textContent=list.length+' / '+shards.length;
-  grid.innerHTML=list.map(s=>'<a class="guide-item" href="./guide.html?id='+encodeURIComponent(s.id)+'"><img src="'+ICON_BASE+encodeURIComponent(s.id)+'.png" alt="" loading="lazy"><span><strong>'+esc(s.attribute)+'</strong><small>'+esc(s.id)+' · '+esc(s.rarity)+'</small></span></a>').join('')||'<div class="empty">No shards found.</div>';
+  grid.innerHTML=list.map(s=>'<a class="guide-item" href="./guide.html?id='+encodeURIComponent(s.id)+'"><img src="'+ICON_BASE+encodeURIComponent(s.id)+'.png" alt="" loading="lazy"><span><strong>'+esc(s.attribute)+'</strong><small>'+esc(s.id)+' · '+esc(s.rarity)+'</small></span></a>').join('')||'<div class="guide-empty"><strong>No shards match that search</strong><p>Try a shorter name or clear your search to browse every shard.</p><button class="btn" type="button" id="clearGuideSearch">Clear search</button></div>';
+   grid.querySelector('#clearGuideSearch')?.addEventListener('click',()=>{search.value='';draw();search.focus()});
  }
  search.addEventListener('input',draw);draw();
 }
@@ -335,10 +368,13 @@ async function init(){
   const id=new URLSearchParams(location.search).get('id');
   if(!id){renderDirectory();return}
   const shard=shards.find(s=>String(s.id).toLowerCase()===String(id).toLowerCase());
-  if(!shard){$('guideRoot').innerHTML='<section class="panel error"><h2>Shard not found</h2><p>The shard ID '+esc(id)+' is not in this catalogue.</p><a class="btn primary" href="./index.html">Back to tracker</a></section>';return}
+  if(!shard){$('guideRoot').setAttribute('aria-busy','false');$('guideRoot').innerHTML='<section class="panel error guide-error"><h2>Shard not found</h2><p>We could not find a shard with ID <b>'+esc(id)+'</b>. It may have been renamed or removed from the catalogue.</p><a class="btn primary" href="./guide.html">Browse all shards</a> <a class="btn" href="./index.html">Back to tracker</a></section>';return}
   renderGuide(shard);
  }catch(error){
-  $('guideRoot').innerHTML='<section class="panel error"><h2>Guide unavailable</h2><p>'+esc(error.message)+'</p><a class="btn" href="./index.html">Back to tracker</a></section>';
+  $('guideRoot').setAttribute('aria-busy','false');
+  const message=/Failed to fetch|NetworkError|fetch/i.test(String(error.message))?'We could not reach the shard catalogue. Check your connection and try again.':'The shard guide data could not be loaded. Please try again.';
+  $('guideRoot').innerHTML='<section class="panel error guide-error"><h2>Guide unavailable</h2><p>'+esc(message)+'</p><button class="btn primary" type="button" id="retryGuide">Try again</button> <a class="btn" href="./index.html">Back to tracker</a></section>';
+  $('retryGuide')?.addEventListener('click',()=>location.reload());
  }
 }
 $('themeToggle').addEventListener('click',()=>{
