@@ -580,7 +580,7 @@ function renderCategoryOverview(){
   Forest:texture+'block/jungle_sapling.png',
   Water:'./assets/category-icons/water.svg',
   Combat:texture+'item/iron_sword.png',
-  Other:'./assets/category-icons/chest.svg',
+  Other:'https://hypixelskyblock.minecraft.wiki/images/Book.png',
   Fusion:texture+'item/nether_star.png'
  };
  const button=(name,count,done,total,extra='')=>'<button type="button" class="category-tab '+extra+'" data-category-tab="'+name+'" aria-pressed="'+String(selectedCategory===name)+'"><span class="category-tab-head"><span class="category-tab-title"><img class="category-tab-icon" src="'+icons[name]+'" alt="" aria-hidden="true">'+name.toUpperCase()+'</span><span class="category-tab-count">'+count+' SHARDS</span></span>'+(total===null?'':'<span class="category-tab-progress"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></span><span class="category-tab-foot"><span>'+done+'/'+total+' maxed</span><span>'+(total?Math.round(done/total*100):0)+'%</span></span>')+'</button>';
