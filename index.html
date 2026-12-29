@@ -382,13 +382,55 @@ body{background:#111510!important;background-image:none!important;color:var(--te
 .overlay .next{background:#252f24;border-radius:3px}
 @media(max-width:760px){.wrap{padding:14px 12px 42px}.hero{margin:20px 0 13px}.stats{margin:10px 0}.category-overview{padding:9px}.collection-toolbar{padding:9px}}
 
+
+/* Player profile header: compact Hypixel-style identity and progress */
+.lookup{grid-template-columns:76px minmax(220px,1fr) minmax(150px,.55fr) auto;align-items:center;gap:12px;padding:12px;background:#1a211a;border:1px solid #465440;border-radius:4px;box-shadow:inset 0 1px #ffffff0b,0 3px 0 #080b0e}
+.lookup .player-avatar{width:68px;height:68px;border-radius:3px;padding:2px;background:#101710;border:1px solid #4b5a45;box-shadow:none}
+.lookup .player-avatar.custom-avatar{width:76px;height:68px;flex-basis:76px;object-fit:contain;background:#101710}
+.lookup .player-input{display:flex;flex-direction:column;gap:4px}
+.lookup .player-input>.field{height:38px}
+.player-identity{margin:0;min-height:20px;gap:7px}
+.player-username{font-size:14px;text-shadow:none;letter-spacing:.2px}
+.rank-tag{padding:1px 5px;border-radius:2px;box-shadow:none;font-size:9px;text-shadow:none}
+.player-profile-details{display:flex;align-items:center;gap:7px;min-width:0;margin-top:2px;color:#b9c7af}
+.profile-label{flex:0 0 auto;color:#819079;font-size:8px;letter-spacing:.7px}
+.player-profile-details strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e4eddd;font-size:10px;font-weight:700}
+.player-mini-stats{display:flex;align-items:center;justify-content:flex-end;gap:0;min-width:0;border-left:1px solid #3a4637}
+.player-mini-stats>span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:52px;padding:0 7px;border-right:1px solid #303b2e}
+.player-mini-stats>span:last-child{border-right:0}
+.player-mini-stats b{color:#e8f1e0;font-size:13px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.player-mini-stats small{color:#899783;font-size:7px;letter-spacing:.4px;white-space:nowrap}
+#uuid{max-width:100%;height:38px;font-size:10px}
+#loadPlayer{height:38px;white-space:nowrap}
+.skyblock-profile-picker{margin:8px 0;padding:8px 10px;background:#171e17;border:1px solid #394638;border-radius:3px;box-shadow:none;grid-template-columns:auto minmax(180px,300px) 1fr}
+.skyblock-profile-picker label{font-size:9px;text-shadow:none}
+.profile-picker-note{font-size:9px}
+@media(max-width:900px){
+ .lookup{grid-template-columns:68px minmax(0,1fr) minmax(130px,.65fr)}
+ .player-mini-stats{grid-column:2/-1;justify-content:flex-start;border-left:0;border-top:1px solid #354032;padding-top:8px}
+ .player-mini-stats>span{min-width:68px;align-items:flex-start;padding-left:0}
+ .lookup #loadPlayer{grid-column:2/-1;justify-self:start}
+}
+@media(max-width:620px){
+ .lookup{grid-template-columns:58px minmax(0,1fr);gap:9px;padding:9px}
+ .lookup .player-avatar{width:54px;height:54px}
+ .lookup .player-avatar.custom-avatar{width:58px;height:54px}
+ .lookup .player-input{min-width:0}
+ .lookup #uuid,.lookup #loadPlayer{grid-column:1/-1;width:100%}
+ .player-mini-stats{grid-column:1/-1;justify-content:space-between}
+ .player-mini-stats>span{flex:1;align-items:center;padding:0 4px}
+ .player-mini-stats b{font-size:12px}
+ .player-mini-stats small{font-size:7px}
+ .skyblock-profile-picker{grid-template-columns:1fr;gap:6px}
+}
+
 </style></head>
 <body>
 <main class="wrap" id="main">
 <header class="top"><div class="refresh-timer" id="refreshTimer" title="Refreshes this player's Hypixel profile every five minutes"><span class="refresh-dot"></span><span class="refresh-label">AUTO REFRESH</span><strong id="refreshCountdown">--:--</strong></div><div class="brand"><div class="logo"><img src="./assets/sbshards-logo.svg" alt="SbShards logo" draggable="false"></div><div><strong>SbShards</strong><small>SkyBlock attribute tracker</small></div></div><div class="actions"><button class="btn" id="manualRefresh" title="Refresh the selected SkyBlock profile">↻ Refresh</button><button class="btn" id="overlayToggle">▣ Stream overlay</button><button class="btn" id="themeToggle">☼ Theme</button></div></header>
 <div class="mc-context"><span class="mc-led"></span><span class="mc-chip">GALATEA</span><span>›</span><span>HUNTING MENU</span><span style="margin-left:auto;color:#91a58a">1.21 · COLLECTION TRACKER</span></div>
 <section class="hero"><div class="eyebrow">A smarter way to finish Hunting</div><h1>Max every attribute.</h1><p>Track all 325 known attributes, see exactly what is not level X yet, and calculate how many more shards each one needs.</p></section>
-<section class="lookup"><img class="player-avatar placeholder" id="playerAvatar" src="https://mc-heads.net/avatar/MHF_Steve/100" alt="Minecraft player skin"><div class="player-input"><input class="field" id="ign" maxlength="16" placeholder="Minecraft username" autocomplete="off" aria-autocomplete="list" aria-controls="playerSuggestions"><div class="player-suggestions hidden" id="playerSuggestions" role="listbox"></div><div class="player-identity hidden" id="playerIdentity" aria-live="polite"></div></div><input class="field" id="uuid" placeholder="Player UUID (optional)"><button class="btn primary" id="loadPlayer">Open tracker →</button></section>
+<section class="lookup"><img class="player-avatar placeholder" id="playerAvatar" src="https://mc-heads.net/avatar/MHF_Steve/100" alt="Minecraft player skin"><div class="player-input"><input class="field" id="ign" maxlength="16" placeholder="Minecraft username" autocomplete="off" aria-autocomplete="list" aria-controls="playerSuggestions"><div class="player-suggestions hidden" id="playerSuggestions" role="listbox"></div><div class="player-identity hidden" id="playerIdentity" aria-live="polite"></div><div class="player-profile-details"><span class="profile-label">SKYBLOCK PROFILE</span><strong id="playerProfileName">No profile selected</strong></div><div class="player-mini-stats" aria-label="Attribute progress summary"><span><b id="headerMaxed">—</b><small>MAXED</small></span><span><b id="headerMissing">—</b><small>NOT MAXED</small></span><span><b id="headerRemaining">—</b><small>SHARDS LEFT</small></span><span><b id="headerProgress">—</b><small>COMPLETE</small></span></div></div><input class="field" id="uuid" placeholder="Player UUID (optional)"><button class="btn primary" id="loadPlayer">Open tracker →</button></section>
 <section class="recent-profiles hidden" id="recentProfiles" aria-label="Recently tracked players"><div class="recent-head"><span>RECENTLY TRACKED</span><button class="btn" id="clearRecent" type="button">Clear</button></div><div class="recent-list" id="recentList"></div></section>
 <div class="skyblock-profile-picker hidden" id="profilePicker">
   <label for="skyblockProfile">SKYBLOCK PROFILE</label>
@@ -447,6 +489,13 @@ function profileName(profile,index=0){
  const selected=profile?.selected?' · Selected':'';
  return name+modeLabel+selected;
 }
+function updatePlayerProfileHeader(profile){
+ const selected=profile||skyblockProfiles.find(p=>p.profile_id===player.profileId);
+ const index=selected?skyblockProfiles.indexOf(selected):0;
+ const name=selected?profileName(selected,index).replace(' · Selected',''):'No profile selected';
+ const target=$('playerProfileName');
+ if(target)target.textContent=name;
+}
 function profileMember(profile){
  const members=profile?.members||{};
  const wanted=(player.uuid||'').toLowerCase().replaceAll('-','');
@@ -472,6 +521,7 @@ function switchSkyBlockProfile(profileId,initial=false){
  if(!initial)save();
  const previousProfileId=player.profileId;
  player.profileId=profile.profile_id;
+ updatePlayerProfileHeader(profile);
  resetRefreshCountdown();
  const levelKey='shardly-levels:'+profile.profile_id;
  const favoriteKey='shardly-favorites:'+profile.profile_id;
@@ -655,7 +705,7 @@ function renderCategoryOverview(){
  $('categoryTabs').innerHTML=button('All',tracked.length,maxed,tracked.length,'all-tab')+categories.map(name=>{const group=tracked.filter(s=>s.category===name),done=group.filter(s=>getLevel(s)===10).length;return button(name,shards.filter(s=>s.category===name&&hasLevel(s)).length,done,group.length)}).join('')+button('Fusion',fusion.length,0,null,'fusion-tab');
  $('categoryTabs').querySelectorAll('[data-category-tab]').forEach(el=>el.addEventListener('click',()=>{selectedCategory=el.dataset.categoryTab==='Fusion'?'Fusion':el.dataset.categoryTab;$('source').value=['Forest','Water','Combat','Other'].includes(selectedCategory)?selectedCategory:'';$('availability').value=selectedCategory==='Fusion'?'fusion':'';render()}));
 }
-function updateStats(){const tracked=shards.filter(hasLevel),maxed=tracked.filter(s=>getLevel(s)===10).length,missing=tracked.length-maxed,remaining=tracked.reduce((sum,s)=>sum+remainingShards(s,getLevel(s)),0),pct=tracked.length?Math.round(maxed/tracked.length*100):0;$('maxed').textContent=tracked.length?maxed:'—';$('missing').textContent=tracked.length?missing:'—';$('remaining').textContent=tracked.length?remaining.toLocaleString():'—';$('progress').textContent=tracked.length?pct+'%':'—';$('bar').style.width=tracked.length?pct+'%':'0%';$('progressText').textContent=tracked.length?tracked.length+' obtainable shards · '+maxed+' maxed':'No attribute levels loaded';const next=tracked.filter(s=>getLevel(s)<10).sort((a,b)=>remainingShards(a,getLevel(a))-remainingShards(b,getLevel(b)))[0];$('ovTitle').textContent=(player.ign||'SbShards')+' · Attribute progress';$('ovSummary').textContent=tracked.length?maxed+' maxed · '+missing+' tracked below X':'Profile data not loaded';$('ovNext').textContent=next?next.attribute:(tracked.length?'All tracked attributes maxed!':'Import profile data to show your next target');$('ovHow').textContent=next?(10-getLevel(next))+' levels to go · '+remainingShards(next,getLevel(next))+' shards remaining':'A username alone cannot reveal your Hypixel attribute levels.';$('ovBar').style.width=tracked.length?pct+'%':'0%'}
+function updateStats(){const tracked=shards.filter(hasLevel),maxed=tracked.filter(s=>getLevel(s)===10).length,missing=tracked.length-maxed,remaining=tracked.reduce((sum,s)=>sum+remainingShards(s,getLevel(s)),0),pct=tracked.length?Math.round(maxed/tracked.length*100):0;$('maxed').textContent=tracked.length?maxed:'—';$('missing').textContent=tracked.length?missing:'—';$('remaining').textContent=tracked.length?remaining.toLocaleString():'—';$('progress').textContent=tracked.length?pct+'%':'—';$('bar').style.width=tracked.length?pct+'%':'0%';$('progressText').textContent=tracked.length?tracked.length+' obtainable shards · '+maxed+' maxed':'No attribute levels loaded';$('headerMaxed').textContent=tracked.length?maxed:'—';$('headerMissing').textContent=tracked.length?missing:'—';$('headerRemaining').textContent=tracked.length?remaining.toLocaleString():'—';$('headerProgress').textContent=tracked.length?pct+'%':'—';const next=tracked.filter(s=>getLevel(s)<10).sort((a,b)=>remainingShards(a,getLevel(a))-remainingShards(b,getLevel(b)))[0];$('ovTitle').textContent=(player.ign||'SbShards')+' · Attribute progress';$('ovSummary').textContent=tracked.length?maxed+' maxed · '+missing+' tracked below X':'Profile data not loaded';$('ovNext').textContent=next?next.attribute:(tracked.length?'All tracked attributes maxed!':'Import profile data to show your next target');$('ovHow').textContent=next?(10-getLevel(next))+' levels to go · '+remainingShards(next,getLevel(next))+' shards remaining':'A username alone cannot reveal your Hypixel attribute levels.';$('ovBar').style.width=tracked.length?pct+'%':'0%'}
 function render(){
  const q=$('search').value.trim().toLowerCase(),rarity=$('rarity').value,src=$('source').value,completion=$('completion').value,availability=$('availability').value;
  const inLevelBand=s=>{const level=getLevel(s);return completion==='low'?level>=0&&level<=3:completion==='mid'?level>=4&&level<=6:completion==='high'?level>=7&&level<10:false};
