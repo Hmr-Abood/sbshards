@@ -663,6 +663,16 @@ html{
 [data-theme="light"] .shard .incomplete{color:#96702e!important}
 [data-theme="light"] .shard .favorite-btn,[data-theme="light"] .shard .step-btn{background:linear-gradient(#fff,#e4eadc)!important;color:#43583a!important;border-color:#9eaa93!important;box-shadow:inset 1px 1px #fff,0 2px #9aa88c55!important}
 [data-theme="light"] .shard .levelselect{background:#fff!important;color:#273326!important;border-color:#9eaa93!important}
+
+/* Five-minute automatic profile refresh countdown */
+.refresh-timer{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding:8px 10px;background:linear-gradient(180deg,#202a25,#141b19);border:2px solid #090e0b;border-radius:4px;box-shadow:inset 0 0 0 1px #405744,0 3px 0 #0008;color:#b9c9b3;font:900 9px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.8px;white-space:nowrap}
+.refresh-timer strong{min-width:37px;color:#8fe08c;font-size:13px;text-align:right;text-shadow:1px 1px #000}
+.refresh-dot{width:7px;height:7px;border-radius:1px;background:#77d66e;box-shadow:0 0 8px #77d66e}
+.refresh-timer.paused .refresh-dot{background:#e2b85d;box-shadow:0 0 7px #e2b85d}
+.refresh-timer.paused strong{color:#e2b85d}
+.refresh-timer.refreshing .refresh-dot{animation:refreshPulse .8s ease-in-out infinite alternate}
+@keyframes refreshPulse{to{opacity:.25;box-shadow:0 0 1px #77d66e}}
+@media(max-width:700px){.top{flex-wrap:wrap}.refresh-timer{order:0;margin-right:auto}.brand{order:1}.top .actions{order:2;margin-left:auto}}
 </style>
 <title>Hypixel SkyBlock Attribute Shard Tracker &amp; Calculator | SbShards</title>
 <meta name="description" content="Track your Hypixel SkyBlock Hunting attributes, see exact missing shard counts, plan upgrades to Level X, and estimate Bazaar Instant Buy costs. Includes Ironman support and hunting guides.">
@@ -683,7 +693,7 @@ html{
 </head>
 <body>
 <main class="wrap" id="main">
-<header class="top"><div class="brand"><div class="logo"><img src="./assets/sbshards-logo.svg" alt="SbShards logo" draggable="false"></div><div><strong>SbShards</strong><small>SkyBlock attribute tracker</small></div></div><div class="actions"><button class="btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><img id="themeIcon" src="https://mcheads.ru/heads/medium/front/tjzz.png" alt="Minecraft moon"></button><a class="btn coffee-link" href="https://ko-fi.com/q971_" target="_blank" rel="noopener noreferrer"><img src="https://mcheads.ru/heads/medium/front/emct.png" alt="" aria-hidden="true"> Buy Me a Coffee</a></div></header>
+<header class="top"><div class="refresh-timer" id="refreshTimer" title="Refreshes this player's Hypixel profile every five minutes"><span class="refresh-dot"></span><span class="refresh-label">AUTO REFRESH</span><strong id="refreshCountdown">--:--</strong></div><div class="brand"><div class="logo"><img src="./assets/sbshards-logo.svg" alt="SbShards logo" draggable="false"></div><div><strong>SbShards</strong><small>SkyBlock attribute tracker</small></div></div><div class="actions"><button class="btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><img id="themeIcon" src="https://mcheads.ru/heads/medium/front/tjzz.png" alt="Minecraft moon"></button><a class="btn coffee-link" href="https://ko-fi.com/q971_" target="_blank" rel="noopener noreferrer"><img src="https://mcheads.ru/heads/medium/front/emct.png" alt="" aria-hidden="true"> Buy Me a Coffee</a></div></header>
 <section class="hero"><div class="eyebrow">A smarter way to finish Hunting</div><h1>Max every Hypixel SkyBlock attribute.</h1><p>Track all 325 known attributes, see exactly what is not level X yet, and calculate how many more shards each one needs.</p><p class="hero-browse"><a href="./shards/">Browse all 325 shard pages →</a></p></section>
 <section class="lookup"><img class="player-avatar placeholder" id="playerAvatar" src="https://mc-heads.net/avatar/MHF_Steve/100" alt="Minecraft player skin"><div class="player-input"><input class="field" id="ign" maxlength="16" placeholder="Minecraft username" autocomplete="off" aria-autocomplete="list" aria-controls="playerSuggestions"><div class="player-suggestions hidden" id="playerSuggestions" role="listbox"></div><div class="player-identity hidden" id="playerIdentity" aria-live="polite"></div><div class="player-profile-details"><span class="profile-label">SKYBLOCK PROFILE</span><strong id="playerProfileName">No profile selected</strong></div><div class="player-mini-stats" aria-label="Attribute progress summary"><span><b id="headerMaxed">—</b><small>MAXED</small></span><span><b id="headerMissing">—</b><small>NOT MAXED</small></span><span><b id="headerRemaining">—</b><small>SHARDS LEFT</small></span><span><b id="headerProgress">—</b><small>COMPLETE</small></span></div></div><input class="field" id="uuid" placeholder="Player UUID (optional)"><button class="btn primary" id="loadPlayer">Open tracker →</button></section>
 <section class="recent-profiles hidden" id="recentProfiles" aria-label="Recently tracked players"><div class="recent-head"><span>RECENTLY TRACKED</span><button class="btn" id="clearRecent" type="button">Clear</button></div><div class="recent-list" id="recentList"></div></section>
@@ -738,7 +748,7 @@ html{
 
 <script>
 const DATA_URL='./data/shards.json',API_BASE='https://sbshards.onrender.com',BAZAAR='https://api.hypixel.net/v2/skyblock/bazaar',SHARD_ICON_BASE='https://raw.githubusercontent.com/Campionnn/SkyShards/dee7f05909cc1438b4899408fd5e6c024c192701/public/shardIcons/';const CUMULATIVE={Common:[0,1,4,9,15,22,30,40,54,72,96],Uncommon:[0,1,3,6,10,15,21,28,36,48,64],Rare:[0,1,3,6,9,13,17,22,28,36,48],Epic:[0,1,2,4,6,9,12,16,20,25,32],Legendary:[0,1,2,3,5,7,9,12,15,19,24]};
-let shards=[],prices={},levels={},shardStacks={},favorites=new Set(),favoritesOnly=false,selectedCategory='All',skyblockProfiles=[],player={ign:'',uuid:'',profileId:''},profileLoaded=false,skinTimer=null,usernameAutoLookupTimer=null;
+let shards=[],prices={},levels={},shardStacks={},favorites=new Set(),favoritesOnly=false,selectedCategory='All',skyblockProfiles=[],player={ign:'',uuid:'',profileId:''},profileLoaded=false,skinTimer=null,usernameAutoLookupTimer=null,refreshInterval=null,refreshCountdown=300,refreshInProgress=false;
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const THEME_ICONS={dark:"https://mcheads.ru/heads/medium/front/tjzz.png",light:"https://mcheads.ru/heads/medium/back/jzqm.png"};
 function applyTheme(theme){const selected=theme==="light"?"light":"dark";document.documentElement.dataset.theme=selected;const icon=$("themeIcon"),button=$("themeToggle"),next=selected==="dark"?"light":"dark";if(icon){icon.src=THEME_ICONS[selected];icon.alt=selected==="dark"?"Minecraft moon":"Minecraft sun"}if(button){button.setAttribute("aria-label","Switch to "+next+" mode");button.title="Switch to "+next+" mode"}try{localStorage.setItem("sbshards-theme",selected)}catch(e){}}
@@ -925,6 +935,49 @@ async function loadPlayerRank(uuid){
  }
 }
 
+
+function formatRefreshCountdown(seconds){
+ const safe=Math.max(0,Number(seconds)||0);
+ const minutes=Math.floor(safe/60),remaining=safe%60;
+ return String(minutes).padStart(2,'0')+':'+String(remaining).padStart(2,'0');
+}
+function updateRefreshClock(){
+ const timer=$('refreshTimer'),display=$('refreshCountdown');
+ if(!timer||!display)return;
+ const active=!!(player.uuid&&player.profileId);
+ const inputName=$('ign').value.trim().toLowerCase();
+ const currentName=(player.ign||'').trim().toLowerCase();
+ const paused=active&&inputName!==currentName;
+ timer.classList.toggle('paused',paused);
+ timer.classList.toggle('refreshing',refreshInProgress);
+ display.textContent=active?formatRefreshCountdown(refreshCountdown):'--:--';
+ timer.title=!active?'Open a player tracker to start automatic refresh.':paused?'Automatic refresh is paused while you change the username.':'The selected player/profile refreshes in '+formatRefreshCountdown(refreshCountdown)+'.';
+ const label=timer.querySelector('.refresh-label');
+ if(label)label.textContent=refreshInProgress?'REFRESHING':paused?'PAUSED':'AUTO REFRESH';
+}
+function resetRefreshCountdown(){refreshCountdown=300;updateRefreshClock()}
+async function refreshActiveTracker(){
+ if(refreshInProgress||!player.uuid||!player.profileId)return;
+ const currentName=(player.ign||'').toLowerCase();
+ if($('ign').value.trim().toLowerCase()!==currentName)return;
+ refreshInProgress=true;updateRefreshClock();
+ try{
+  setStatus('Refreshing '+player.ign+'…');
+  await openTracker();
+ }finally{
+  refreshInProgress=false;refreshCountdown=300;updateRefreshClock();
+ }
+}
+function tickRefreshCountdown(){
+ if(!player.uuid||!player.profileId){updateRefreshClock();return}
+ if($('ign').value.trim().toLowerCase()!==(player.ign||'').toLowerCase()){updateRefreshClock();return}
+ if(refreshCountdown>0)refreshCountdown--;
+ updateRefreshClock();
+ if(refreshCountdown===0&&!refreshInProgress){
+  refreshCountdown=300;
+  refreshActiveTracker().catch(error=>setStatus('Automatic refresh failed: '+error.message));
+ }
+}
 function scheduleUsernameAutoLookup(){
  clearTimeout(usernameAutoLookupTimer);
  const requestedName=$('ign').value.trim();
@@ -1367,9 +1420,12 @@ document.addEventListener('keydown',e=>{
 });
 $('loadPlayer').addEventListener('click',()=>openTracker(false));
 $('skyblockProfile').addEventListener('change',()=>switchSkyBlockProfile($('skyblockProfile').value,false));
+if(refreshInterval)clearInterval(refreshInterval);
+refreshInterval=setInterval(tickRefreshCountdown,1000);
+updateRefreshClock();
 $('ign').addEventListener('focus',()=>{clearTimeout(recentHideTimer);showRecentProfiles()});
  $('ign').addEventListener('blur',()=>{recentHideTimer=setTimeout(()=>{hidePlayerSuggestions();$('recentProfiles').classList.add('hidden')},180)});
- $('ign').addEventListener('input',()=>{clearPlayerIdentity();if($('ign').value.trim().toLowerCase()!==(player.ign||'').toLowerCase())$('uuid').value='';clearTimeout(skinTimer);skinTimer=setTimeout(updateSkin,250);scheduleUsernameAutoLookup();schedulePlayerSuggestions($('ign').value)});
+ $('ign').addEventListener('input',()=>{clearPlayerIdentity();if($('ign').value.trim().toLowerCase()!==(player.ign||'').toLowerCase())$('uuid').value='';clearTimeout(skinTimer);skinTimer=setTimeout(updateSkin,250);scheduleUsernameAutoLookup();schedulePlayerSuggestions($('ign').value);updateRefreshClock()});
  $('ign').addEventListener('keydown',e=>{
   const box=$('playerSuggestions'),visible=!box.classList.contains('hidden'),items=box.querySelectorAll('[data-player-name]');
   if(visible&&items.length&&e.key==='ArrowDown'){e.preventDefault();setPlayerSuggestionIndex(playerSuggestionIndex+1);return}
