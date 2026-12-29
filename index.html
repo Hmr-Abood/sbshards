@@ -825,8 +825,9 @@ function renderShoppingPlanner(){
  const ironman=isIronmanProfile();
  const rows=shards.filter(s=>hasLevel(s)&&getLevel(s)<10).map(shard=>{
   const quantity=remainingShards(shard,getLevel(shard));
-  const unit=prices[shard.id]?.instantBuy;
-  return {shard,quantity,unit,total:unit!=null?unit*quantity:null};
+  const total=instantBuyCost(shard.id,quantity);
+  const unit=instantBuyAverage(shard.id,quantity);
+  return {shard,quantity,unit,total};
  });
  const priced=rows.filter(row=>row.total!=null);
  const unpriced=rows.length-priced.length;
@@ -862,8 +863,8 @@ async function copyShoppingList(){
  const lines=rows.map(({shard,quantity})=>{
   const base=shard.attribute+' | '+getLevel(shard)+'/10 | '+quantity;
   if(ironman)return base;
-  const price=prices[shard.id]?.instantBuy;
-  return base+' | '+(price!=null?Math.round(price*quantity).toLocaleString()+' coins':'No live quote');
+  const total=instantBuyCost(shard.id,quantity);
+  return base+' | '+(total!=null?Math.round(total).toLocaleString()+' coins':'Not enough sell offers to fill instantly');
  });
  const text=rows.length?['SbShards missing shard shopping list',...(ironman?[]:[header]),...lines].join('\\n'):'All obtainable attributes are maxed.';
  const copied=await copyTextToClipboard(text);
