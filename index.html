@@ -674,34 +674,42 @@ html{
 @keyframes refreshPulse{to{opacity:.25;box-shadow:0 0 1px #77d66e}}
 @media(max-width:700px){.top{flex-wrap:wrap}.refresh-timer{order:0;margin-right:auto}.brand{order:1}.top .actions{order:2;margin-left:auto}}
 
-/* Slide-out navigation rail */
+/* Full-height slide-out navigation */
 .side-nav{
- position:fixed;z-index:1000;left:0;top:50%;width:220px;padding:13px 12px;
- display:flex;flex-direction:column;gap:6px;
+ position:fixed;z-index:1000;left:0;top:0;bottom:0;width:260px;height:100vh;height:100dvh;
+ box-sizing:border-box;padding:28px 12px;display:flex;flex-direction:column;justify-content:center;gap:8px;
  background:linear-gradient(180deg,#252d34,#171e24);
- border:2px solid #080b0f;border-left:0;border-radius:0 6px 6px 0;
- box-shadow:inset 0 0 0 1px #465247,0 5px 18px #0008;
- transform:translate3d(calc(-100% + 48px),-50%,0);
+ border:2px solid #080b0f;border-left:0;border-radius:0 8px 8px 0;
+ box-shadow:inset 0 0 0 1px #465247,0 5px 22px #0009;
+ transform:translate3d(calc(-100% + 48px),0,0);
  will-change:transform;
- transition:transform .48s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;
+ transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;
 }
-.side-nav:hover,.side-nav:focus-within{transform:translate3d(0,-50%,0);box-shadow:inset 0 0 0 1px #718b5d,0 8px 26px #000a}
+.side-nav:hover,.side-nav:focus-within{
+ transform:translate3d(0,0,0);
+ box-shadow:inset 0 0 0 1px #718b5d,0 8px 28px #000a
+}
 .side-nav::after{
- content:"☰";position:absolute;right:0;top:50%;width:44px;height:96px;
- display:grid;place-items:center;transform:translate(0,-50%);
+ content:"☰";position:absolute;right:0;top:0;bottom:0;width:46px;
+ display:grid;place-items:center;
  color:#e7f3dc;background:linear-gradient(160deg,#63894c,#344b2e);
- border:1px solid #a0c27f;border-right:0;border-radius:7px 0 0 7px;
- box-shadow:inset 1px 1px #ffffff30,inset -2px -2px #0004,0 3px 9px #0008;
+ border:1px solid #a0c27f;border-right:0;border-radius:0 6px 6px 0;
+ box-shadow:inset 1px 1px #ffffff30,inset -2px -2px #0004;
  font-size:21px;font-weight:900;text-shadow:1px 2px #0008;
+ transition:background .25s ease;
 }
-.side-nav:hover::after,.side-nav:focus-within::after{content:"‹";font-size:25px}
-.side-nav-label{padding:8px 10px 11px;color:#a9d88c;font-size:10px;letter-spacing:1.5px;border-bottom:1px solid #ffffff18;margin-bottom:4px}
-.side-nav a{display:flex;align-items:center;gap:11px;padding:11px 10px;color:#c5d0c0;font-size:11px;border:1px solid transparent;border-radius:3px;text-decoration:none;transition:background .16s ease,border-color .16s ease,color .16s ease}
-.side-nav a span{width:19px;text-align:center;color:#91bd72;font-size:15px}
+.side-nav:hover::after,.side-nav:focus-within::after{content:"‹";font-size:27px}
+.side-nav-label{padding:10px 12px 14px;color:#a9d88c;font-size:11px;letter-spacing:1.7px;border-bottom:1px solid #ffffff18;margin:0 0 8px}
+.side-nav a{display:flex;align-items:center;gap:12px;padding:13px 12px;color:#c5d0c0;font-size:12px;border:1px solid transparent;border-radius:4px;text-decoration:none;transition:background .16s ease,border-color .16s ease,color .16s ease}
+.side-nav a span{width:20px;text-align:center;color:#91bd72;font-size:17px}
 .side-nav a:hover,.side-nav a.active{background:#354332;border-color:#718b5d;color:#f1f6e9}
 .side-nav a.active{box-shadow:inset 3px 0 #9bd477}
-@media(max-width:620px){.side-nav{width:204px;padding:10px 10px}.side-nav a{font-size:10px;padding:9px}.side-nav::after{width:42px;height:86px;font-size:19px}}
-@media(prefers-reduced-motion:reduce){.side-nav{transition:transform .22s ease-out,box-shadow .2s ease;will-change:transform}}
+@media(max-width:620px){
+ .side-nav{width:238px;padding:18px 10px}
+ .side-nav a{font-size:11px;padding:11px 10px}
+ .side-nav::after{width:44px}
+}
+@media(prefers-reduced-motion:reduce){.side-nav{transition:transform .22s ease-out,box-shadow .2s ease}}
 </style>
 <title>Hypixel SkyBlock Attribute Shard Tracker &amp; Calculator | SbShards</title>
 <meta name="description" content="Track your Hypixel SkyBlock Hunting attributes, see exact missing shard counts, plan upgrades to Level X, and estimate Bazaar Instant Buy costs. Includes Ironman support and hunting guides.">
