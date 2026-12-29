@@ -424,6 +424,11 @@ body{background:#111510!important;background-image:none!important;color:var(--te
  .skyblock-profile-picker{grid-template-columns:1fr;gap:6px}
 }
 
+
+/* Keep the custom ikalazar portrait aligned with the new profile header */
+.lookup.custom-avatar-active{grid-template-columns:76px minmax(220px,1fr) minmax(150px,.55fr) auto}
+@media(max-width:900px){.lookup.custom-avatar-active{grid-template-columns:68px minmax(0,1fr) minmax(130px,.65fr)}}
+@media(max-width:620px){.lookup.custom-avatar-active{grid-template-columns:58px minmax(0,1fr)}}
 </style></head>
 <body>
 <main class="wrap" id="main">
