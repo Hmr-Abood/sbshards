@@ -594,6 +594,42 @@ html{
  .stat strong{font-size:18px}
  .lookup{gap:7px}
 }
+
+/* Compact Minecraft-themed display controls */
+.theme-toggle{width:38px;height:38px;min-height:0!important;padding:5px;display:grid;place-items:center}
+.theme-toggle img{width:25px;height:25px;object-fit:contain;image-rendering:pixelated}
+.coffee-link{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.coffee-link img{width:22px;height:22px;object-fit:contain;image-rendering:pixelated}
+@media(max-width:760px){.top .actions{display:flex;grid-template-columns:none;width:auto;margin:0;gap:7px}.top .actions .btn{min-height:38px}.coffee-link{padding:6px 8px;font-size:10px}}
+/* Light-mode palette for the Minecraft inventory surfaces */
+[data-theme="light"] body{background-color:#e8eddf;background-image:radial-gradient(ellipse at 50% -15%,#a9c78c55,transparent 42%),repeating-linear-gradient(0deg,#ffffff30 0 1px,transparent 1px 5px),repeating-linear-gradient(90deg,#52634a0b 0 1px,transparent 1px 5px),linear-gradient(135deg,#f2f5e9,#dfe8d8 55%,#edf1e5)}
+[data-theme="light"] body::before{background:linear-gradient(180deg,rgba(237,244,226,.72),rgba(229,238,218,.88)),url("./assets/galatea-background.svg") center 24%/cover no-repeat;filter:blur(4px) saturate(.55)}
+[data-theme="light"] .mc-context,[data-theme="light"] .recent-profiles,[data-theme="light"] .skyblock-profile-picker,[data-theme="light"] .inventory-tools{background:linear-gradient(180deg,#f5f7ed,#e4eadc);border-color:#87947d;box-shadow:inset 0 0 0 1px #fff,0 3px #87947d55;color:#485642}
+[data-theme="light"] .mc-context .mc-chip{background:#e0e8d7;border-color:#a9b99c;color:#45563e}
+[data-theme="light"] .lookup{background:linear-gradient(180deg,#f7f9f1,#e7eddf);border-color:#87947d;box-shadow:inset 0 0 0 1px #fff,0 4px 0 #9aa88c55}
+[data-theme="light"] .field{background:#fff;color:#273326;border-color:#9eaa93;box-shadow:inset 1px 1px #fff,0 2px #9aa88c55}
+[data-theme="light"] .btn{background:linear-gradient(#fff,#e5ebdf);color:#34432f;border-color:#9eaa93;box-shadow:inset 1px 1px #fff,0 2px #9aa88c55}
+[data-theme="light"] .btn.primary{background:linear-gradient(#8acb63,#5b9b45);color:#fff;border-color:#47783a}
+[data-theme="light"] .stat{background:linear-gradient(145deg,#f7f9f1,#e4eadf);border-color:#87947d;box-shadow:inset 0 0 0 1px #fff,0 4px 0 #9aa88c55}
+[data-theme="light"] .stat label,[data-theme="light"] .profile-picker-note,[data-theme="light"] .recent-head,[data-theme="light"] .skyblock-profile-picker label{color:#586a4d}
+[data-theme="light"] .stat strong,[data-theme="light"] .toolbar h2,[data-theme="light"] .shardname,[data-theme="light"] .hero h1{color:#283526;text-shadow:1px 1px #fff8}
+[data-theme="light"] .shard{background:linear-gradient(145deg,#f7f9f2,#e3eadd);border-color:#87947d;box-shadow:inset 0 0 0 1px #fff,0 4px 0 #9aa88c55}
+[data-theme="light"] .shardimg{background:linear-gradient(145deg,#e7eddf,#d5dfcd);border-color:#a2ae98;box-shadow:inset 1px 1px #fff, inset -2px -2px #9aa88c55}
+[data-theme="light"] .rarity{background:#e4eadc;border-color:#c4cfb9}
+[data-theme="light"] .empty-state{background:linear-gradient(180deg,#f3f7ec,#e3eadc);border-color:#a5b49a;color:#465541}
+[data-theme="light"] .empty-state strong,[data-theme="light"] .empty-state p{color:#586a50}
+[data-theme="light"] .player-suggestions{background:#f5f8ef;border-color:#9eaa93}
+[data-theme="light"] .player-suggestion{color:#34432f;border-color:#d0dac8}
+[data-theme="light"] .player-suggestion:hover,[data-theme="light"] .player-suggestion:focus,[data-theme="light"] .player-suggestion[aria-selected="true"]{background:#e2ecd9}
+[data-theme="light"] .player-suggestion-head{background:#e2eadb;border-color:#aab99f}
+[data-theme="light"] .player-suggestions .suggestion-note{color:#68775e}
+[data-theme="light"] .recent-player{background:#fff;color:#34432f;border-color:#b0bca5}
+[data-theme="light"] .notice{background:linear-gradient(145deg,#f7f0dc,#ece8d8);border-color:#c6ad70}
+[data-theme="light"] .status{background:#f1f5e9;color:#4e6045}
+[data-theme="light"] .status[data-state="success"]{color:#426b37;background:#e5f2df}
+[data-theme="light"] .status[data-state="error"]{color:#963f38;background:#f9e8e4}
+[data-theme="light"] .status[data-state="loading"]{color:#405c83;background:#e8eef8}
+[data-theme="light"] .foot,[data-theme="light"] .hint,[data-theme="light"] .meta,[data-theme="light"] .how{color:#65745c}
 </style>
 <title>Hypixel SkyBlock Attribute Shard Tracker &amp; Calculator | SbShards</title>
 <meta name="description" content="Track your Hypixel SkyBlock Hunting attributes, see exact missing shard counts, plan upgrades to Level X, and estimate Bazaar Instant Buy costs. Includes Ironman support and hunting guides.">
@@ -614,7 +650,7 @@ html{
 </head>
 <body>
 <main class="wrap" id="main">
-<header class="top"><div class="brand"><div class="logo"><img src="./assets/sbshards-logo.svg" alt="SbShards logo" draggable="false"></div><div><strong>SbShards</strong><small>SkyBlock attribute tracker</small></div></div><div class="actions"><a class="btn" href="https://ko-fi.com/q971_" target="_blank" rel="noopener noreferrer">☕ Buy Me a Coffee</a></div></header>
+<header class="top"><div class="brand"><div class="logo"><img src="./assets/sbshards-logo.svg" alt="SbShards logo" draggable="false"></div><div><strong>SbShards</strong><small>SkyBlock attribute tracker</small></div></div><div class="actions"><button class="btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><img id="themeIcon" src="https://mcheads.ru/heads/medium/front/tjzz.png" alt="Minecraft moon"></button><a class="btn coffee-link" href="https://ko-fi.com/q971_" target="_blank" rel="noopener noreferrer"><img src="https://mcheads.ru/heads/medium/front/emct.png" alt="" aria-hidden="true"> Buy Me a Coffee</a></div></header>
 <div class="mc-context"><span class="mc-led"></span><span class="mc-chip">GALATEA</span><span>›</span><span>HUNTING MENU</span><span style="margin-left:auto;color:#91a58a">1.21 · COLLECTION TRACKER</span></div>
 <section class="hero"><div class="eyebrow">A smarter way to finish Hunting</div><h1>Max every Hypixel SkyBlock attribute.</h1><p>Track all 325 known attributes, see exactly what is not level X yet, and calculate how many more shards each one needs.</p><p class="hero-browse"><a href="./shards/">Browse all 325 shard pages →</a></p></section>
 <section class="lookup"><img class="player-avatar placeholder" id="playerAvatar" src="https://mc-heads.net/avatar/MHF_Steve/100" alt="Minecraft player skin"><div class="player-input"><input class="field" id="ign" maxlength="16" placeholder="Minecraft username" autocomplete="off" aria-autocomplete="list" aria-controls="playerSuggestions"><div class="player-suggestions hidden" id="playerSuggestions" role="listbox"></div><div class="player-identity hidden" id="playerIdentity" aria-live="polite"></div><div class="player-profile-details"><span class="profile-label">SKYBLOCK PROFILE</span><strong id="playerProfileName">No profile selected</strong></div><div class="player-mini-stats" aria-label="Attribute progress summary"><span><b id="headerMaxed">—</b><small>MAXED</small></span><span><b id="headerMissing">—</b><small>NOT MAXED</small></span><span><b id="headerRemaining">—</b><small>SHARDS LEFT</small></span><span><b id="headerProgress">—</b><small>COMPLETE</small></span></div></div><input class="field" id="uuid" placeholder="Player UUID (optional)"><button class="btn primary" id="loadPlayer">Open tracker →</button></section>
@@ -672,6 +708,10 @@ html{
 const DATA_URL='./data/shards.json',API_BASE='https://sbshards.onrender.com',BAZAAR='https://api.hypixel.net/v2/skyblock/bazaar',SHARD_ICON_BASE='https://raw.githubusercontent.com/Campionnn/SkyShards/dee7f05909cc1438b4899408fd5e6c024c192701/public/shardIcons/';const CUMULATIVE={Common:[0,1,4,9,15,22,30,40,54,72,96],Uncommon:[0,1,3,6,10,15,21,28,36,48,64],Rare:[0,1,3,6,9,13,17,22,28,36,48],Epic:[0,1,2,4,6,9,12,16,20,25,32],Legendary:[0,1,2,3,5,7,9,12,15,19,24]};
 let shards=[],prices={},levels={},shardStacks={},favorites=new Set(),favoritesOnly=false,selectedCategory='All',skyblockProfiles=[],player={ign:'',uuid:'',profileId:''},profileLoaded=false,skinTimer=null,usernameAutoLookupTimer=null;
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const THEME_ICONS={dark:"https://mcheads.ru/heads/medium/front/tjzz.png",light:"https://mcheads.ru/heads/medium/back/jzqm.png"};
+function applyTheme(theme){const selected=theme==="light"?"light":"dark";document.documentElement.dataset.theme=selected;const icon=$("themeIcon"),button=$("themeToggle"),next=selected==="dark"?"light":"dark";if(icon){icon.src=THEME_ICONS[selected];icon.alt=selected==="dark"?"Minecraft moon":"Minecraft sun"}if(button){button.setAttribute("aria-label","Switch to "+next+" mode");button.title="Switch to "+next+" mode"}try{localStorage.setItem("sbshards-theme",selected)}catch(e){}}
+try{applyTheme(localStorage.getItem("sbshards-theme")||"dark")}catch(e){applyTheme("dark")}
+$("themeToggle").addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
 function category(how){const t=how.join(' ').toLowerCase();if(/forest|lasso|critter capsule/.test(t))return 'Forest';if(/water|fishing net|underwater/.test(t))return 'Water';if(/combat|pocket black hole|huntaxe|boss|slayer|kuudra|dungeon/.test(t))return 'Combat';return 'Other'}
 function maxShards(s){return CUMULATIVE[s.rarity]?.[10]||0}
 function hasLevel(s){return s.obtainable!==false}
