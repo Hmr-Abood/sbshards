@@ -147,7 +147,6 @@ html,body,body *,body *::before,body *::after{
 .player-suggestion-head{width:28px;height:28px;image-rendering:pixelated;flex:0 0 28px;background:#29332c;border:1px solid #526050}
 .player-suggestion-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .player-suggestion-name mark{background:#d8bd65;color:#172016;padding:0 1px}
-.player-suggestion small{color:#a9d88c;font-size:9px;text-transform:uppercase;white-space:nowrap}
 .player-suggestions .suggestion-note{display:flex;align-items:center;gap:8px;padding:10px;color:#a9b7a4;font-size:10px}
 .player-suggestions .suggestion-note .spinner{flex:0 0 12px}
 .player-suggestions .suggestion-empty{color:#d7e3d0}
@@ -698,7 +697,7 @@ function renderPlayerSuggestions(names,query){
   box.innerHTML='<div class="suggestion-note suggestion-empty">No matching Minecraft usernames found.</div>';
   box.classList.remove('hidden');playerSuggestionIndex=-1;return;
  }
- box.innerHTML=names.map((p,i)=>'<button class="player-suggestion" type="button" role="option" aria-selected="false" id="player-option-'+i+'" data-player-name="'+esc(p.name)+'"><span class="player-suggestion-main"><img class="player-suggestion-head" src="https://mc-heads.net/avatar/'+encodeURIComponent(p.name)+'/32" alt="" loading="lazy"><strong class="player-suggestion-name">'+suggestionMarkup(p.name,query)+'</strong></span><small>'+esc(p.type)+'</small></button>').join('');
+ box.innerHTML=names.map((p,i)=>'<button class="player-suggestion" type="button" role="option" aria-selected="false" id="player-option-'+i+'" data-player-name="'+esc(p.name)+'"><span class="player-suggestion-main"><img class="player-suggestion-head" src="https://mc-heads.net/avatar/'+encodeURIComponent(p.name)+'/32" alt="" loading="lazy"><strong class="player-suggestion-name">'+suggestionMarkup(p.name,query)+'</strong></span></button>').join('');
  box.classList.remove('hidden');
  box.querySelectorAll('[data-player-name]').forEach(button=>{
   button.addEventListener('mousedown',e=>e.preventDefault());
