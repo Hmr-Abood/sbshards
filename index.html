@@ -429,6 +429,46 @@ body{background:#111510!important;background-image:none!important;color:var(--te
 .lookup.custom-avatar-active{grid-template-columns:76px minmax(220px,1fr) minmax(150px,.55fr) auto}
 @media(max-width:900px){.lookup.custom-avatar-active{grid-template-columns:68px minmax(0,1fr) minmax(130px,.65fr)}}
 @media(max-width:620px){.lookup.custom-avatar-active{grid-template-columns:58px minmax(0,1fr)}}
+
+/* Missing-shard shopping planner */
+.shopping-planner{margin:14px 0 18px;padding:13px;background:#1a211a;border:1px solid #465440;border-radius:4px;box-shadow:0 3px 0 #080b0e}
+.planner-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.planner-kicker{color:#91bd70;font-size:8px;font-weight:700;letter-spacing:1px}
+.planner-head h2{margin:3px 0;color:#edf4e7;font-size:15px}
+.planner-head p{margin:0;color:#9eaa96;font-size:10px}
+.planner-actions{display:flex;align-items:center;gap:7px}
+.planner-sort{display:flex;align-items:center;gap:6px;color:#9eaa96;font-size:9px}
+.planner-sort .field{height:31px;min-width:145px;padding:5px 7px;font-size:9px}
+.planner-actions .btn{min-height:31px;padding:6px 10px;font-size:9px}
+.planner-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 8px}
+.planner-summary>div{display:flex;flex-direction:column;gap:3px;padding:8px 9px;background:#141a14;border:1px solid #34402f;border-radius:3px}
+.planner-summary small{color:#879580;font-size:8px;letter-spacing:.5px}
+.planner-summary strong{color:#e8f1e0;font-size:15px;font-variant-numeric:tabular-nums}
+.planner-summary>div:nth-child(2) strong{color:#c8df9b}
+.planner-note{margin:0 0 8px;color:#879580;font-size:9px;line-height:1.45}
+.planner-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;max-height:330px;overflow:auto;padding-right:2px}
+.planner-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 8px;background:#20291f;border:1px solid #354331;border-radius:3px;min-width:0}
+.planner-item-main{display:flex;align-items:center;gap:7px;min-width:0}
+.planner-item img{width:28px;height:28px;object-fit:contain;flex:0 0 28px}
+.planner-item-name{min-width:0;display:flex;flex-direction:column;gap:2px}
+.planner-item-name strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e5eddf;font-size:10px}
+.planner-item-name small{color:#8d9b86;font-size:8px}
+.planner-item-cost{text-align:right;white-space:nowrap}
+.planner-item-cost strong{display:block;color:#c8df9b;font-size:10px;font-variant-numeric:tabular-nums}
+.planner-item-cost small{color:#899783;font-size:8px}
+.planner-empty{grid-column:1/-1;padding:15px;text-align:center;color:#a3b09a;background:#141a14;border:1px dashed #465440;font-size:10px}
+@media(max-width:650px){
+ .shopping-planner{padding:10px}
+ .planner-head{display:block}
+ .planner-actions{margin-top:9px;justify-content:space-between}
+ .planner-sort{flex:1}
+ .planner-sort .field{flex:1;min-width:0}
+ .planner-summary{gap:5px}
+ .planner-summary>div{padding:7px 6px}
+ .planner-summary small{font-size:7px}
+ .planner-summary strong{font-size:13px}
+ .planner-list{grid-template-columns:1fr;max-height:360px}
+}
 </style></head>
 <body>
 <main class="wrap" id="main">
@@ -450,6 +490,16 @@ body{background:#111510!important;background-image:none!important;color:var(--te
 <div class="stat"><label>Not maxed</label><strong id="missing">—</strong><span class="hint">Attributes below level X</span></div>
 <div class="stat"><label>Shards to max everything</label><strong id="remaining">—</strong><span class="hint">Based on current levels</span></div>
 <div class="stat"><label>Completion</label><strong id="progress">—</strong><span class="hint">Level X across all attributes</span></div>
+</section>
+<section class="shopping-planner" id="shoppingPlanner" aria-label="Missing shard shopping list">
+ <div class="planner-head"><div><span class="planner-kicker">UPGRADE PLANNER</span><h2>Missing shards</h2><p>Buy-list quantities to reach level X for every obtainable attribute.</p></div><div class="planner-actions"><label class="planner-sort">Sort <select class="field" id="plannerSort"><option value="cost">Cheapest upgrades</option><option value="quantity">Most shards needed</option><option value="name">Name A–Z</option></select></label><button class="btn" id="copyShoppingList" type="button">Copy list</button></div></div>
+ <div class="planner-summary">
+  <div><small>SHARDS NEEDED</small><strong id="plannerQuantity">—</strong></div>
+  <div><small>ESTIMATED COST</small><strong id="plannerCost">—</strong></div>
+  <div><small>UNPRICED ITEMS</small><strong id="plannerUnpriced">—</strong></div>
+ </div>
+ <div class="planner-note" id="plannerNote">Quantities use the tracked levels above. Bazaar prices are estimates, not guaranteed execution prices.</div>
+ <div class="planner-list" id="plannerList"><div class="planner-empty">Loading attribute catalogue…</div></div>
 </section>
 <section class="category-overview" aria-label="Collection overview">
  <div class="overview-top"><div><strong>COLLECTION OVERVIEW</strong><span id="overviewSummary">Loading shard progress…</span></div><div class="overview-total" id="overviewTotal">—</div></div>
@@ -710,8 +760,28 @@ function renderCategoryOverview(){
  $('categoryTabs').innerHTML=button('All',tracked.length,maxed,tracked.length,'all-tab')+categories.map(name=>{const group=tracked.filter(s=>s.category===name),done=group.filter(s=>getLevel(s)===10).length;return button(name,shards.filter(s=>s.category===name&&hasLevel(s)).length,done,group.length)}).join('')+button('Fusion',fusion.length,0,null,'fusion-tab');
  $('categoryTabs').querySelectorAll('[data-category-tab]').forEach(el=>el.addEventListener('click',()=>{selectedCategory=el.dataset.categoryTab==='Fusion'?'Fusion':el.dataset.categoryTab;$('source').value=['Forest','Water','Combat','Other'].includes(selectedCategory)?selectedCategory:'';$('availability').value=selectedCategory==='Fusion'?'fusion':'';render()}));
 }
+function renderShoppingPlanner(){
+ const rows=shards.filter(s=>hasLevel(s)&&getLevel(s)<10).map(s=>{
+  const quantity=remainingShards(s,getLevel(s)),unit=prices[s.id]?.ask;
+  return {shard:s,quantity,unit,total:unit!=null?unit*quantity:null};
+ });
+ const mode=$('plannerSort')?.value||'cost';
+ rows.sort((a,b)=>mode==='name'?a.shard.attribute.localeCompare(b.shard.attribute):mode==='quantity'?b.quantity-a.quantity||a.shard.attribute.localeCompare(b.shard.attribute):(a.total==null?Infinity:a.total)-(b.total==null?Infinity:b.total)||a.shard.attribute.localeCompare(b.shard.attribute));
+ const quantity=rows.reduce((sum,row)=>sum+row.quantity,0),priced=rows.filter(row=>row.total!=null),unpriced=rows.length-priced.length,knownCost=priced.reduce((sum,row)=>sum+row.total,0);
+ $('plannerQuantity').textContent=quantity.toLocaleString();
+ $('plannerCost').textContent=rows.length?(unpriced?'≈ '+Math.round(knownCost).toLocaleString()+'+':'≈ '+Math.round(knownCost).toLocaleString()):'0';
+ $('plannerUnpriced').textContent=String(unpriced);
+ $('plannerNote').textContent=unpriced?('Partial estimate from Bazaar sell offers. '+unpriced+' item(s) have no Bazaar quote; the final cost may be higher. Prices and order-book depth can change.'): 'Estimated from current Bazaar sell offers. Prices and order-book depth can change; actual purchase cost may differ.';
+ $('plannerList').innerHTML=rows.length?rows.map(row=>'<div class="planner-item"><div class="planner-item-main"><img src="'+SHARD_ICON_BASE+encodeURIComponent(row.shard.id)+'.png" alt="" loading="lazy" onerror="this.onerror=null;this.src=&quot;./assets/shard-placeholder.svg&quot;"><span class="planner-item-name"><strong>'+esc(row.shard.attribute)+'</strong><small>'+esc(row.shard.rarity)+' · Lv '+getLevel(row.shard)+' → 10 · '+row.quantity.toLocaleString()+' shards</small></span></div><span class="planner-item-cost"><strong>'+(row.total==null?'No quote':'≈ '+Math.round(row.total).toLocaleString()+' coins')+'</strong><small>'+(row.unit==null?'Bazaar unavailable':Math.round(row.unit).toLocaleString()+' / shard')+'</small></span></div>').join(''):'<div class="planner-empty">Everything obtainable is maxed. Fusion-only attributes are excluded.</div>';
+}
+async function copyShoppingList(){
+ const rows=shards.filter(s=>hasLevel(s)&&getLevel(s)<10).map(s=>({s,quantity:remainingShards(s,getLevel(s))})).sort((a,b)=>a.s.attribute.localeCompare(b.s.attribute));
+ const text=rows.length?['SbShards missing shard shopping list','Attribute | Current level | Shards needed | Est. unit price',...rows.map(({s,quantity})=>s.attribute+' | '+getLevel(s)+'/10 | '+quantity+' | '+(prices[s.id]?.ask!=null?Math.round(prices[s.id].ask).toLocaleString()+' coins':'No quote'))].join('\n'):'All obtainable attributes are maxed.';
+ const copied=await copyTextToClipboard(text);setStatus(copied?'Shopping list copied.':'Could not copy the shopping list in this browser.');
+}
 function updateStats(){const tracked=shards.filter(hasLevel),maxed=tracked.filter(s=>getLevel(s)===10).length,missing=tracked.length-maxed,remaining=tracked.reduce((sum,s)=>sum+remainingShards(s,getLevel(s)),0),pct=tracked.length?Math.round(maxed/tracked.length*100):0;$('maxed').textContent=tracked.length?maxed:'—';$('missing').textContent=tracked.length?missing:'—';$('remaining').textContent=tracked.length?remaining.toLocaleString():'—';$('progress').textContent=tracked.length?pct+'%':'—';$('bar').style.width=tracked.length?pct+'%':'0%';$('progressText').textContent=tracked.length?tracked.length+' obtainable shards · '+maxed+' maxed':'No attribute levels loaded';$('headerMaxed').textContent=tracked.length?maxed:'—';$('headerMissing').textContent=tracked.length?missing:'—';$('headerRemaining').textContent=tracked.length?remaining.toLocaleString():'—';$('headerProgress').textContent=tracked.length?pct+'%':'—';const next=tracked.filter(s=>getLevel(s)<10).sort((a,b)=>remainingShards(a,getLevel(a))-remainingShards(b,getLevel(b)))[0];$('ovTitle').textContent=(player.ign||'SbShards')+' · Attribute progress';$('ovSummary').textContent=tracked.length?maxed+' maxed · '+missing+' tracked below X':'Profile data not loaded';$('ovNext').textContent=next?next.attribute:(tracked.length?'All tracked attributes maxed!':'Import profile data to show your next target');$('ovHow').textContent=next?(10-getLevel(next))+' levels to go · '+remainingShards(next,getLevel(next))+' shards remaining':'A username alone cannot reveal your Hypixel attribute levels.';$('ovBar').style.width=tracked.length?pct+'%':'0%'}
 function render(){
+ renderShoppingPlanner();
  const q=$('search').value.trim().toLowerCase(),rarity=$('rarity').value,src=$('source').value,completion=$('completion').value,availability=$('availability').value;
  const inLevelBand=s=>{const level=getLevel(s);return completion==='low'?level>=0&&level<=3:completion==='mid'?level>=4&&level<=6:completion==='high'?level>=7&&level<10:false};
  renderCategoryOverview();
@@ -980,6 +1050,7 @@ async function copyProfileLink(){
 function importJsonObject(data){if(data.levels&&typeof data.levels==='object'){levels={};for(const [id,value] of Object.entries(data.levels))levels[id]=Math.max(0,Math.min(10,Number(value)||0));favorites=new Set(Array.isArray(data.favorites)?data.favorites:[]);if(data.ign)player.ign=data.ign;if(data.uuid)player.uuid=String(data.uuid).replaceAll('-','');if(data.profileId)player.profileId=data.profileId;save();profileLoaded=true;render();setStatus('Imported SbShards progress: '+Object.keys(levels).length+' attribute levels.');return}
 let root=data.profile||data;if(Array.isArray(root.profiles)){const candidates=root.profiles;root=candidates.find(p=>p.selected)||candidates.slice().sort((a,b)=>(Number(b.last_save)||0)-(Number(a.last_save)||0))[0]||{};}let profileId=root.profile_id||data.profile_id||'';let members=root.members||data.members||{};let member=null;const wanted=(player.uuid||'').toLowerCase();if(wanted){for(const [id,value] of Object.entries(members)){if(id.toLowerCase().replaceAll('-','')===wanted){member=value;break}}}if(!member&&Object.keys(members).length===1)member=Object.values(members)[0];if(!member&&data.member)member=data.member;if(!member&&data.attributes)member=data;
 const stacks=member?.attributes?.stacks;if(!stacks||typeof stacks!=='object')throw Error('No attributes.stacks found. Import the full Hypixel /v2/skyblock/profile JSON, not the profiles-list response.');const imported={};let matched=0;for(const s of shards){const has=stacks[s.id]!==undefined||stacks[s.slug]!==undefined;if(!has)continue;const val=Number(stacks[s.id]??stacks[s.slug]);if(Number.isFinite(val)){imported[s.id]=Math.max(0,Math.min(10,Math.floor(val)));matched++}}if(!matched)throw Error('Found attributes.stacks, but none of its IDs matched the 325-shard catalogue. No levels were changed.');levels=imported;profileLoaded=true;player.profileId=profileId||player.profileId;if(member.player_id&&!player.uuid)player.uuid=String(member.player_id).replaceAll('-','');save();render();setStatus('Imported '+matched+' attribute levels from profile JSON. '+shards.filter(s=>getLevel(s)===10).length+' attributes are maxed.')}
+$('plannerSort').addEventListener('change',renderShoppingPlanner);$('copyShoppingList').addEventListener('click',copyShoppingList);
 $('favoritesToggle').addEventListener('click',()=>{favoritesOnly=!favoritesOnly;render();setStatus(favoritesOnly?'Showing favorite attributes.':'Showing all matching attributes.')});
 $('applyVisible').addEventListener('click',applyVisibleLevel);
 $('clearFilters').addEventListener('click',clearFilters);
