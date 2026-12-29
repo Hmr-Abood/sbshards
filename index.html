@@ -850,7 +850,7 @@ function renderShoppingPlanner(){
    ?'Only the Bazaar Instant Buy price is shown; estimates use the current Instant Buy price. '+(unpriced?unpriced+' attributes have no active Bazaar quote. ':'All listed attributes have a live quote. ')+'Prices can change at any time.'
    :'Live Bazaar quotes could not be loaded. Shard quantities remain accurate; coin estimates are hidden.';
  $('plannerList').innerHTML=rows.length?rows.map(row=>{
-  const detail=ironman?'needed':row.unit!=null?row.quantity.toLocaleString()+' × '+formatCoins(row.unit)+' each':'needed · no live quote';
+  const detail=ironman?'needed':row.total!=null?row.quantity.toLocaleString()+' shards · full Instant Buy':'needed · insufficient sell orders for full Instant Buy';
   const primary=!ironman&&row.total!=null?formatCoins(row.total)+' coins':row.quantity.toLocaleString()+' shards';
   return '<div class="planner-item"><div class="planner-item-main"><img src="'+SHARD_ICON_BASE+encodeURIComponent(row.shard.id)+'.png" alt="" loading="lazy" onerror="this.onerror=null;this.src=&quot;./assets/shard-placeholder.svg&quot;"><span class="planner-item-name"><strong>'+esc(row.shard.attribute)+'</strong><small>'+esc(row.shard.rarity)+' · Lv '+getLevel(row.shard)+' → 10</small></span></div><span class="planner-item-cost"><strong>'+primary+'</strong><small>'+detail+'</small></span></div>';
  }).join(''):'<div class="planner-empty">Everything obtainable is maxed. Fusion-only attributes are excluded.</div>';
@@ -930,16 +930,34 @@ async function loadBazaar(){
    const productId=shard.bazaarId;
    const product=productId?data.products[productId]:null;
    if(!product)continue;
-   // Instant Buy means the cheapest active sell offer, not Hypixel's
-   // quick_status weighted average (which can be far from the top offer).
-   const bestSellOffer=Array.isArray(product.sell_summary)?product.sell_summary[0]:null;
-   const instantBuy=Number(bestSellOffer?.pricePerUnit);
-   next[shard.id]={instantBuy:Number.isFinite(instantBuy)&&instantBuy>0?instantBuy:null};
+   // Instant Buy consumes SELL offers. Keep the full sell-side order book:
+   // the cost depends on how many shards must be bought, not just the top offer.
+   const sellOffers=Array.isArray(product.sell_summary)?product.sell_summary
+    .map(offer=>({price:Number(offer?.pricePerUnit),amount:Number(offer?.amount)}))
+    .filter(offer=>Number.isFinite(offer.price)&&offer.price>0&&Number.isFinite(offer.amount)&&offer.amount>0)
+    .sort((a,b)=>a.price-b.price):[];
+   next[shard.id]={sellOffers};
   }
   prices=next;
  }catch(error){
   console.warn('SbShards: could not load Bazaar prices.',error);
  }
+}
+function instantBuyCost(shardId,quantity){
+ const offers=prices[shardId]?.sellOffers;
+ if(!Array.isArray(offers)||!offers.length||quantity<=0)return null;
+ let remaining=quantity,total=0;
+ for(const offer of offers){
+  const take=Math.min(remaining,offer.amount);
+  total+=take*offer.price;
+  remaining-=take;
+  if(remaining<=0)return total;
+ }
+ return null; // Not enough active sell orders to fill the whole Instant Buy.
+}
+function instantBuyAverage(shardId,quantity){
+ const total=instantBuyCost(shardId,quantity);
+ return total==null?null:total/quantity;
 }
 function updateSkin(){
  const name=$('ign').value.trim(),uuid=$('uuid').value.trim().replaceAll('-',''),img=$('playerAvatar');
