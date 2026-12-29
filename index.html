@@ -764,33 +764,57 @@ function isIronmanProfile(){
  const selected=skyblockProfiles.find(profile=>profile.profile_id===player.profileId);
  return String(selected?.game_mode||'').toLowerCase()==='ironman';
 }
+function formatCoins(value){
+ if(!Number.isFinite(value)||value<0)return '—';
+ return new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:2}).format(value);
+}
 function renderShoppingPlanner(){
  const ironman=isIronmanProfile();
- const rows=shards.filter(s=>hasLevel(s)&&getLevel(s)<10).map(s=>{
-  const quantity=remainingShards(s,getLevel(s)),unit=prices[s.id]?.ask;
-  return {shard:s,quantity,unit,total:unit!=null?unit*quantity:null};
+ const rows=shards.filter(s=>hasLevel(s)&&getLevel(s)<10).map(shard=>{
+  const quantity=remainingShards(shard,getLevel(shard));
+  const unit=prices[shard.id]?.ask;
+  return {shard,quantity,unit,total:unit!=null?unit*quantity:null};
  });
- const hasPrices=rows.some(row=>row.unit!=null);
+ const priced=rows.filter(row=>row.total!=null);
+ const unpriced=rows.length-priced.length;
+ const hasPrices=priced.length>0;
  const mode=$('plannerSort')?.value||'cost';
- rows.sort((a,b)=>mode==='name'?a.shard.attribute.localeCompare(b.shard.attribute):mode==='quantity'?b.quantity-a.quantity||a.shard.attribute.localeCompare(b.shard.attribute):hasPrices?(a.total==null?Infinity:a.total)-(b.total==null?Infinity:b.total)||a.shard.attribute.localeCompare(b.shard.attribute):b.quantity-a.quantity||a.shard.attribute.localeCompare(b.shard.attribute));
+ rows.sort((a,b)=>{
+  if(mode==='name')return a.shard.attribute.localeCompare(b.shard.attribute);
+  if(mode==='quantity')return b.quantity-a.quantity||a.shard.attribute.localeCompare(b.shard.attribute);
+  return hasPrices?(a.total==null?Infinity:a.total)-(b.total==null?Infinity:b.total)||a.shard.attribute.localeCompare(b.shard.attribute):b.quantity-a.quantity||a.shard.attribute.localeCompare(b.shard.attribute);
+ });
  $('plannerSort').disabled=ironman||!hasPrices;
  $('plannerSort').closest('.planner-sort')?.classList.toggle('hidden',ironman||!hasPrices);
- $('copyShoppingList').textContent='Copy list';
- const quantity=rows.reduce((sum,row)=>sum+row.quantity,0),priced=rows.filter(row=>row.total!=null),unpriced=rows.length-priced.length,knownCost=priced.reduce((sum,row)=>sum+row.total,0);
+ const totalQuantity=rows.reduce((sum,row)=>sum+row.quantity,0);
+ const pricedSubtotal=priced.reduce((sum,row)=>sum+row.total,0);
  $('plannerSummary').innerHTML=ironman
-  ?'<div><small>SHARDS NEEDED</small><strong>'+quantity.toLocaleString()+'</strong></div><div><small>ATTRIBUTES TO MAX</small><strong>'+rows.length.toLocaleString()+'</strong></div>'
-  :'<div><small>SHARDS NEEDED</small><strong>'+quantity.toLocaleString()+'</strong></div><div><small>ATTRIBUTES TO MAX</small><strong>'+rows.length.toLocaleString()+'</strong></div>';
+  ?'<div><small>SHARDS NEEDED</small><strong>'+totalQuantity.toLocaleString()+'</strong></div><div><small>ATTRIBUTES TO MAX</small><strong>'+rows.length.toLocaleString()+'</strong></div>'
+  :'<div><small>SHARDS NEEDED</small><strong>'+totalQuantity.toLocaleString()+'</strong></div><div><small>EST. PRICED SUBTOTAL</small><strong>'+(hasPrices?formatCoins(pricedSubtotal):'—')+'</strong></div><div><small>NO LIVE QUOTE</small><strong>'+unpriced.toLocaleString()+'</strong></div>';
  $('plannerNote').textContent=ironman
-  ?'Ironman profile detected. Bazaar and market costs are hidden.'
+  ?'Ironman profile detected. Bazaar prices and coin estimates are hidden.'
   :hasPrices
-   ?'Prices are estimates from available Bazaar offers and may change before purchase.'
-   :'Shard quantities are ready. Live Bazaar prices are not currently available for this catalogue, so no coin estimates are shown.';
- $('plannerList').innerHTML=rows.length?rows.map(row=>'<div class="planner-item"><div class="planner-item-main"><img src="'+SHARD_ICON_BASE+encodeURIComponent(row.shard.id)+'.png" alt="" loading="lazy" onerror="this.onerror=null;this.src=&quot;./assets/shard-placeholder.svg&quot;"><span class="planner-item-name"><strong>'+esc(row.shard.attribute)+'</strong><small>'+esc(row.shard.rarity)+' · Lv '+getLevel(row.shard)+' → 10</small></span></div><span class="planner-item-cost"><strong>'+row.quantity.toLocaleString()+' shards</strong><small>needed</small></span></div>').join(''):'<div class="planner-empty">Everything obtainable is maxed. Fusion-only attributes are excluded.</div>';
+   ?'Estimates use current Bazaar instant-buy prices. '+(unpriced?unpriced+' attributes have no active Bazaar quote. ':'All listed attributes have a live quote. ')+'Prices can change at any time.'
+   :'Live Bazaar quotes could not be loaded. Shard quantities remain accurate; coin estimates are hidden.';
+ $('plannerList').innerHTML=rows.length?rows.map(row=>{
+  const detail=ironman?'needed':row.unit!=null?row.quantity.toLocaleString()+' × '+formatCoins(row.unit)+' each':'needed · no live quote';
+  const primary=!ironman&&row.total!=null?formatCoins(row.total)+' coins':row.quantity.toLocaleString()+' shards';
+  return '<div class="planner-item"><div class="planner-item-main"><img src="'+SHARD_ICON_BASE+encodeURIComponent(row.shard.id)+'.png" alt="" loading="lazy" onerror="this.onerror=null;this.src=&quot;./assets/shard-placeholder.svg&quot;"><span class="planner-item-name"><strong>'+esc(row.shard.attribute)+'</strong><small>'+esc(row.shard.rarity)+' · Lv '+getLevel(row.shard)+' → 10</small></span></div><span class="planner-item-cost"><strong>'+primary+'</strong><small>'+detail+'</small></span></div>';
+ }).join(''):'<div class="planner-empty">Everything obtainable is maxed. Fusion-only attributes are excluded.</div>';
 }
 async function copyShoppingList(){
- const rows=shards.filter(s=>hasLevel(s)&&getLevel(s)<10).map(s=>({s,quantity:remainingShards(s,getLevel(s))})).sort((a,b)=>a.s.attribute.localeCompare(b.s.attribute));
- const text=rows.length?['SbShards missing shard shopping list','Attribute | Current level | Shards needed | Est. unit price',...rows.map(({s,quantity})=>s.attribute+' | '+getLevel(s)+'/10 | '+quantity+' | '+(prices[s.id]?.ask!=null?Math.round(prices[s.id].ask).toLocaleString()+' coins':'No quote'))].join('\n'):'All obtainable attributes are maxed.';
- const copied=await copyTextToClipboard(text);setStatus(copied?'Shopping list copied.':'Could not copy the shopping list in this browser.');
+ const ironman=isIronmanProfile();
+ const rows=shards.filter(shard=>hasLevel(shard)&&getLevel(shard)<10).map(shard=>({shard,quantity:remainingShards(shard,getLevel(shard))})).sort((a,b)=>a.shard.attribute.localeCompare(b.shard.attribute));
+ const header=ironman?'Attribute | Current level | Shards needed':'Attribute | Current level | Shards needed | Est. total cost';
+ const lines=rows.map(({shard,quantity})=>{
+  const base=shard.attribute+' | '+getLevel(shard)+'/10 | '+quantity;
+  if(ironman)return base;
+  const price=prices[shard.id]?.ask;
+  return base+' | '+(price!=null?Math.round(price*quantity).toLocaleString()+' coins':'No live quote');
+ });
+ const text=rows.length?['SbShards missing shard shopping list',...(ironman?[]:[header]),...lines].join('\\n'):'All obtainable attributes are maxed.';
+ const copied=await copyTextToClipboard(text);
+ setStatus(copied?'Shopping list copied.':'Could not copy the shopping list in this browser.');
 }
 function updateStats(){const tracked=shards.filter(hasLevel),maxed=tracked.filter(s=>getLevel(s)===10).length,missing=tracked.length-maxed,remaining=tracked.reduce((sum,s)=>sum+remainingShards(s,getLevel(s)),0),pct=tracked.length?Math.round(maxed/tracked.length*100):0;$('maxed').textContent=tracked.length?maxed:'—';$('missing').textContent=tracked.length?missing:'—';$('remaining').textContent=tracked.length?remaining.toLocaleString():'—';$('progress').textContent=tracked.length?pct+'%':'—';$('bar').style.width=tracked.length?pct+'%':'0%';$('progressText').textContent=tracked.length?tracked.length+' obtainable shards · '+maxed+' maxed':'No attribute levels loaded';$('headerMaxed').textContent=tracked.length?maxed:'—';$('headerMissing').textContent=tracked.length?missing:'—';$('headerRemaining').textContent=tracked.length?remaining.toLocaleString():'—';$('headerProgress').textContent=tracked.length?pct+'%':'—';const next=tracked.filter(s=>getLevel(s)<10).sort((a,b)=>remainingShards(a,getLevel(a))-remainingShards(b,getLevel(b)))[0];$('ovTitle').textContent=(player.ign||'SbShards')+' · Attribute progress';$('ovSummary').textContent=tracked.length?maxed+' maxed · '+missing+' tracked below X':'Profile data not loaded';$('ovNext').textContent=next?next.attribute:(tracked.length?'All tracked attributes maxed!':'Import profile data to show your next target');$('ovHow').textContent=next?(10-getLevel(next))+' levels to go · '+remainingShards(next,getLevel(next))+' shards remaining':'A username alone cannot reveal your Hypixel attribute levels.';$('ovBar').style.width=tracked.length?pct+'%':'0%'}
 function render(){
@@ -842,7 +866,26 @@ async function loadCatalogue(){
  }catch(e){if(e.name==='AbortError')throw Error('Catalogue request timed out after 12 seconds. Check your connection or try again.');throw e}
  finally{clearTimeout(timeout)}
 }
-async function loadBazaar(){try{const r=await fetch(BAZAAR);if(!r.ok)return;const j=await r.json();if(!j.success)return;for(const s of shards){const keys=['ATTRIBUTE_SHARD_'+s.id,'SHARD_'+s.id,s.id];const key=keys.find(k=>j.products?.[k]);if(key){const q=j.products[key].quick_status||{};prices[s.id]={ask:Number(q.sellPrice)||null,bid:Number(q.buyPrice)||null}}}}catch(e){}}
+async function loadBazaar(){
+ try{
+  const response=await fetch(BAZAAR,{cache:'no-store'});
+  if(!response.ok)throw Error('Bazaar request failed (HTTP '+response.status+').');
+  const data=await response.json();
+  if(!data.success||!data.products)throw Error('Bazaar response was incomplete.');
+  const next={};
+  for(const shard of shards){
+   const productId=shard.bazaarId;
+   const product=productId?data.products[productId]:null;
+   if(!product)continue;
+   const quick=product.quick_status||{};
+   const ask=Number(quick.sellPrice),bid=Number(quick.buyPrice);
+   next[shard.id]={ask:Number.isFinite(ask)&&ask>0?ask:null,bid:Number.isFinite(bid)&&bid>0?bid:null};
+  }
+  prices=next;
+ }catch(error){
+  console.warn('SbShards: could not load Bazaar prices.',error);
+ }
+}
 function updateSkin(){
  const name=$('ign').value.trim(),uuid=$('uuid').value.trim().replaceAll('-',''),img=$('playerAvatar');
  if(name.toLowerCase()==='ikalazar'){
