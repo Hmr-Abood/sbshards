@@ -864,7 +864,7 @@ async function copyShoppingList(){
   const base=shard.attribute+' | '+getLevel(shard)+'/10 | '+quantity;
   if(ironman)return base;
   const total=instantBuyCost(shard.id,quantity);
-  return base+' | '+(total!=null?Math.round(total).toLocaleString()+' coins':'Not enough sell offers to fill instantly');
+  return base+' | '+(total!=null?Math.round(total).toLocaleString()+' coins':'No active sell offer');
  });
  const text=rows.length?['SbShards missing shard shopping list',...(ironman?[]:[header]),...lines].join('\\n'):'All obtainable attributes are maxed.';
  const copied=await copyTextToClipboard(text);
@@ -879,7 +879,7 @@ function render(){
  let list=shards.filter(s=>(selectedCategory==='Fusion'?s.obtainable===false:selectedCategory==='All'||s.category===selectedCategory)&&(!q||(s.attribute+' '+s.id+' '+s.slug).toLowerCase().includes(q))&&(!rarity||s.rarity===rarity)&&(!src||s.category===src)&&(completion==='all'||(completion==='maxed'?hasLevel(s)&&getLevel(s)===10:completion==='low'||completion==='mid'||completion==='high'?hasLevel(s)&&inLevelBand(s):!hasLevel(s)||getLevel(s)<10))&&(!availability||(availability==='fusion'?s.obtainable===false:s.obtainable!==false))&&(!favoritesOnly||favorites.has(s.id)));
  const sort=$('sort').value,rarityOrder={Common:0,Uncommon:1,Rare:2,Epic:3,Legendary:4};
  list.sort((a,b)=>{
-  const la=getLevel(a),lb=getLevel(b),ra=remainingShards(a,la),rb=remainingShards(b,lb),pa=instantBuyAverage(a.id,ra),pb=instantBuyAverage(b.id,rb);
+  const la=getLevel(a),lb=getLevel(b),ra=remainingShards(a,la),rb=remainingShards(b,lb),pa=instantBuyAverage(a.id),pb=instantBuyAverage(b.id);
   if(sort==='name')return a.attribute.localeCompare(b.attribute);
   if(sort==='category')return a.category.localeCompare(b.category)||a.attribute.localeCompare(b.attribute);
   if(sort==='rarity')return (rarityOrder[a.rarity]??99)-(rarityOrder[b.rarity]??99)||a.attribute.localeCompare(b.attribute);
@@ -931,13 +931,13 @@ async function loadBazaar(){
    const productId=shard.bazaarId;
    const product=productId?data.products[productId]:null;
    if(!product)continue;
-   // Instant Buy consumes SELL offers. Keep the full sell-side order book:
-   // the cost depends on how many shards must be bought, not just the top offer.
-   const sellOffers=Array.isArray(product.sell_summary)?product.sell_summary
-    .map(offer=>({price:Number(offer?.pricePerUnit),amount:Number(offer?.amount)}))
-    .filter(offer=>Number.isFinite(offer.price)&&offer.price>0&&Number.isFinite(offer.amount)&&offer.amount>0)
-    .sort((a,b)=>a.price-b.price):[];
-   next[shard.id]={sellOffers};
+   // Instant Buy = the cheapest active SELL offer for this product.
+   // Ignore buy_summary and weighted-average quick_status values entirely.
+   const sellOffers=Array.isArray(product.sell_summary)?product.sell_summary:[];
+   const offerPrices=sellOffers.map(offer=>Number(offer?.pricePerUnit))
+    .filter(price=>Number.isFinite(price)&&price>0);
+   const instantBuy=offerPrices.length?Math.min(...offerPrices):null;
+   next[shard.id]={instantBuy};
   }
   prices=next;
  }catch(error){
@@ -945,20 +945,11 @@ async function loadBazaar(){
  }
 }
 function instantBuyCost(shardId,quantity){
- const offers=prices[shardId]?.sellOffers;
- if(!Array.isArray(offers)||!offers.length||quantity<=0)return null;
- let remaining=quantity,total=0;
- for(const offer of offers){
-  const take=Math.min(remaining,offer.amount);
-  total+=take*offer.price;
-  remaining-=take;
-  if(remaining<=0)return total;
- }
- return null; // Not enough active sell orders to fill the whole Instant Buy.
+ const unit=prices[shardId]?.instantBuy;
+ return unit!=null&&quantity>0?unit*quantity:null;
 }
-function instantBuyAverage(shardId,quantity){
- const total=instantBuyCost(shardId,quantity);
- return total==null?null:total/quantity;
+function instantBuyAverage(shardId){
+ return prices[shardId]?.instantBuy??null;
 }
 function updateSkin(){
  const name=$('ign').value.trim(),uuid=$('uuid').value.trim().replaceAll('-',''),img=$('playerAvatar');
