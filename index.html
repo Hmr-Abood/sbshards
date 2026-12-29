@@ -685,20 +685,22 @@ html{
  will-change:transform;
  transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;
 }
-.side-nav:hover,.side-nav:focus-within{
+.side-nav:hover,.side-nav:focus-within,.side-nav.open{
  transform:translate3d(0,0,0);
  box-shadow:inset 0 0 0 1px #718b5d,0 8px 28px #000a
 }
-.side-nav::after{
- content:"☰";position:absolute;right:0;top:0;bottom:0;width:46px;
- display:grid;place-items:center;
+.side-nav-toggle{
+ position:absolute;right:0;top:0;bottom:0;width:46px;padding:0;
+ display:grid;place-items:center;cursor:pointer;
  color:#e7f3dc;background:linear-gradient(160deg,#63894c,#344b2e);
  border:1px solid #a0c27f;border-right:0;border-radius:0 6px 6px 0;
  box-shadow:inset 1px 1px #ffffff30,inset -2px -2px #0004;
- font-size:21px;font-weight:900;text-shadow:1px 2px #0008;
- transition:background .25s ease;
+ font:900 21px ui-monospace,SFMono-Regular,Consolas,monospace;
+ text-shadow:1px 2px #0008;transition:background .25s ease,filter .2s ease;
 }
-.side-nav:hover::after,.side-nav:focus-within::after{content:"‹";font-size:27px}
+.side-nav-toggle:hover{filter:brightness(1.12)}
+.side-nav-toggle:focus-visible{outline:2px solid #c6efa7;outline-offset:-4px}
+.side-nav.open .side-nav-toggle{font-size:27px}
 .side-nav-label{padding:10px 12px 14px;color:#a9d88c;font-size:11px;letter-spacing:1.7px;border-bottom:1px solid #ffffff18;margin:0 0 8px}
 .side-nav a{display:flex;align-items:center;gap:12px;padding:13px 12px;color:#c5d0c0;font-size:12px;border:1px solid transparent;border-radius:4px;text-decoration:none;transition:background .16s ease,border-color .16s ease,color .16s ease}
 .side-nav a span{width:20px;text-align:center;color:#91bd72;font-size:17px}
@@ -707,7 +709,18 @@ html{
 @media(max-width:620px){
  .side-nav{width:238px;padding:18px 10px}
  .side-nav a{font-size:11px;padding:11px 10px}
- .side-nav::after{width:44px}
+ .side-nav-toggle{width:44px}
+}
+/* Touchscreens use tap-to-toggle instead of hover-to-open. */
+@media(hover:none),(pointer:coarse){
+ .side-nav:hover,.side-nav:focus-within{
+  transform:translate3d(calc(-100% + 48px),0,0);
+  box-shadow:inset 0 0 0 1px #465247,0 5px 22px #0009
+ }
+ .side-nav.open{
+  transform:translate3d(0,0,0);
+  box-shadow:inset 0 0 0 1px #718b5d,0 8px 28px #000a
+ }
 }
 @media(prefers-reduced-motion:reduce){.side-nav{transition:transform .22s ease-out,box-shadow .2s ease}}
 </style>
@@ -731,7 +744,8 @@ html{
 <body>
 <main class="wrap" id="main">
 <header class="top"><div class="refresh-timer" id="refreshTimer" title="Refreshes this player's Hypixel profile every five minutes"><span class="refresh-dot"></span><span class="refresh-label">AUTO REFRESH</span><strong id="refreshCountdown">--:--</strong></div><div class="brand"><div class="logo"><img src="./assets/sbshards-logo.svg" alt="SbShards logo" draggable="false"></div><div><strong>SbShards</strong><small>SkyBlock attribute tracker</small></div></div><div class="actions"><button class="btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><img id="themeIcon" src="https://mcheads.ru/heads/medium/front/tjzz.png" alt="Minecraft moon"></button><a class="btn coffee-link" href="https://ko-fi.com/q971_" target="_blank" rel="noopener noreferrer"><img src="https://mcheads.ru/heads/medium/front/emct.png" alt="" aria-hidden="true"> Buy Me a Coffee</a></div></header>
-<nav class="side-nav" aria-label="Page navigation">
+<nav class="side-nav" id="sideNav" aria-label="Page navigation">
+  <button class="side-nav-toggle" id="sideNavToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sideNav"><span aria-hidden="true">☰</span></button>
  <div class="side-nav-label">NAVIGATION</div>
  <a href="#home" class="active"><span>⌂</span>Home</a>
  <a href="#player"><span>♙</span>Player lookup</a>
@@ -1467,6 +1481,28 @@ document.addEventListener('keydown',e=>{
 });
 $('loadPlayer').addEventListener('click',()=>openTracker(false));
 $('skyblockProfile').addEventListener('change',()=>switchSkyBlockProfile($('skyblockProfile').value,false));
+
+// Touch-friendly navigation drawer: tap to open, tap outside or choose a link to close.
+const sideNav=$('sideNav');
+const sideNavToggle=$('sideNavToggle');
+const touchNavigation=window.matchMedia('(hover: none), (pointer: coarse)');
+function setSideNavOpen(open){
+ sideNav.classList.toggle('open',open);
+ sideNavToggle.setAttribute('aria-expanded',String(open));
+ sideNavToggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+ sideNavToggle.querySelector('span').textContent=open?'×':'☰';
+}
+sideNavToggle.addEventListener('click',()=>{
+ if(touchNavigation.matches)setSideNavOpen(!sideNav.classList.contains('open'));
+});
+document.addEventListener('click',event=>{
+ if(touchNavigation.matches&&sideNav.classList.contains('open')&&!sideNav.contains(event.target))setSideNavOpen(false);
+});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&sideNav.classList.contains('open')){setSideNavOpen(false);sideNavToggle.blur()}
+});
+sideNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setSideNavOpen(false)));
+if(touchNavigation.addEventListener)touchNavigation.addEventListener('change',event=>{if(!event.matches)setSideNavOpen(false)});
 
 // Keep the navigation highlight in sync with the section in view.
 const navLinks=[...document.querySelectorAll('.side-nav a[href^="#"]')];
