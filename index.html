@@ -207,6 +207,39 @@ html,body,body *,body *::before,body *::after{
 }
 @media(prefers-reduced-motion:reduce){.skeleton-line:after,.skeleton-square:after{animation:none}.shard{transition:none}}
 
+
+/* Streamlined collection controls */
+.collection-toolbar{margin:24px 0 14px;padding:12px;background:linear-gradient(180deg,#252d34,#1a2026);border:2px solid #080b0f;box-shadow:inset 0 0 0 1px #39424d,0 4px 0 #0008}
+.collection-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.collection-heading h2{margin:0;color:#edf4e7;font-size:15px;letter-spacing:.3px}
+.collection-heading .hint{display:block;margin:4px 0 0;font-size:10px}
+.collection-controls{display:grid;grid-template-columns:minmax(180px,1fr) auto auto auto;gap:8px;align-items:center}
+.collection-search{height:39px}
+.sort-control{display:flex;align-items:center;gap:7px;color:#a9b99f;font-size:10px;text-transform:uppercase;letter-spacing:.6px}
+.sort-control .field{width:190px;height:39px}
+.collection-menu{position:relative}
+.collection-menu>summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:0 12px;background:linear-gradient(#39424c,#252c34);border:2px solid #0a0d11;box-shadow:inset 1px 1px #ffffff18,0 2px #0006;color:#edf4e7;font-size:11px;cursor:pointer;white-space:nowrap}
+.collection-menu>summary::-webkit-details-marker{display:none}
+.collection-menu[open]>summary{border-color:#a6c77c;background:#30402e}
+.filter-count{min-width:17px;height:17px;display:inline-grid;place-items:center;padding:0 4px;background:#526c3e;color:#fff;border-radius:2px;font-size:9px}
+.collection-panel{position:absolute;z-index:30;right:0;top:calc(100% + 6px);width:min(340px,calc(100vw - 38px));padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#171e24;border:2px solid #080b0f;box-shadow:inset 0 0 0 1px #526050,0 10px 28px #000c}
+.collection-panel label,.bulk-tools label{display:grid;gap:5px;color:#a9b99f;font-size:9px;text-transform:uppercase;letter-spacing:.6px}
+.collection-panel .field{width:100%;padding:8px;font-size:10px}
+.collection-panel #clearFilters{grid-column:1/-1}
+.tools-panel{width:min(420px,calc(100vw - 38px));grid-template-columns:repeat(3,minmax(0,1fr))}
+.tools-panel>.btn{font-size:10px;padding:8px 6px}
+.bulk-tools{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:8px;padding-top:9px;border-top:1px solid #39424d}
+.bulk-tools .field{min-width:0}
+.favorite-filter{padding:7px 11px;font-size:10px}
+#favoritesToggle.active{border-color:#e3bd5f;background:linear-gradient(#786239,#4c3c22);color:#fff0b8}
+.shard .meta{line-height:1.45}
+.shard .how{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:0;margin:6px 0}
+.shardfoot a:last-child{display:none}
+.stats{gap:9px;margin:16px 0}
+.stat{padding:11px 12px}
+.stat strong{font-size:23px}
+@media(max-width:760px){.collection-controls{grid-template-columns:minmax(0,1fr) auto}.collection-search{grid-column:1/-1}.sort-control{grid-column:1/-1}.sort-control .field{flex:1;width:auto}.collection-menu{justify-self:stretch}.collection-menu>summary{width:100%}.collection-heading{margin-bottom:8px}.collection-panel{right:auto;left:0}.tools-panel{right:0;left:auto}}
+@media(max-width:420px){.collection-toolbar{padding:9px}.collection-controls{gap:6px}.collection-menu>summary{padding:0 8px}.collection-panel{grid-template-columns:1fr 1fr}.tools-panel{grid-template-columns:1fr 1fr}.bulk-tools{grid-template-columns:1fr 1fr}.bulk-tools label{grid-column:1/-1}.stats{gap:7px}.stat{padding:9px}.stat strong{font-size:20px}}
 </style></head>
 <body>
 <main class="wrap" id="main">
@@ -229,21 +262,21 @@ html,body,body *,body *::before,body *::after{
 <div class="stat"><label>Shards to max everything</label><strong id="remaining">—</strong><span class="hint">Based on current levels</span></div>
 <div class="stat"><label>Completion</label><strong id="progress">—</strong><span class="hint">Level X across all attributes</span></div>
 </section>
-<section class="toolbar"><div><h2>Attribute progression <span class="hint" id="count"></span></h2><div class="filters" style="margin-top:8px"><button class="btn" id="export">Export progress</button><button class="btn" id="import">Import JSON</button><button class="btn" id="copyProfileLink">Copy profile link</button><input id="file" type="file" accept=".json,application/json" hidden></div></div><div class="filters"><input class="field" id="search" placeholder="Search attributes…"><select class="field" id="rarity"><option value="">All rarities</option><option>Common</option><option>Uncommon</option><option>Rare</option><option>Epic</option><option>Legendary</option></select><select class="field" id="source"><option value="">All categories</option><option value="Forest">Forest</option><option value="Water">Water</option><option value="Combat">Combat</option><option value="Other">Other</option></select><select class="field" id="completion"><option value="missing">Not maxed first</option><option value="all">All attributes</option><option value="maxed">Maxed only</option></select><select class="field" id="sort"><option value="remaining">Most shards remaining</option><option value="least">Fewest shards remaining</option><option value="price">Lowest buy price</option><option value="highprice">Highest buy price</option><option value="name">Name A–Z</option></select></div></section>
-<section class="inventory-tools">
-  <div class="tool-group">
-    <strong>Quick actions</strong>
-    <select class="field" id="bulkLevel" aria-label="Level to apply to visible attributes">
-      <option value="" selected disabled>Choose level…</option>
-      <option value="0">Set level 0</option><option value="1">Set level 1</option><option value="2">Set level 2</option><option value="3">Set level 3</option><option value="4">Set level 4</option><option value="5">Set level 5</option><option value="6">Set level 6</option><option value="7">Set level 7</option><option value="8">Set level 8</option><option value="9">Set level 9</option><option value="10">Set level 10</option>
-    </select>
-    <button class="btn primary" id="applyVisible">Apply to visible</button>
-  </div>
-  <div class="tool-group">
-    <button class="btn" id="favoritesToggle" aria-pressed="false">☆ Favorites <span id="favCount">0</span></button>
-    <button class="btn" id="clearFilters">Clear filters</button>
-    <span class="hint">/ search · Esc clear · Ctrl+S export</span>
-  </div>
+<section class="collection-toolbar">
+ <div class="collection-heading"><div><h2>Shard collection</h2><span class="hint" id="count">325 attributes</span></div><button class="btn favorite-filter" id="favoritesToggle" aria-pressed="false">☆ Favorites <span id="favCount">0</span></button></div>
+ <div class="collection-controls"><input class="field collection-search" id="search" placeholder="Search shards or attributes…" aria-label="Search shards or attributes"><label class="sort-control"><span>Sort</span><select class="field" id="sort"><option value="remaining">Most shards remaining</option><option value="least">Closest to max</option><option value="price">Lowest buy price</option><option value="highprice">Highest buy price</option><option value="level">Lowest level first</option><option value="highlevel">Highest level first</option><option value="name">Name A–Z</option><option value="category">Category A–Z</option><option value="rarity">Rarity</option></select></label>
+  <details class="collection-menu" id="filterMenu"><summary>Filters <span class="filter-count" id="activeFilterCount">0</span></summary><div class="collection-panel">
+   <label>Rarity<select class="field" id="rarity"><option value="">All rarities</option><option>Common</option><option>Uncommon</option><option>Rare</option><option>Epic</option><option>Legendary</option></select></label>
+   <label>Category<select class="field" id="source"><option value="">All categories</option><option value="Forest">Forest</option><option value="Water">Water</option><option value="Combat">Combat</option><option value="Other">Other</option></select></label>
+   <label>Progress<select class="field" id="completion"><option value="missing">Not maxed</option><option value="all">All attributes</option><option value="maxed">Maxed only</option><option value="low">Level 0–3</option><option value="mid">Level 4–6</option><option value="high">Level 7–9</option></select></label>
+   <label>Availability<select class="field" id="availability"><option value="">All shards</option><option value="obtainable">Obtainable</option><option value="fusion">Fusion-only</option></select></label>
+   <button class="btn" id="clearFilters" type="button">Reset filters</button>
+  </div></details>
+  <details class="collection-menu"><summary>More tools</summary><div class="collection-panel tools-panel">
+   <button class="btn" id="export">Export progress</button><button class="btn" id="import">Import JSON</button><button class="btn" id="copyProfileLink">Copy profile link</button><input id="file" type="file" accept=".json,application/json" hidden>
+   <div class="bulk-tools"><label for="bulkLevel">Set visible attributes to</label><select class="field" id="bulkLevel" aria-label="Level to apply to visible attributes"><option value="" selected disabled>Choose level…</option><option value="0">Level 0</option><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option><option value="5">Level 5</option><option value="6">Level 6</option><option value="7">Level 7</option><option value="8">Level 8</option><option value="9">Level 9</option><option value="10">Level 10</option></select><button class="btn primary" id="applyVisible">Apply</button></div>
+  </div></details>
+ </div>
 </section>
 <section class="grid" id="grid" aria-live="polite" aria-busy="true"><div class="skeleton-card"><div class="skeleton-top"><div class="skeleton-square"></div><div style="flex:1"><div class="skeleton-line wide"></div><div class="skeleton-line short"></div></div></div><div class="skeleton-line medium"></div><div class="skeleton-line wide"></div><div class="skeleton-line short"></div></div><div class="skeleton-card"><div class="skeleton-top"><div class="skeleton-square"></div><div style="flex:1"><div class="skeleton-line wide"></div><div class="skeleton-line short"></div></div></div><div class="skeleton-line medium"></div><div class="skeleton-line wide"></div><div class="skeleton-line short"></div></div><div class="skeleton-card"><div class="skeleton-top"><div class="skeleton-square"></div><div style="flex:1"><div class="skeleton-line wide"></div><div class="skeleton-line short"></div></div></div><div class="skeleton-line medium"></div><div class="skeleton-line wide"></div><div class="skeleton-line short"></div></div></section>
 <p class="foot">Catalogue data: SkyShards (MIT) and community wiki. Level costs follow the Hypixel SkyBlock Attributes wiki. Shard prices are best-effort and are hidden on Ironman. Not affiliated with Hypixel.</p>
@@ -335,7 +368,7 @@ function switchSkyBlockProfile(profileId,initial=false){
 
 function toggleFavorite(id){if(favorites.has(id))favorites.delete(id);else favorites.add(id);save();render();setStatus((favorites.has(id)?'Added ':'Removed ')+id+(favorites.has(id)?' to ':' from ')+'favorites.')}
 function applyVisibleLevel(){const chosen=$('bulkLevel').value;if(chosen==='')return setStatus('Choose a target level first.');const visible=[...$('grid').querySelectorAll('[data-shard-id]')].map(el=>el.dataset.shardId);if(!visible.length)return setStatus('No visible attributes to update.');const value=Number(chosen);if(!confirm('Set '+visible.length+' visible attributes to level '+value+'? This will overwrite their current levels for '+(player.ign||'this local profile')+'.'))return;for(const id of visible)levels[id]=value;profileLoaded=true;save();render();$('bulkLevel').value='';setStatus('Updated '+visible.length+' visible attributes to level '+value+'. Progress saved locally.')}
-function clearFilters(){$('search').value='';$('rarity').value='';$('source').value='';$('completion').value='missing';$('sort').value='remaining';favoritesOnly=false;render();$('favoritesToggle').classList.remove('active');$('favoritesToggle').setAttribute('aria-pressed','false');setStatus('Filters cleared.')}
+function clearFilters(){$('search').value='';$('rarity').value='';$('source').value='';$('completion').value='missing';$('availability').value='';$('sort').value='remaining';favoritesOnly=false;render();$('filterMenu').open=false;$('favoritesToggle').classList.remove('active');$('favoritesToggle').setAttribute('aria-pressed','false');setStatus('Filters cleared.')}
 
 const HYPIXEL_RANK_COLORS={
  BLACK:'#000000',DARK_BLUE:'#0000AA',DARK_GREEN:'#00AA00',DARK_AQUA:'#00AAAA',
@@ -460,20 +493,34 @@ function scheduleUsernameAutoLookup(){
 function setStatus(message,state){const el=$('status');const text=String(message||'');const kind=state||(/failed|error|unavailable|invalid|could not|no skyblock|not found|must be|unresolved/i.test(text)?'error':(/refreshing|loading|resolving|checking/i.test(text)?'loading':(/copied|updated|saved|imported|added|removed|tracking /i.test(text)?'success':'info')));el.dataset.state=kind;el.setAttribute('role',kind==='error'?'alert':'status');el.textContent=text;}
 function updateStats(){const tracked=shards.filter(hasLevel),maxed=tracked.filter(s=>getLevel(s)===10).length,missing=tracked.length-maxed,remaining=tracked.reduce((sum,s)=>sum+remainingShards(s,getLevel(s)),0),pct=tracked.length?Math.round(maxed/tracked.length*100):0;$('maxed').textContent=tracked.length?maxed:'—';$('missing').textContent=tracked.length?missing:'—';$('remaining').textContent=tracked.length?remaining.toLocaleString():'—';$('progress').textContent=tracked.length?pct+'%':'—';$('bar').style.width=tracked.length?pct+'%':'0%';$('progressText').textContent=tracked.length?tracked.length+' obtainable shards · '+maxed+' maxed':'No attribute levels loaded';const next=tracked.filter(s=>getLevel(s)<10).sort((a,b)=>remainingShards(a,getLevel(a))-remainingShards(b,getLevel(b)))[0];$('ovTitle').textContent=(player.ign||'SbShards')+' · Attribute progress';$('ovSummary').textContent=tracked.length?maxed+' maxed · '+missing+' tracked below X':'Profile data not loaded';$('ovNext').textContent=next?next.attribute:(tracked.length?'All tracked attributes maxed!':'Import profile data to show your next target');$('ovHow').textContent=next?(10-getLevel(next))+' levels to go · '+remainingShards(next,getLevel(next))+' shards remaining':'A username alone cannot reveal your Hypixel attribute levels.';$('ovBar').style.width=tracked.length?pct+'%':'0%'}
 function render(){
- const q=$('search').value.toLowerCase(),rarity=$('rarity').value,src=$('source').value,completion=$('completion').value;
- let list=shards.filter(s=>(!q||(s.attribute+' '+s.id+' '+s.slug).toLowerCase().includes(q))&&(!rarity||s.rarity===rarity)&&(!src||s.category===src)&&(completion==='all'||(completion==='maxed'?hasLevel(s)&&getLevel(s)===10:!hasLevel(s)||getLevel(s)<10))&&(!favoritesOnly||favorites.has(s.id)));
- const sort=$('sort').value;
- list.sort((a,b)=>sort==='name'?a.attribute.localeCompare(b.attribute):sort==='least'?remainingShards(a,getLevel(a))-remainingShards(b,getLevel(b)):sort==='price'?((prices[a.id]?.ask??Infinity)-(prices[b.id]?.ask??Infinity)):sort==='highprice'?((prices[b.id]?.ask??-1)-(prices[a.id]?.ask??-1)):remainingShards(b,getLevel(b))-remainingShards(a,getLevel(a)));
- $('count').textContent='· '+list.length+' shown of '+shards.length;
+ const q=$('search').value.trim().toLowerCase(),rarity=$('rarity').value,src=$('source').value,completion=$('completion').value,availability=$('availability').value;
+ const inLevelBand=s=>{const level=getLevel(s);return completion==='low'?level>=0&&level<=3:completion==='mid'?level>=4&&level<=6:completion==='high'?level>=7&&level<10:false};
+ let list=shards.filter(s=>(!q||(s.attribute+' '+s.id+' '+s.slug).toLowerCase().includes(q))&&(!rarity||s.rarity===rarity)&&(!src||s.category===src)&&(completion==='all'||(completion==='maxed'?hasLevel(s)&&getLevel(s)===10:completion==='low'||completion==='mid'||completion==='high'?hasLevel(s)&&inLevelBand(s):!hasLevel(s)||getLevel(s)<10))&&(!availability||(availability==='fusion'?s.obtainable===false:s.obtainable!==false))&&(!favoritesOnly||favorites.has(s.id)));
+ const sort=$('sort').value,rarityOrder={Common:0,Uncommon:1,Rare:2,Epic:3,Legendary:4};
+ list.sort((a,b)=>{
+  const la=getLevel(a),lb=getLevel(b),ra=remainingShards(a,la),rb=remainingShards(b,lb),pa=prices[a.id]?.ask,pb=prices[b.id]?.ask;
+  if(sort==='name')return a.attribute.localeCompare(b.attribute);
+  if(sort==='category')return a.category.localeCompare(b.category)||a.attribute.localeCompare(b.attribute);
+  if(sort==='rarity')return (rarityOrder[a.rarity]??99)-(rarityOrder[b.rarity]??99)||a.attribute.localeCompare(b.attribute);
+  if(sort==='least')return ra-rb||a.attribute.localeCompare(b.attribute);
+  if(sort==='price')return (pa==null?Infinity:pa)-(pb==null?Infinity:pb)||a.attribute.localeCompare(b.attribute);
+  if(sort==='highprice')return (pb==null?-1:pb)-(pa==null?-1:pa)||a.attribute.localeCompare(b.attribute);
+  if(sort==='level')return la-lb||a.attribute.localeCompare(b.attribute);
+  if(sort==='highlevel')return lb-la||a.attribute.localeCompare(b.attribute);
+  return rb-ra||a.attribute.localeCompare(b.attribute);
+ });
+ $('count').textContent=list.length+' shown · '+shards.length+' total';
  $('favCount').textContent=String(favorites.size);
  $('favoritesToggle').classList.toggle('active',favoritesOnly);
  $('favoritesToggle').setAttribute('aria-pressed',String(favoritesOnly));
+ const activeFilters=[rarity,src,completion!=='missing'?completion:'',availability].filter(Boolean).length+(favoritesOnly?1:0);
+ $('activeFilterCount').textContent=String(activeFilters);
  $('grid').innerHTML=list.length?list.map(s=>{
   const level=getLevel(s),left=remainingShards(s,level),pct=level*10,how=(s.howToHunt||[]).join(' '),fav=favorites.has(s.id),fusionOnly=s.obtainable===false;
-  return '<article class="shard rarity-'+esc(s.rarity.toLowerCase())+'" data-shard-id="'+esc(s.id)+'"><a class="shardimg-link" href="./guide.html?id='+encodeURIComponent(s.id)+'" title="Open '+esc(s.attribute)+' hunting guide"><img class="shardimg" src="'+SHARD_ICON_BASE+encodeURIComponent(s.id)+'.png" alt="'+esc(s.attribute)+' shard icon" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;./assets/shard-placeholder.svg&quot;;this.classList.add(&quot;image-fallback&quot;)"></a><div class="shardbody"><div class="shardhead"><a class="shardname shardname-link" href="./guide.html?id='+encodeURIComponent(s.id)+'" title="Open hunting guide for '+esc(s.attribute)+'">'+esc(s.attribute)+'</a><button class="favorite-btn '+(fav?'active':'')+'" data-favorite="'+esc(s.id)+'" aria-label="'+(fav?'Remove':'Add')+' '+esc(s.attribute)+' '+(fav?'from':'to')+' favorites" title="'+(fav?'Remove favorite':'Add favorite')+'">'+(fav?'★':'☆')+'</button><span class="rarity">'+esc(s.rarity)+'</span></div><div class="meta">'+esc(s.id)+' · '+(fusionOnly?'<b>FUSION ONLY</b> · ':'')+esc(s.category)+' · '+esc(s.description)+'</div><div class="how">'+esc(how)+'</div><div class="levelrow"><span class="'+(level===10?'complete':'incomplete')+'">'+(level===10?'MAXED':'NOT MAXED')+' · '+level+'/10'+'</span><div class="level-controls"><button class="step-btn" data-step="-1" data-id="'+esc(s.id)+'" aria-label="Decrease level" '+(level<=0?'disabled':'')+'>−</button><select class="field levelselect" data-level="'+esc(s.id)+'" aria-label="Set level for '+esc(s.attribute)+'">'+Array.from({length:11},(_,n)=>'<option value="'+n+'" '+(n===level?'selected':'')+'>Lv '+n+'</option>').join('')+'</select><button class="step-btn" data-step="1" data-id="'+esc(s.id)+'" aria-label="Increase level" '+(level>=10?'disabled':'')+'>+</button></div></div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="shardfoot"><span class="meta">'+(level===10?'Fully maxed':left+' shards to max')+'</span><a class="guide-link" href="./guide.html?id='+encodeURIComponent(s.id)+'">Hunt guide →</a><a href="https://hypixelskyblock.minecraft.wiki/w/Attributes" target="_blank" rel="noopener">Wiki ↗</a></div></div></article>'
- }).join(''):'<div class="empty-state"><span class="empty-icon">'+(favoritesOnly?'☆':'⌕')+'</span><strong>'+(favoritesOnly&&!favorites.size?'Your favorites list is empty':'No matching attributes')+'</strong><p>'+(favoritesOnly&&!favorites.size?'Tap the star on any shard card to save it here for quick access.':'Try a different search or remove one or more filters to see more results.')+'</p><button class="btn" type="button" data-empty-reset>'+(favoritesOnly&&!favorites.size?'Show all attributes':'Clear filters')+'</button></div>';
+  return '<article class="shard rarity-'+esc(s.rarity.toLowerCase())+'" data-shard-id="'+esc(s.id)+'"><a class="shardimg-link" href="./guide.html?id='+encodeURIComponent(s.id)+'" title="Open '+esc(s.attribute)+' hunting guide"><img class="shardimg" src="'+SHARD_ICON_BASE+encodeURIComponent(s.id)+'.png" alt="'+esc(s.attribute)+' shard icon" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;./assets/shard-placeholder.svg&quot;;this.classList.add(&quot;image-fallback&quot;)"></a><div class="shardbody"><div class="shardhead"><a class="shardname shardname-link" href="./guide.html?id='+encodeURIComponent(s.id)+'" title="Open hunting guide for '+esc(s.attribute)+'">'+esc(s.attribute)+'</a><button class="favorite-btn '+(fav?'active':'')+'" data-favorite="'+esc(s.id)+'" aria-label="'+(fav?'Remove':'Add')+' '+esc(s.attribute)+' '+(fav?'from':'to')+' favorites" title="'+(fav?'Remove favorite':'Add favorite')+'">'+(fav?'★':'☆')+'</button><span class="rarity">'+esc(s.rarity)+'</span></div><div class="meta">'+esc(s.id)+' · '+(fusionOnly?'<b>FUSION ONLY</b> · ':'')+esc(s.category)+'</div><div class="how" title="'+esc(s.description+' '+how)+'">'+esc(how)+'</div><div class="levelrow"><span class="'+(level===10?'complete':'incomplete')+'">'+(level===10?'MAXED':'NOT MAXED')+' · '+level+'/10'+'</span><div class="level-controls"><button class="step-btn" data-step="-1" data-id="'+esc(s.id)+'" aria-label="Decrease level" '+(level<=0?'disabled':'')+'>−</button><select class="field levelselect" data-level="'+esc(s.id)+'" aria-label="Set level for '+esc(s.attribute)+'">'+Array.from({length:11},(_,n)=>'<option value="'+n+'" '+(n===level?'selected':'')+'>Lv '+n+'</option>').join('')+'</select><button class="step-btn" data-step="1" data-id="'+esc(s.id)+'" aria-label="Increase level" '+(level>=10?'disabled':'')+'>+</button></div></div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="shardfoot"><span class="meta">'+(level===10?'Fully maxed':left+' shards to max')+'</span><a class="guide-link" href="./guide.html?id='+encodeURIComponent(s.id)+'">Hunt guide →</a><a href="https://hypixelskyblock.minecraft.wiki/w/Attributes" target="_blank" rel="noopener">Wiki ↗</a></div></div></article>'
+ }).join(''):'<div class="empty-state"><span class="empty-icon">'+(favoritesOnly?'☆':'⌕')+'</span><strong>'+(favoritesOnly&&!favorites.size?'Your favorites list is empty':'No matching attributes')+'</strong><p>'+(favoritesOnly&&!favorites.size?'Tap the star on any shard card to save it here for quick access.':'Try a different search or remove one or more filters to see more results.')+'</p><button class="btn" type="button" data-empty-reset>Clear filters</button></div>';
  $('grid').setAttribute('aria-busy','false');
- $('grid').querySelector('[data-empty-reset]')?.addEventListener('click',()=>{if(favoritesOnly){favoritesOnly=false;$('favoritesToggle').classList.remove('active');$('favoritesToggle').setAttribute('aria-pressed','false')}clearFilters()});
+ $('grid').querySelector('[data-empty-reset]')?.addEventListener('click',()=>{favoritesOnly=false;clearFilters()});
  $('grid').querySelectorAll('[data-level]').forEach(el=>el.addEventListener('change',()=>{if(el.value==='')return;levels[el.dataset.level]=Number(el.value);profileLoaded=true;save();render();setStatus('Level updated and saved.')}));
  $('grid').querySelectorAll('[data-step]').forEach(el=>el.addEventListener('click',()=>{const id=el.dataset.id,current=getLevel({id});levels[id]=Math.max(0,Math.min(10,current+Number(el.dataset.step)));profileLoaded=true;save();render();setStatus('Level updated and saved.')}));
  $('grid').querySelectorAll('[data-favorite]').forEach(el=>el.addEventListener('click',()=>toggleFavorite(el.dataset.favorite)));
@@ -742,7 +789,7 @@ updateRefreshClock();$('ign').addEventListener('focus',()=>{clearTimeout(recentH
  $('recentProfiles').addEventListener('mousedown',e=>{if(e.target.closest('[data-recent]'))e.preventDefault()});
  document.addEventListener('click',e=>{if(!e.target.closest('.player-input')&&!e.target.closest('#recentProfiles')){$('recentProfiles').classList.add('hidden');hidePlayerSuggestions()}});
 $('uuid').addEventListener('input',()=>{clearTimeout(skinTimer);skinTimer=setTimeout(updateSkin,250)});$('uuid').addEventListener('keydown',e=>{if(e.key==='Enter')openTracker()});
-['search','rarity','source','completion','sort'].forEach(id=>$(id).addEventListener('input',render));
+['search','rarity','source','completion','availability','sort'].forEach(id=>$(id).addEventListener('input',render));
 $('themeToggle').addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;localStorage.setItem('shardly-theme',t)});document.documentElement.dataset.theme=localStorage.getItem('shardly-theme')||'dark';
 $('overlayToggle').addEventListener('click',()=>$('overlay').classList.toggle('hidden'));$('hideOverlay').addEventListener('click',()=>$('overlay').classList.add('hidden'));$('copyOverlay').addEventListener('click',async()=>{const copied=await copyTextToClipboard(location.href.split('?')[0]+'?overlay=1');$('copyOverlay').textContent=copied?'Copied OBS URL':'Copy unavailable';});
 $('export').addEventListener('click',()=>{const payload={version:3,ign:player.ign,uuid:player.uuid,profileId:player.profileId,levels,favorites:[...favorites]};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sbshards-progress.json';a.click();URL.revokeObjectURL(a.href)});
