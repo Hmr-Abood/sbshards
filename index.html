@@ -1522,6 +1522,73 @@ async function copyTextToClipboard(value){
   }
  }
 }
+function encodeShareProgressState(){
+ const ids=shards.map(shard=>shard.id);
+ const indexById=new Map(ids.map((id,index)=>[id,index]));
+ const levelCodes='0123456789a';
+ const levelData=ids.map(id=>{
+  if(!Object.prototype.hasOwnProperty.call(levels,id))return '-';
+  const value=Math.max(0,Math.min(10,Math.floor(Number(levels[id])||0)));
+  return levelCodes[value]||'0';
+ }).join('');
+ const stackData=Object.entries(shardStacks).map(([id,value])=>{
+  const index=indexById.get(id),shard=shards[index];
+  if(index===undefined||!shard)return '';
+  const count=Number(value);
+  if(!Number.isFinite(count))return '';
+  return index.toString(36)+':'+Math.max(0,Math.min(maxShards(shard),Math.floor(count))).toString(36);
+ }).filter(Boolean).join('.');
+ const favoriteData=[...favorites].map(id=>indexById.get(id)).filter(index=>index!==undefined).map(index=>index.toString(36)).join('.');
+ const payload={v:1,i:ids,l:levelData,s:stackData,f:favoriteData};
+ const bytes=new TextEncoder().encode(JSON.stringify(payload));
+ let binary='';
+ for(let offset=0;offset<bytes.length;offset+=0x8000){
+  binary+=String.fromCharCode(...bytes.subarray(offset,offset+0x8000));
+ }
+ return btoa(binary).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');
+}
+function decodeShareProgressState(encoded){
+ const value=String(encoded||'');
+ if(!value||value.length>50000)throw Error('The shared progress data is missing or too large.');
+ const base64=value.replace(/-/g,'+').replace(/_/g,'/');
+ const padded=base64+'='.repeat((4-base64.length%4)%4);
+ const binary=atob(padded),bytes=new Uint8Array(binary.length);
+ for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+ const payload=JSON.parse(new TextDecoder().decode(bytes));
+ if(!payload||payload.v!==1||!Array.isArray(payload.i)||typeof payload.l!=='string'||payload.i.length>1000||payload.l.length>payload.i.length){
+  throw Error('This shared progress link has an unsupported format.');
+ }
+ const shardById=new Map(shards.map(shard=>[shard.id,shard]));
+ const restoredLevels={},restoredStacks={},restoredFavorites=[];
+ for(let index=0;index<payload.i.length;index++){
+  const id=payload.i[index];
+  if(typeof id!=='string'||!shardById.has(id))continue;
+  const code=payload.l[index];
+  if(code==='-')continue;
+  const level=code==='a'?10:(/^[0-9]$/.test(code||'')?Number(code):null);
+  if(level!==null)restoredLevels[id]=level;
+ }
+ if(typeof payload.s==='string'&&payload.s){
+  for(const pair of payload.s.split('.')){
+   const parts=pair.split(':');
+   if(parts.length!==2)continue;
+   const index=parseInt(parts[0],36),count=parseInt(parts[1],36);
+   if(!Number.isSafeInteger(index)||index<0||index>=payload.i.length||!Number.isSafeInteger(count)||count<0)continue;
+   const id=payload.i[index],shard=shardById.get(id);
+   if(!shard)continue;
+   restoredStacks[id]=Math.min(maxShards(shard),count);
+  }
+ }
+ if(typeof payload.f==='string'&&payload.f){
+  for(const token of payload.f.split('.')){
+   const index=parseInt(token,36);
+   if(!Number.isSafeInteger(index)||index<0||index>=payload.i.length)continue;
+   const id=payload.i[index];
+   if(shardById.has(id)&&!restoredFavorites.includes(id))restoredFavorites.push(id);
+  }
+ }
+ return {levels:restoredLevels,shardStacks:restoredStacks,favorites:restoredFavorites};
+}
 async function copyProfileLink(){
  if(!player.uuid){setStatus('Open a player tracker first.');return}
  const url=new URL(location.href);
@@ -1530,6 +1597,12 @@ async function copyProfileLink(){
  url.searchParams.set('ign',player.ign||'');
  url.searchParams.set('uuid',String(player.uuid).replaceAll('-',''));
  if(player.profileId)url.searchParams.set('profile',player.profileId);
+ try{
+  url.searchParams.set('state',encodeShareProgressState());
+ }catch(error){
+  setStatus('Could not prepare the shared progress link: '+error.message,'error');
+  return;
+ }
  const shareUrl=url.toString();
  const copied=await copyTextToClipboard(shareUrl);
  if(copied){setStatus('Shareable profile link copied.');showCopyToast();return}
@@ -1644,5 +1717,5 @@ $('uuid').addEventListener('input',()=>{clearTimeout(skinTimer);skinTimer=setTim
 ['search','rarity','source','completion','availability','sort'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='source'&&$('source').value){selectedCategory=$('source').value;$('availability').value=''}else if(id==='availability'&&$('availability').value==='fusion'){selectedCategory='Fusion';$('source').value=''}else if((id==='source'||id==='availability')&&!$('source').value&&!$('availability').value){selectedCategory='All'}render()}));
 $('export').addEventListener('click',()=>{const payload={version:4,ign:player.ign,uuid:player.uuid,profileId:player.profileId,levels,shardStacks,favorites:[...favorites]};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sbshards-progress.json';a.click();URL.revokeObjectURL(a.href)});
 $('import').addEventListener('click',()=>$('file').click());$('file').addEventListener('change',async e=>{try{const file=e.target.files?.[0];if(!file)return;const data=JSON.parse(await file.text());importJsonObject(data)}catch(err){setStatus('Import failed: '+err.message)}finally{e.target.value=''}});
-(async()=>{try{setStatus('Loading 325 attribute entries…');await loadCatalogue();try{const saved=JSON.parse(localStorage.getItem('shardly-active')||'null');if(saved){player=saved;levels=saved.levels||{};shardStacks=saved.shardStacks||{};favorites=new Set(Array.isArray(saved.favorites)?saved.favorites:[]);loadFavoritesForPlayer();profileLoaded=Object.keys(levels).length>0;$('ign').value=player.ign||'';$('uuid').value=player.uuid||'';updateSkin()}}catch(e){}setStatus('Loaded '+shards.length+' attributes. Open a tracker or import your profile JSON.');render();renderRecentProfiles();loadBazaar().then(render);const params=new URLSearchParams(location.search);const sharedUuid=params.get('uuid'),sharedIgn=params.get('ign'),sharedProfile=params.get('profile');if(sharedUuid||sharedIgn){$('uuid').value=sharedUuid||'';$('ign').value=sharedIgn||'';if(sharedUuid&&sharedProfile)try{localStorage.setItem('shardly-profile-choice:'+sharedUuid,sharedProfile)}catch(e){}openTracker(false)}}catch(e){setStatus('The attribute catalogue could not load: '+String(e?.message||'Unknown loading error'),'error');$('grid').setAttribute('aria-busy','false');$('grid').innerHTML='<div class="empty-state"><span class="empty-icon">⚠</span><strong>Catalogue unavailable</strong><p>We could not load the shard list. Your saved progress has not been deleted.</p><button class="btn primary" type="button" data-retry-catalogue>Try again</button></div>';$('grid').querySelector('[data-retry-catalogue]')?.addEventListener('click',()=>location.reload())}})();
+(async()=>{try{setStatus('Loading 325 attribute entries…');await loadCatalogue();try{const saved=JSON.parse(localStorage.getItem('shardly-active')||'null');if(saved){player=saved;levels=saved.levels||{};shardStacks=saved.shardStacks||{};favorites=new Set(Array.isArray(saved.favorites)?saved.favorites:[]);loadFavoritesForPlayer();profileLoaded=Object.keys(levels).length>0;$('ign').value=player.ign||'';$('uuid').value=player.uuid||'';updateSkin()}}catch(e){}setStatus('Loaded '+shards.length+' attributes. Open a tracker or import your profile JSON.');render();renderRecentProfiles();loadBazaar().then(render);const params=new URLSearchParams(location.search);const sharedUuid=params.get('uuid'),sharedIgn=params.get('ign'),sharedProfile=params.get('profile'),sharedState=params.get('state');if(sharedUuid||sharedIgn){$('uuid').value=sharedUuid||'';$('ign').value=sharedIgn||'';if(sharedUuid){player={...player,uuid:sharedUuid.replaceAll('-',''),ign:sharedIgn||player.ign,profileId:sharedProfile||player.profileId||''};if(sharedProfile)try{localStorage.setItem('shardly-profile-choice:'+sharedUuid,sharedProfile)}catch(e){}}await openTracker();if(sharedState){try{const restored=decodeShareProgressState(sharedState);importJsonObject({...restored,ign:sharedIgn||player.ign,uuid:sharedUuid||player.uuid,profileId:sharedProfile||player.profileId});setStatus('Shared tracker progress and favorites loaded.','success')}catch(error){setStatus('The shared progress could not be loaded: '+error.message,'error')}}}}catch(e){setStatus('The attribute catalogue could not load: '+String(e?.message||'Unknown loading error'),'error');$('grid').setAttribute('aria-busy','false');$('grid').innerHTML='<div class="empty-state"><span class="empty-icon">⚠</span><strong>Catalogue unavailable</strong><p>We could not load the shard list. Your saved progress has not been deleted.</p><button class="btn primary" type="button" data-retry-catalogue>Try again</button></div>';$('grid').querySelector('[data-retry-catalogue]')?.addEventListener('click',()=>location.reload())}})();
 </script></body></html>
