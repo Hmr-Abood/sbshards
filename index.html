@@ -84,6 +84,7 @@ body{position:relative;isolation:isolate;background-color:#0b100d}
 body::before{content:"";position:fixed;inset:-9px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(8,13,10,.70),rgba(8,12,10,.86)),url("./assets/galatea-background.svg") center 24%/cover no-repeat;filter:blur(4px) saturate(.72);transform:scale(1.025)}
 .player-identity{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px;min-height:22px}
 .player-username{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;font-weight:900;letter-spacing:.2px;text-shadow:2px 2px #000b}
+ .player-crown{display:inline-block;color:#ffd54a;font-size:17px;line-height:1;margin-right:6px;vertical-align:1px;text-shadow:1px 1px #704b12,0 0 5px #ffd54a66}
 .rank-tag{display:inline-flex;align-items:center;gap:0;padding:2px 6px;background:#090d11c9;border:1px solid #65705d;border-radius:3px;box-shadow:inset 1px 1px #ffffff1a,0 2px #0008;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10px;font-weight:900;letter-spacing:.6px;text-shadow:1px 1px #000}
 .rank-bracket{color:#e9eee2;opacity:.9}
 .rank-unavailable{color:#a4a99d;border-color:#555b50}
@@ -842,7 +843,8 @@ function renderPlayerIdentity(p,unavailable=false){
  const displayName=p?.displayname||player.ign||'Unknown player';
  const rank=unavailable?{main:'RANK UNAVAILABLE',plus:'',nameColor:'#FFFFFF',mainColor:'#AAAAAA',plusColor:''}:resolveHypixelRank(p);
  const tag='<span class="rank-bracket">[</span><span style="color:'+rank.mainColor+'">'+esc(rank.main)+'</span>'+(rank.plus?'<span style="color:'+rank.plusColor+'">'+esc(rank.plus)+'</span>':'')+'<span class="rank-bracket">]</span>';
- el.innerHTML='<span class="player-username" style="color:'+rank.nameColor+'">'+esc(displayName)+'</span><span class="rank-tag'+(unavailable?' rank-unavailable':'')+'">'+tag+'</span>';
+ const crown=displayName.trim().toLowerCase()==='q971'?'<span class="player-crown" title="Crowned player" aria-label="Crown">♛</span>':'';
+ el.innerHTML=crown+'<span class="player-username" style="color:'+rank.nameColor+'">'+esc(displayName)+'</span><span class="rank-tag'+(unavailable?' rank-unavailable':'')+'">'+tag+'</span>';
  el.classList.remove('hidden');
 }
 async function loadPlayerRank(uuid){
