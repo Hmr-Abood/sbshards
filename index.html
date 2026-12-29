@@ -926,7 +926,7 @@ function render(){
  $('grid').setAttribute('aria-busy','false');
  $('grid').querySelector('[data-empty-reset]')?.addEventListener('click',()=>{favoritesOnly=false;clearFilters()});
  $('grid').querySelectorAll('[data-level]').forEach(el=>el.addEventListener('change',()=>{if(el.value==='')return;levels[el.dataset.level]=Number(el.value);delete shardStacks[el.dataset.level];profileLoaded=true;save();render();setStatus('Level updated and saved.')}));
- $('grid').querySelectorAll('[data-step]').forEach(el=>el.addEventListener('click',()=>{const id=el.dataset.id,current=getLevel({id});levels[id]=Math.max(0,Math.min(10,current+Number(el.dataset.step)));delete shardStacks[id];profileLoaded=true;save();render();setStatus('Level updated and saved.')}));
+ $('grid').querySelectorAll('[data-step]').forEach(el=>el.addEventListener('click',()=>{const id=el.dataset.id,current=getLevel(shards.find(shard=>shard.id===id)||{id});levels[id]=Math.max(0,Math.min(10,current+Number(el.dataset.step)));delete shardStacks[id];profileLoaded=true;save();render();setStatus('Level updated and saved.')}));
  $('grid').querySelectorAll('[data-favorite]').forEach(el=>el.addEventListener('click',()=>toggleFavorite(el.dataset.favorite)));
  updateStats();
 }
