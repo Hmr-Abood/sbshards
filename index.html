@@ -574,13 +574,14 @@ function renderCategoryOverview(){
  $('overviewSummary').textContent=tracked.length?tracked.length+' obtainable shards · '+maxed+' maxed · '+fusion.length+' fusion-only':'No catalogue data loaded';
  $('overviewTotal').textContent=tracked.length?Math.round(maxed/tracked.length*100)+'% COMPLETE':'—';
  const categories=['Forest','Water','Combat','Other'];
+ const texture='https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/';
  const icons={
-  All:'https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/compass.png',
-  Forest:'https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/jungle_sapling.png',
-  Water:'https://mcasset.cloud/1.21.4/assets/minecraft/textures/block/water_still.png',
-  Combat:'https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/iron_sword.png',
-  Other:'https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/chest.png',
-  Fusion:'https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/nether_star.png'
+  All:texture+'item/compass_00.png',
+  Forest:texture+'block/jungle_sapling.png',
+  Water:texture+'block/water_still.png',
+  Combat:texture+'item/iron_sword.png',
+  Other:texture+'entity/chest/normal.png',
+  Fusion:texture+'item/nether_star.png'
  };
  const button=(name,count,done,total,extra='')=>'<button type="button" class="category-tab '+extra+'" data-category-tab="'+name+'" aria-pressed="'+String(selectedCategory===name)+'"><span class="category-tab-head"><span class="category-tab-title"><img class="category-tab-icon" src="'+icons[name]+'" alt="" aria-hidden="true">'+name.toUpperCase()+'</span><span class="category-tab-count">'+count+' SHARDS</span></span>'+(total===null?'':'<span class="category-tab-progress"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></span><span class="category-tab-foot"><span>'+done+'/'+total+' maxed</span><span>'+(total?Math.round(done/total*100):0)+'%</span></span>')+'</button>';
  $('categoryTabs').innerHTML=button('All',tracked.length,maxed,tracked.length,'all-tab')+categories.map(name=>{const group=tracked.filter(s=>s.category===name),done=group.filter(s=>getLevel(s)===10).length;return button(name,shards.filter(s=>s.category===name&&hasLevel(s)).length,done,group.length)}).join('')+button('Fusion',fusion.length,0,null,'fusion-tab');
