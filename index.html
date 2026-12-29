@@ -673,6 +673,17 @@ html{
 .refresh-timer.refreshing .refresh-dot{animation:refreshPulse .8s ease-in-out infinite alternate}
 @keyframes refreshPulse{to{opacity:.25;box-shadow:0 0 1px #77d66e}}
 @media(max-width:700px){.top{flex-wrap:wrap}.refresh-timer{order:0;margin-right:auto}.brand{order:1}.top .actions{order:2;margin-left:auto}}
+
+/* Compact navigation sidebar */
+.side-nav{position:fixed;z-index:30;left:max(18px,calc((100vw - 1560px)/2));top:50%;transform:translateY(-50%);width:164px;padding:8px;background:linear-gradient(180deg,#252d34,#171e24);border:2px solid #080b0f;box-shadow:inset 0 0 0 1px #465247,0 5px 18px #0008;display:flex;flex-direction:column;gap:4px}
+.side-nav-label{padding:7px 9px 9px;color:#a9d88c;font-size:9px;letter-spacing:1.3px;border-bottom:1px solid #ffffff18;margin-bottom:3px}
+.side-nav a{display:flex;align-items:center;gap:9px;padding:9px;color:#c5d0c0;font-size:10px;border:1px solid transparent;text-decoration:none;transition:.15s}
+.side-nav a span{width:17px;text-align:center;color:#91bd72;font-size:13px}
+.side-nav a:hover,.side-nav a.active{background:#354332;border-color:#718b5d;color:#f1f6e9}
+.side-nav a.active{box-shadow:inset 3px 0 #9bd477}
+@media(min-width:1500px){.wrap{max-width:1120px}}
+@media(max-width:1499px){.side-nav{position:static;transform:none;width:100%;margin:13px 0 18px;flex-direction:row;align-items:center;overflow-x:auto;gap:3px}.side-nav-label{display:none}.side-nav a{white-space:nowrap;flex:0 0 auto;padding:8px 10px}}
+@media(max-width:620px){.side-nav{margin:10px 0 15px;padding:5px}.side-nav a{font-size:9px;padding:7px 8px}.side-nav a span{width:auto}}
 </style>
 <title>Hypixel SkyBlock Attribute Shard Tracker &amp; Calculator | SbShards</title>
 <meta name="description" content="Track your Hypixel SkyBlock Hunting attributes, see exact missing shard counts, plan upgrades to Level X, and estimate Bazaar Instant Buy costs. Includes Ironman support and hunting guides.">
@@ -694,8 +705,18 @@ html{
 <body>
 <main class="wrap" id="main">
 <header class="top"><div class="refresh-timer" id="refreshTimer" title="Refreshes this player's Hypixel profile every five minutes"><span class="refresh-dot"></span><span class="refresh-label">AUTO REFRESH</span><strong id="refreshCountdown">--:--</strong></div><div class="brand"><div class="logo"><img src="./assets/sbshards-logo.svg" alt="SbShards logo" draggable="false"></div><div><strong>SbShards</strong><small>SkyBlock attribute tracker</small></div></div><div class="actions"><button class="btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><img id="themeIcon" src="https://mcheads.ru/heads/medium/front/tjzz.png" alt="Minecraft moon"></button><a class="btn coffee-link" href="https://ko-fi.com/q971_" target="_blank" rel="noopener noreferrer"><img src="https://mcheads.ru/heads/medium/front/emct.png" alt="" aria-hidden="true"> Buy Me a Coffee</a></div></header>
-<section class="hero"><div class="eyebrow">A smarter way to finish Hunting</div><h1>Max every Hypixel SkyBlock attribute.</h1><p>Track all 325 known attributes, see exactly what is not level X yet, and calculate how many more shards each one needs.</p><p class="hero-browse"><a href="./shards/">Browse all 325 shard pages →</a></p></section>
-<section class="lookup"><img class="player-avatar placeholder" id="playerAvatar" src="https://mc-heads.net/avatar/MHF_Steve/100" alt="Minecraft player skin"><div class="player-input"><input class="field" id="ign" maxlength="16" placeholder="Minecraft username" autocomplete="off" aria-autocomplete="list" aria-controls="playerSuggestions"><div class="player-suggestions hidden" id="playerSuggestions" role="listbox"></div><div class="player-identity hidden" id="playerIdentity" aria-live="polite"></div><div class="player-profile-details"><span class="profile-label">SKYBLOCK PROFILE</span><strong id="playerProfileName">No profile selected</strong></div><div class="player-mini-stats" aria-label="Attribute progress summary"><span><b id="headerMaxed">—</b><small>MAXED</small></span><span><b id="headerMissing">—</b><small>NOT MAXED</small></span><span><b id="headerRemaining">—</b><small>SHARDS LEFT</small></span><span><b id="headerProgress">—</b><small>COMPLETE</small></span></div></div><input class="field" id="uuid" placeholder="Player UUID (optional)"><button class="btn primary" id="loadPlayer">Open tracker →</button></section>
+<nav class="side-nav" aria-label="Page navigation">
+ <div class="side-nav-label">NAVIGATION</div>
+ <a href="#home" class="active"><span>⌂</span>Home</a>
+ <a href="#player"><span>♙</span>Player lookup</a>
+ <a href="#overview"><span>▦</span>Overview</a>
+ <a href="#collection"><span>▤</span>Collection</a>
+ <a href="#shoppingPlanner"><span>⚒</span>Upgrade planner</a>
+ <a href="./shards/"><span>◇</span>Shard directory</a>
+ <a href="./guide.html"><span>?</span>Guide</a>
+</nav>
+<section class="hero" id="home"><div class="eyebrow">A smarter way to finish Hunting</div><h1>Max every Hypixel SkyBlock attribute.</h1><p>Track all 325 known attributes, see exactly what is not level X yet, and calculate how many more shards each one needs.</p><p class="hero-browse"><a href="./shards/">Browse all 325 shard pages →</a></p></section>
+<section class="lookup" id="player"><img class="player-avatar placeholder" id="playerAvatar" src="https://mc-heads.net/avatar/MHF_Steve/100" alt="Minecraft player skin"><div class="player-input"><input class="field" id="ign" maxlength="16" placeholder="Minecraft username" autocomplete="off" aria-autocomplete="list" aria-controls="playerSuggestions"><div class="player-suggestions hidden" id="playerSuggestions" role="listbox"></div><div class="player-identity hidden" id="playerIdentity" aria-live="polite"></div><div class="player-profile-details"><span class="profile-label">SKYBLOCK PROFILE</span><strong id="playerProfileName">No profile selected</strong></div><div class="player-mini-stats" aria-label="Attribute progress summary"><span><b id="headerMaxed">—</b><small>MAXED</small></span><span><b id="headerMissing">—</b><small>NOT MAXED</small></span><span><b id="headerRemaining">—</b><small>SHARDS LEFT</small></span><span><b id="headerProgress">—</b><small>COMPLETE</small></span></div></div><input class="field" id="uuid" placeholder="Player UUID (optional)"><button class="btn primary" id="loadPlayer">Open tracker →</button></section>
 <section class="recent-profiles hidden" id="recentProfiles" aria-label="Recently tracked players"><div class="recent-head"><span>RECENTLY TRACKED</span><button class="btn" id="clearRecent" type="button">Clear</button></div><div class="recent-list" id="recentList"></div></section>
 <div class="skyblock-profile-picker hidden" id="profilePicker">
   <label for="skyblockProfile">SKYBLOCK PROFILE</label>
@@ -712,11 +733,11 @@ html{
 <div class="stat"><label>Completion</label><strong id="progress">—</strong><span class="hint">Level X across all attributes</span></div>
 </section>
 
-<section class="category-overview" aria-label="Collection overview">
+<section class="category-overview" id="overview" aria-label="Collection overview">
  <div class="overview-top"><div><strong>COLLECTION OVERVIEW</strong><span id="overviewSummary">Loading shard progress…</span></div><div class="overview-total" id="overviewTotal">—</div></div>
  <div class="category-tabs" id="categoryTabs" role="group" aria-label="Filter shard category"></div>
 </section>
-<section class="collection-toolbar">
+<section class="collection-toolbar" id="collection">
  <div class="collection-heading"><div><h2>Shard collection</h2><span class="hint" id="count">325 attributes</span></div><button class="btn favorite-filter" id="favoritesToggle" aria-pressed="false">☆ Favorites <span id="favCount">0</span></button></div>
  <div class="collection-controls"><input class="field collection-search" id="search" placeholder="Search shards or attributes…" aria-label="Search shards or attributes"><label class="sort-control"><span>Sort</span><select class="field" id="sort"><option value="remaining">Most shards remaining</option><option value="least">Closest to max</option><option value="price">Lowest buy price</option><option value="highprice">Highest buy price</option><option value="level">Lowest level first</option><option value="highlevel">Highest level first</option><option value="name">Name A–Z</option><option value="category">Category A–Z</option><option value="rarity">Rarity</option></select></label>
   <details class="collection-menu" id="filterMenu"><summary>Filters <span class="filter-count" id="activeFilterCount">0</span></summary><div class="collection-panel">
