@@ -1095,14 +1095,6 @@ function instantBuyUnitPrice(shardId){
 }
 function updateSkin(){
  const name=$('ign').value.trim(),uuid=$('uuid').value.trim().replaceAll('-',''),img=$('playerAvatar');
- if(name.toLowerCase()==='ikalazar'){
-  img.onerror=()=>{img.onerror=null;img.src='./assets/player-placeholder.svg';img.classList.add('placeholder')};img.onload=null;img.src='./assets/ikalazar-avatar.svg';img.alt='ikalazar profile image';
-  img.classList.remove('placeholder');img.classList.add('custom-avatar');
-  img.closest('.lookup')?.classList.add('custom-avatar-active');
-  return;
- }
- img.classList.remove('custom-avatar');
- img.closest('.lookup')?.classList.remove('custom-avatar-active');
  img.alt='Minecraft player skin';
  if(!name&&!uuid){
   img.onerror=null;img.onload=null;img.src='./assets/player-placeholder.svg';
