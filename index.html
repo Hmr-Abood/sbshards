@@ -137,13 +137,26 @@ body::before{content:"";position:fixed;inset:-9px;z-index:-1;pointer-events:none
 html,body,body *,body *::before,body *::after{
   font-family:"Minecraft",ui-monospace,monospace !important;
 }
+
+/* Quality-of-life controls */
+.recent-profiles{margin:10px 0 18px;padding:10px 12px;background:linear-gradient(180deg,#252d34,#1a2026);border:2px solid #080b0f;box-shadow:inset 0 0 0 1px #39424d,0 3px 0 #0008}
+.recent-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:#cfe0c5;font-size:10px;letter-spacing:1px}
+.recent-list{display:flex;gap:7px;flex-wrap:wrap}
+.recent-player{display:inline-flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid #526050;background:#11171d;color:#e6f2df;border-radius:3px;cursor:pointer;font-size:10px}
+.recent-player:hover{border-color:#a6c77c;background:#263a29}
+.recent-player small{color:#a9d88c}
+.qol-actions{display:flex;gap:7px;flex-wrap:wrap}
+.qol-actions .btn{font-size:10px}
+@media(max-width:620px){.recent-head{align-items:flex-start}.recent-profiles{padding:9px}.qol-actions{width:100%}.qol-actions .btn{flex:1}}
+
 </style></head>
 <body>
 <main class="wrap" id="main">
-<header class="top"><div class="refresh-timer" id="refreshTimer" title="Refreshes this player's Hypixel profile every five minutes"><span class="refresh-dot"></span><span class="refresh-label">AUTO REFRESH</span><strong id="refreshCountdown">--:--</strong></div><div class="brand"><div class="logo"><img src="./assets/sbshards-logo.svg" alt="SbShards logo" draggable="false"></div><div><strong>SbShards</strong><small>SkyBlock attribute tracker</small></div></div><div class="actions"><button class="btn" id="overlayToggle">▣ Stream overlay</button><button class="btn" id="themeToggle">☼ Theme</button></div></header>
+<header class="top"><div class="refresh-timer" id="refreshTimer" title="Refreshes this player's Hypixel profile every five minutes"><span class="refresh-dot"></span><span class="refresh-label">AUTO REFRESH</span><strong id="refreshCountdown">--:--</strong></div><div class="brand"><div class="logo"><img src="./assets/sbshards-logo.svg" alt="SbShards logo" draggable="false"></div><div><strong>SbShards</strong><small>SkyBlock attribute tracker</small></div></div><div class="actions"><button class="btn" id="manualRefresh" title="Refresh the selected SkyBlock profile">↻ Refresh</button><button class="btn" id="overlayToggle">▣ Stream overlay</button><button class="btn" id="themeToggle">☼ Theme</button></div></header>
 <div class="mc-context"><span class="mc-led"></span><span class="mc-chip">GALATEA</span><span>›</span><span>HUNTING MENU</span><span style="margin-left:auto;color:#91a58a">1.21 · COLLECTION TRACKER</span></div>
 <section class="hero"><div class="eyebrow">A smarter way to finish Hunting</div><h1>Max every attribute.</h1><p>Track all 325 known attributes, see exactly what is not level X yet, and calculate how many more shards each one needs.</p></section>
 <section class="lookup"><img class="player-avatar placeholder" id="playerAvatar" src="https://mc-heads.net/avatar/MHF_Steve/100" alt="Minecraft player skin"><div class="player-input"><input class="field" id="ign" maxlength="16" placeholder="Minecraft username"><div class="player-identity hidden" id="playerIdentity" aria-live="polite"></div></div><input class="field" id="uuid" placeholder="Player UUID (optional)"><button class="btn primary" id="loadPlayer">Open tracker →</button></section>
+<section class="recent-profiles hidden" id="recentProfiles" aria-label="Recently tracked players"><div class="recent-head"><span>RECENTLY TRACKED</span><button class="btn" id="clearRecent" type="button">Clear</button></div><div class="recent-list" id="recentList"></div></section>
 <div class="skyblock-profile-picker hidden" id="profilePicker">
   <label for="skyblockProfile">SKYBLOCK PROFILE</label>
   <select class="field" id="skyblockProfile" aria-label="Choose a SkyBlock profile"></select>
@@ -158,7 +171,7 @@ html,body,body *,body *::before,body *::after{
 <div class="stat"><label>Shards to max everything</label><strong id="remaining">—</strong><span class="hint">Based on current levels</span></div>
 <div class="stat"><label>Completion</label><strong id="progress">—</strong><span class="hint">Level X across all attributes</span></div>
 </section>
-<section class="toolbar"><div><h2>Attribute progression <span class="hint" id="count"></span></h2><div class="filters" style="margin-top:8px"><button class="btn" id="export">Export progress</button><button class="btn" id="import">Import JSON</button><input id="file" type="file" accept=".json,application/json" hidden></div></div><div class="filters"><input class="field" id="search" placeholder="Search attributes…"><select class="field" id="rarity"><option value="">All rarities</option><option>Common</option><option>Uncommon</option><option>Rare</option><option>Epic</option><option>Legendary</option></select><select class="field" id="source"><option value="">All categories</option><option value="Forest">Forest</option><option value="Water">Water</option><option value="Combat">Combat</option><option value="Other">Other</option></select><select class="field" id="completion"><option value="missing">Not maxed first</option><option value="all">All attributes</option><option value="maxed">Maxed only</option></select><select class="field" id="sort"><option value="remaining">Most shards remaining</option><option value="least">Fewest shards remaining</option><option value="price">Lowest buy price</option><option value="highprice">Highest buy price</option><option value="name">Name A–Z</option></select></div></section>
+<section class="toolbar"><div><h2>Attribute progression <span class="hint" id="count"></span></h2><div class="filters" style="margin-top:8px"><button class="btn" id="export">Export progress</button><button class="btn" id="import">Import JSON</button><button class="btn" id="copyProfileLink">Copy profile link</button><input id="file" type="file" accept=".json,application/json" hidden></div></div><div class="filters"><input class="field" id="search" placeholder="Search attributes…"><select class="field" id="rarity"><option value="">All rarities</option><option>Common</option><option>Uncommon</option><option>Rare</option><option>Epic</option><option>Legendary</option></select><select class="field" id="source"><option value="">All categories</option><option value="Forest">Forest</option><option value="Water">Water</option><option value="Combat">Combat</option><option value="Other">Other</option></select><select class="field" id="completion"><option value="missing">Not maxed first</option><option value="all">All attributes</option><option value="maxed">Maxed only</option></select><select class="field" id="sort"><option value="remaining">Most shards remaining</option><option value="least">Fewest shards remaining</option><option value="price">Lowest buy price</option><option value="highprice">Highest buy price</option><option value="name">Name A–Z</option></select></div></section>
 <section class="inventory-tools">
   <div class="tool-group">
     <strong>Quick actions</strong>
@@ -507,6 +520,38 @@ async function openTracker(isAutoRefresh=false){
  }
  loadBazaar().then(render);
 }
+
+function getRecentProfiles(){
+ try{return JSON.parse(localStorage.getItem('shardly-recent-profiles')||'[]').filter(p=>p&&p.ign&&p.uuid).slice(0,6)}catch(e){return []}
+}
+function renderRecentProfiles(){
+ const root=$('recentProfiles'),list=$('recentList'),recent=getRecentProfiles();
+ if(!root||!list)return;
+ root.classList.toggle('hidden',!recent.length);
+ list.innerHTML=recent.map((p,i)=>'<button class="recent-player" type="button" data-recent="'+i+'"><span>◉</span><span>'+esc(p.ign)+'</span><small>'+esc(p.profileName||'SkyBlock')+'</small></button>').join('');
+ list.querySelectorAll('[data-recent]').forEach(button=>button.addEventListener('click',()=>{
+  const p=recent[Number(button.dataset.recent)];if(!p)return;
+  $('ign').value=p.ign;$('uuid').value=p.uuid;
+  try{localStorage.setItem('shardly-profile-choice:'+p.uuid,p.profileId||'')}catch(e){}
+  openTracker(false);
+ }));
+}
+function rememberRecentProfile(profile){
+ if(!profile?.uuid||!profile?.ign)return;
+ const recent=getRecentProfiles().filter(p=>p.uuid!==profile.uuid||p.profileId!==profile.profileId);
+ recent.unshift({ign:profile.ign,uuid:profile.uuid,profileId:profile.profileId||'',profileName:profile.profileName||'SkyBlock',lastUsed:Date.now()});
+ try{localStorage.setItem('shardly-recent-profiles',JSON.stringify(recent.slice(0,6)))}catch(e){}
+ renderRecentProfiles();
+}
+async function copyProfileLink(){
+ if(!player.uuid)return setStatus('Open a player tracker first.');
+ const url=new URL(location.href);url.search='';
+ url.searchParams.set('ign',player.ign||'');url.searchParams.set('uuid',player.uuid);
+ if(player.profileId)url.searchParams.set('profile',player.profileId);
+ try{await navigator.clipboard.writeText(url.toString());setStatus('Shareable profile link copied.')}
+ catch(e){setStatus('Clipboard unavailable. Allow clipboard access and try again.')}
+}
+
 function importJsonObject(data){if(data.levels&&typeof data.levels==='object'){levels={};for(const [id,value] of Object.entries(data.levels))levels[id]=Math.max(0,Math.min(10,Number(value)||0));favorites=new Set(Array.isArray(data.favorites)?data.favorites:[]);if(data.ign)player.ign=data.ign;if(data.uuid)player.uuid=String(data.uuid).replaceAll('-','');if(data.profileId)player.profileId=data.profileId;save();profileLoaded=true;render();setStatus('Imported SbShards progress: '+Object.keys(levels).length+' attribute levels.');return}
 let root=data.profile||data;if(Array.isArray(root.profiles)){const candidates=root.profiles;root=candidates.find(p=>p.selected)||candidates.slice().sort((a,b)=>(Number(b.last_save)||0)-(Number(a.last_save)||0))[0]||{};}let profileId=root.profile_id||data.profile_id||'';let members=root.members||data.members||{};let member=null;const wanted=(player.uuid||'').toLowerCase();if(wanted){for(const [id,value] of Object.entries(members)){if(id.toLowerCase().replaceAll('-','')===wanted){member=value;break}}}if(!member&&Object.keys(members).length===1)member=Object.values(members)[0];if(!member&&data.member)member=data.member;if(!member&&data.attributes)member=data;
 const stacks=member?.attributes?.stacks;if(!stacks||typeof stacks!=='object')throw Error('No attributes.stacks found. Import the full Hypixel /v2/skyblock/profile JSON, not the profiles-list response.');const imported={};let matched=0;for(const s of shards){const has=stacks[s.id]!==undefined||stacks[s.slug]!==undefined;if(!has)continue;const val=Number(stacks[s.id]??stacks[s.slug]);if(Number.isFinite(val)){imported[s.id]=Math.max(0,Math.min(10,Math.floor(val)));matched++}}if(!matched)throw Error('Found attributes.stacks, but none of its IDs matched the 325-shard catalogue. No levels were changed.');levels=imported;profileLoaded=true;player.profileId=profileId||player.profileId;if(member.player_id&&!player.uuid)player.uuid=String(member.player_id).replaceAll('-','');save();render();setStatus('Imported '+matched+' attribute levels from profile JSON. '+shards.filter(s=>getLevel(s)===10).length+' attributes are maxed.')}
@@ -530,5 +575,5 @@ $('overlayToggle').addEventListener('click',()=>$('overlay').classList.toggle('h
 $('export').addEventListener('click',()=>{const payload={version:3,ign:player.ign,uuid:player.uuid,profileId:player.profileId,levels,favorites:[...favorites]};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sbshards-progress.json';a.click();URL.revokeObjectURL(a.href)});
 $('import').addEventListener('click',()=>$('file').click());$('file').addEventListener('change',async e=>{try{const file=e.target.files?.[0];if(!file)return;const data=JSON.parse(await file.text());importJsonObject(data)}catch(err){setStatus('Import failed: '+err.message)}finally{e.target.value=''}});
 if(new URLSearchParams(location.search).get('overlay')==='1'){try{const saved=JSON.parse(localStorage.getItem('shardly-active')||'null');if(saved){player=saved;levels=saved.levels||{};favorites=new Set(Array.isArray(saved.favorites)?saved.favorites:[]);loadFavoritesForPlayer()}}catch(e){}$('main').classList.add('hidden');$('overlay').classList.remove('hidden');$('overlay').style.position='static';$('overlay').style.width='100%';$('overlay').style.boxShadow='none'}
-(async()=>{try{setStatus('Loading 325 attribute entries…');await loadCatalogue();try{const saved=JSON.parse(localStorage.getItem('shardly-active')||'null');if(saved){player=saved;levels=saved.levels||{};favorites=new Set(Array.isArray(saved.favorites)?saved.favorites:[]);loadFavoritesForPlayer();profileLoaded=Object.keys(levels).length>0;$('ign').value=player.ign||'';$('uuid').value=player.uuid||'';updateSkin()}}catch(e){}setStatus('Loaded '+shards.length+' attributes. Open a tracker or import your profile JSON.');render();loadBazaar().then(render)}catch(e){setStatus(e.message);$('grid').innerHTML='<div class="empty">Catalogue unavailable. Check that data/shards.json exists in the repository.</div>'}})();
+(async()=>{try{setStatus('Loading 325 attribute entries…');await loadCatalogue();try{const saved=JSON.parse(localStorage.getItem('shardly-active')||'null');if(saved){player=saved;levels=saved.levels||{};favorites=new Set(Array.isArray(saved.favorites)?saved.favorites:[]);loadFavoritesForPlayer();profileLoaded=Object.keys(levels).length>0;$('ign').value=player.ign||'';$('uuid').value=player.uuid||'';updateSkin()}}catch(e){}setStatus('Loaded '+shards.length+' attributes. Open a tracker or import your profile JSON.');render();renderRecentProfiles();loadBazaar().then(render);const params=new URLSearchParams(location.search);const sharedUuid=params.get('uuid'),sharedIgn=params.get('ign'),sharedProfile=params.get('profile');if(sharedUuid||sharedIgn){$('uuid').value=sharedUuid||'';$('ign').value=sharedIgn||'';if(sharedUuid&&sharedProfile)try{localStorage.setItem('shardly-profile-choice:'+sharedUuid,sharedProfile)}catch(e){}openTracker(false)}}catch(e){setStatus(e.message);$('grid').innerHTML='<div class="empty">Catalogue unavailable. Check that data/shards.json exists in the repository.</div>'}})();
 </script></body></html>
