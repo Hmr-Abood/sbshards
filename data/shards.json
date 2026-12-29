@@ -3022,9 +3022,11 @@
       "slug": "reptiloid",
       "rarity": "Legendary",
       "howToHunt": [
-        "- Found in Fig and Mangrove Tree Gifts."
+        "- Fusion ingredient only. Cannot be hunted, dropped, or obtained directly."
       ],
-      "description": "Fusing a Chameleon with a Shard grants the next 3 Shards from that Shard's ID line as a result."
+      "description": "Fusion-only shard used as an ingredient to create other shards. It is not directly obtainable and does not count toward collectible shard completion.",
+      "obtainable": false,
+      "acquisitionType": "fusion_only"
     },
     {
       "id": "L5",
