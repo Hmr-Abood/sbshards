@@ -469,6 +469,59 @@ body{background:#111510!important;background-image:none!important;color:var(--te
  .planner-summary strong{font-size:13px}
  .planner-list{grid-template-columns:1fr;max-height:360px}
 }
+
+
+/* Cleaner shard-card progress and restrained rarity accents */
+.shard{
+  --shard-rarity:#c4cbd2;
+  border-left:4px solid var(--shard-rarity);
+  padding-left:10px;
+}
+.shard.rarity-common{--shard-rarity:#c4cbd2}
+.shard.rarity-uncommon{--shard-rarity:#65d58c}
+.shard.rarity-rare{--shard-rarity:#65b8e8}
+.shard.rarity-epic{--shard-rarity:#b58ae8}
+.shard.rarity-legendary{--shard-rarity:#e8bd61}
+.shard .rarity{
+  color:var(--shard-rarity);
+  border-color:color-mix(in srgb,var(--shard-rarity) 38%,transparent);
+  background:color-mix(in srgb,var(--shard-rarity) 9%,#10151a);
+  white-space:nowrap;
+}
+.shard-progress-label{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:10px 0 5px;
+  color:#aab8a2;
+  font-size:9px;
+  letter-spacing:.8px;
+}
+.shard-progress-label strong{
+  color:#e8eee2;
+  font-size:10px;
+  letter-spacing:0;
+  font-variant-numeric:tabular-nums;
+}
+.shard .bar{
+  height:8px;
+  border:1px solid #090c10;
+  background:repeating-linear-gradient(90deg,#0b1014 0 calc(10% - 2px),#303a3e calc(10% - 2px) 10%);
+}
+.shard .bar i{
+  background:var(--shard-rarity);
+  box-shadow:0 0 5px color-mix(in srgb,var(--shard-rarity) 38%,transparent);
+}
+.shard.rarity-legendary .shardname{color:#f4dfae}
+.shard.rarity-epic .shardname{color:#e0cafa}
+.shard.rarity-rare .shardname{color:#c5e5fa}
+.shard.rarity-uncommon .shardname{color:#c8f0d2}
+.shard .levelrow{margin-top:9px}
+@media(max-width:700px){
+  .shard-progress-label{margin-top:8px}
+}
+
 </style></head>
 <body>
 <main class="wrap" id="main">
