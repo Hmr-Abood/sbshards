@@ -681,10 +681,12 @@ html{
  background:linear-gradient(180deg,#252d34,#171e24);
  border:2px solid #080b0f;border-left:0;border-radius:0 5px 5px 0;
  box-shadow:inset 0 0 0 1px #465247,0 5px 18px #0008;
- transform:translateX(calc(-100% + 19px)) translateY(-50%);
- transition:transform .28s cubic-bezier(.2,.75,.25,1);
+ transform:translate3d(calc(-100% + 19px),-50%,0);
+ will-change:transform;
+ transition:transform .46s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;
+
 }
-.side-nav:hover,.side-nav:focus-within{transform:translateX(0) translateY(-50%)}
+.side-nav:hover,.side-nav:focus-within{transform:translate3d(0,-50%,0);box-shadow:inset 0 0 0 1px #718b5d,0 8px 26px #000a}
 .side-nav::after{
  content:"›";position:absolute;right:0;top:50%;width:17px;height:62px;
  display:grid;place-items:center;transform:translate(0,-50%);
@@ -699,7 +701,7 @@ html{
 .side-nav a:hover,.side-nav a.active{background:#354332;border-color:#718b5d;color:#f1f6e9}
 .side-nav a.active{box-shadow:inset 3px 0 #9bd477}
 @media(max-width:620px){.side-nav{width:164px;padding:8px 9px}.side-nav a{font-size:9px;padding:8px}.side-nav::after{height:56px}}
-@media(prefers-reduced-motion:reduce){.side-nav{transition:none}}
+@media(prefers-reduced-motion:reduce){.side-nav{transition:none;will-change:auto}}
 </style>
 <title>Hypixel SkyBlock Attribute Shard Tracker &amp; Calculator | SbShards</title>
 <meta name="description" content="Track your Hypixel SkyBlock Hunting attributes, see exact missing shard counts, plan upgrades to Level X, and estimate Bazaar Instant Buy costs. Includes Ironman support and hunting guides.">
