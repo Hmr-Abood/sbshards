@@ -930,8 +930,10 @@ async function loadBazaar(){
    const productId=shard.bazaarId;
    const product=productId?data.products[productId]:null;
    if(!product)continue;
-   const quick=product.quick_status||{};
-   const instantBuy=Number(quick.sellPrice);
+   // Instant Buy means the cheapest active sell offer, not Hypixel's
+   // quick_status weighted average (which can be far from the top offer).
+   const bestSellOffer=Array.isArray(product.sell_summary)?product.sell_summary[0]:null;
+   const instantBuy=Number(bestSellOffer?.pricePerUnit);
    next[shard.id]={instantBuy:Number.isFinite(instantBuy)&&instantBuy>0?instantBuy:null};
   }
   prices=next;
