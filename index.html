@@ -283,6 +283,31 @@ html,body,body *,body *::before,body *::after{
 @media(max-width:480px){.grid{grid-template-columns:1fr}.shard{padding:9px;gap:10px}.shardimg-link{width:44px;height:44px;flex-basis:44px}.shard .levelrow{flex-direction:row;align-items:center}.shard .level-controls{margin-top:0}.shard .rarity{font-size:8px}}
 @media(max-width:760px){.collection-controls{grid-template-columns:minmax(0,1fr) auto}.collection-search{grid-column:1/-1}.sort-control{grid-column:1/-1}.sort-control .field{flex:1;width:auto}.collection-menu{justify-self:stretch}.collection-menu>summary{width:100%}.collection-heading{margin-bottom:8px}.collection-panel{right:auto;left:0}.tools-panel{right:0;left:auto}}
 @media(max-width:420px){.collection-toolbar{padding:9px}.collection-controls{gap:6px}.collection-menu>summary{padding:0 8px}.collection-panel{grid-template-columns:1fr 1fr}.tools-panel{grid-template-columns:1fr 1fr}.bulk-tools{grid-template-columns:1fr 1fr}.bulk-tools label{grid-column:1/-1}.stats{gap:7px}.stat{padding:9px}.stat strong{font-size:20px}}
+
+/* Rarity-focused Minecraft inventory shard cards */
+.shard{position:relative;overflow:hidden;isolation:isolate;border:2px solid #090d11;border-top-width:3px;border-radius:3px;background:linear-gradient(145deg,#27313a 0%,#1b232b 58%,#151c22 100%);box-shadow:inset 1px 1px #ffffff12,inset -1px -1px #0009,0 3px 0 #080b0e;transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease}
+.shard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--rarity-color,#aeb8bf);opacity:.9;z-index:-1}
+.shard:hover{transform:translateY(-2px);border-color:var(--rarity-color,#9ba8b2);box-shadow:inset 1px 1px #ffffff19,0 0 0 1px color-mix(in srgb,var(--rarity-color,#aeb8bf) 28%,transparent),0 5px 0 #080b0e}
+.shard.rarity-common{--rarity-color:#c3cbd0;border-top-color:#9ca5a9}
+.shard.rarity-uncommon{--rarity-color:#55d879;border-top-color:#62c77b}
+.shard.rarity-rare{--rarity-color:#55b5ff;border-top-color:#58a9ed}
+.shard.rarity-epic{--rarity-color:#c18aff;border-top-color:#ae79e9}
+.shard.rarity-legendary{--rarity-color:#ffd15f;border-top-color:#d7aa50}
+.shard .shardimg-link{display:grid;place-items:center;align-self:flex-start;background:linear-gradient(145deg,#11181e,#29343c);border:2px solid color-mix(in srgb,var(--rarity-color,#aeb8bf) 65%,#202830);box-shadow:inset 1px 1px #ffffff16,inset -2px -2px #0009,0 2px 0 #080b0e;border-radius:2px;padding:3px}
+.shard .shardimg-link .shardimg{width:100%;height:100%;padding:0;border:0;border-radius:0;background:transparent;filter:drop-shadow(0 2px 2px #000b)}
+.shard .shardimg-link .image-fallback{padding:3px}
+.shard .rarity{display:inline-flex;align-items:center;justify-content:center;padding:3px 6px;border:1px solid color-mix(in srgb,var(--rarity-color,#aeb8bf) 55%,#182129);background:color-mix(in srgb,var(--rarity-color,#aeb8bf) 13%,#111820);color:var(--rarity-color,#c3cbd0)!important;text-shadow:0 1px 2px #000;letter-spacing:.45px}
+.shard .shardname-link{color:#f0f5e9;text-shadow:0 1px 2px #000}
+.shard .shardname-link:hover{color:var(--rarity-color,#dce8d4)}
+.shard .shard-progress-label{margin-top:4px}
+.shard .bar{border-color:#080b0e}
+.shard .bar i{background:linear-gradient(90deg,#4d9f42,#9bd96b);box-shadow:0 0 8px #72c95a66}
+.shard .complete{color:#8de18b;text-shadow:0 0 5px #63c85a33}
+.shard .incomplete{color:#e8c16e}
+.shard .favorite-btn{border-radius:2px;background:linear-gradient(#252f38,#151c22)}
+.shard.rarity-legendary{background:linear-gradient(145deg,#302c22 0%,#20242a 55%,#171d23 100%)}
+@media(prefers-reduced-motion:reduce){.shard,.shard:hover{transition:none;transform:none}}
+
 </style></head>
 <body>
 <main class="wrap" id="main">
